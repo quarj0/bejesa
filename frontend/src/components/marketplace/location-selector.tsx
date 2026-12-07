@@ -126,9 +126,11 @@ export function LocationSelector({ value, compact = false, inverse = false, onCh
     ? t('location.denied')
     : errorCode === 'unsupported'
       ? t('location.unavailable')
-      : errorCode === 'outside_market'
-        ? `Your current location is outside ${market.countryName}.`
-        : t('location.failed');
+      : errorCode === 'resolver_failed'
+        ? t('location.resolverFailed')
+        : errorCode === 'unresolved'
+          ? t('location.unresolved')
+          : t('location.positionUnavailable');
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>

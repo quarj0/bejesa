@@ -362,9 +362,11 @@ export function LocationFields({
       ? t("location.denied")
       : errorCode === "unsupported"
         ? t("location.unavailable")
-        : errorCode === "outside_market"
-          ? `Your current location is outside ${activeMarket.countryName}.`
-          : t("location.failed");
+        : errorCode === "resolver_failed"
+          ? t("location.resolverFailed")
+          : errorCode === "unresolved"
+            ? t("location.unresolved")
+            : t("location.positionUnavailable");
 
   return (
     <div className={className}>

@@ -1,4 +1,4 @@
-const CACHE = "bejesa-shell-v6";
+const CACHE = "bejesa-shell-v7";
 const FALLBACK = "/offline";
 
 self.addEventListener("install", (event) =>
@@ -69,8 +69,8 @@ self.addEventListener("push", (event) => {
       const notificationId = String(payload.id || "update");
       await self.registration.showNotification(payload.title || "Bejesa", {
         body: payload.body || "You have a new Bejesa update.",
-        icon: "/icons/icon-192.png",
-        badge: "/icons/icon-192.png",
+        icon: "/icons/bejesa-192.png",
+        badge: "/icons/bejesa-192.png",
         tag: `bejesa-${notificationId}`,
         data: {
           href,
