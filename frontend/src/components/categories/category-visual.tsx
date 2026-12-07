@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { ComponentType } from "react";
+import { useState, type ComponentType } from "react";
 import {
   Armchair,
   Baby,
@@ -637,6 +637,8 @@ export function CategoryArtwork({
 }) {
   const { Icon, tone } = resolveCategoryVisual(category);
   const photo = photosById.get(String(category.id || "").trim());
+  const [failedPhoto, setFailedPhoto] = useState<string | null>(null);
+  const photosEnabled = process.env.NEXT_PUBLIC_BEJESA_CATEGORY_PHOTOS === "true";
 
   return (
     <div className={`relative grid size-full place-items-center overflow-hidden ${tone}`}>
@@ -648,9 +650,10 @@ export function CategoryArtwork({
         className="absolute -bottom-8 -left-5 size-20 rounded-full bg-current opacity-[0.05]"
         aria-hidden="true"
       />
-      {photo ? (
+      {photosEnabled && photo && failedPhoto !== photo ? (
         <Image
           src={photo}
+          onError={() => setFailedPhoto(photo)}
           alt=""
           fill
           sizes="(max-width: 640px) 45vw, 180px"
