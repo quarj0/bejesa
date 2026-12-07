@@ -354,7 +354,7 @@ const ptBR: Dictionary = {
 
   "about.title": "Sobre o Bejesa",
   "about.introduction":
-    "O Bejesa é um marketplace online brasileiro onde pessoas e empresas publicam e descobrem anúncios classificados locais.",
+    "O Bejesa é um marketplace online onde pessoas e empresas publicam e descobrem anúncios classificados locais.",
   "about.marketplaceTitle": "Um marketplace feito para comunidades locais",
   "about.marketplaceBody":
     "O Bejesa ajuda compradores a encontrar veículos, imóveis, celulares, eletrônicos, moda e itens do dia a dia anunciados por vendedores na sua região. As ferramentas de busca e localização facilitam a descoberta de anúncios relevantes por perto.",
