@@ -14,7 +14,7 @@ class MarketliftRepository {
   MarketliftRepository(this.api);
   final MarketliftApi api;
   String countryCode = 'GH';
-  Map<String, dynamic> market = {'countryCode': 'BR', 'currency': 'BRL'};
+  Map<String, dynamic> market = {'countryCode': 'GH', 'currency': 'GHS'};
 
   Future<Map<String, dynamic>> capabilities() => api.get('/api/v1/market/');
 
@@ -454,8 +454,8 @@ class MarketliftRepository {
   }) async {
     final thread = await startConversation(listingId);
     final message = portuguese
-        ? 'Gostaria de fazer uma oferta de ${money(amount, currency: textOf(market['currency'], 'BRL'))}.'
-        : 'I would like to make an offer of ${money(amount, currency: textOf(market['currency'], 'BRL'))}.';
+        ? 'Gostaria de fazer uma oferta de ${money(amount, currency: textOf(market['currency'], 'GHS'))}.'
+        : 'I would like to make an offer of ${money(amount, currency: textOf(market['currency'], 'GHS'))}.';
     await sendMessage(thread.id, message);
     return thread;
   }
