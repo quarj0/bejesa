@@ -1,6 +1,6 @@
 # Android release handoff
 
-Play Console registration, final application identity and upload signing are deliberately deferred at the owner's request. The current application ID is `br.com.marketlift.marketlift_mobile`; decide the final ID **before** the first Play upload. Changing it later creates a different app.
+Play Console registration, final application identity and upload signing are deliberately deferred at the owner's request. The current application ID is `com.bejesa.app`; decide the final ID **before** the first Play upload. Changing it later creates a different app.
 
 ## Local development
 
@@ -40,7 +40,7 @@ Verify the AAB signature, application ID, version, target API, merged permission
 
 ## Domain links
 
-Android manifest link handling must be tested with the final application ID. Publish `https://marketlift.com.br/.well-known/assetlinks.json` with `delegate_permission/common.handle_all_urls`, the final package name and the **Play app-signing** SHA-256 fingerprint. Use a separate development association if needed; never publish a placeholder certificate. Test listing/seller/password-reset links on an installed release before approval.
+Android manifest link handling must be tested with the final application ID. Publish `https://bejesa.com/.well-known/assetlinks.json` with `delegate_permission/common.handle_all_urls`, the final package name and the **Play app-signing** SHA-256 fingerprint. Use a separate development association if needed; never publish a placeholder certificate. Test listing/seller/password-reset links on an installed release before approval.
 
 ## Console and product checks
 
@@ -61,7 +61,7 @@ not committed and is not a production upload/signing key.
 
 For this workspace's debug builds, register an Android OAuth client with:
 
-- Package: `br.com.marketlift.marketlift_mobile`
+- Package: `com.bejesa.app`
 - SHA-1: `10:2D:1A:6B:8C:32:9C:15:52:33:5B:EB:B7:54:3C:06:A5:63:B3:3C`
 
 Keep the development keystore if you want to reuse this fingerprint. A build
