@@ -6,7 +6,7 @@ import { MarketplaceShell } from "@/components/layout/marketplace-shell";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Read how Marketlift Company LTDA handles personal data under its marketplace privacy policy.",
+    "Read how Bejesa handles personal data under its marketplace privacy policy.",
   alternates: { canonical: "/privacy" },
 };
 
