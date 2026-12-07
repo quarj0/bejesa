@@ -1,8 +1,9 @@
 name: Bejesa verification
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
-    branches: [main]
+    branches: [main, migration/bejesa-foundation]
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,7 +34,7 @@ jobs:
       DATABASE_URL: postgresql://bejesa_ci:bejesa_ci@127.0.0.1:5432/bejesa_ci
       REDIS_URL: redis://127.0.0.1:6379/0
       MARKETLIFT_MARKET_CODE: BR
-      MARKETLIFT_ENABLED_MARKETS: BR,GH
+      MARKETLIFT_ENABLED_MARKETS: BR
       MARKETLIFT_COMMERCE_PROVIDER: stripe
       MARKETLIFT_PAYMENTS_ENABLED: 'false'
       MARKETLIFT_COMMERCE_ENABLED: 'false'
@@ -83,6 +84,8 @@ jobs:
           node-version: '24'
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
+      - if: matrix.app == 'frontend'
+        run: pnpm test:dependency-security && pnpm test:cloudflare-config
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
