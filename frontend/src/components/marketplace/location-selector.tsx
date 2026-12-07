@@ -85,6 +85,20 @@ export function LocationSelector({ value, compact = false, inverse = false, onCh
     staleTime: 5 * 60_000,
   });
 
+  const ghanaRegions = useQuery({
+    queryKey: ['location-selector-regions', country],
+    queryFn: () => locationService.getStates(country),
+    enabled: open && country === 'GH',
+    staleTime: 60 * 60_000,
+  });
+  const ghanaRegion = ghanaRegions.data?.find((item) => item.code === selectedState);
+  const ghanaCities = useQuery({
+    queryKey: ['location-selector-cities', country, selectedState],
+    queryFn: () => locationService.getCities(country, selectedState),
+    enabled: open && country === 'GH' && !!ghanaRegion,
+    staleTime: 5 * 60_000,
+  });
+
   const state = isBrazil
     ? brazilLocations.find((item) => item.code === selectedState) || brazilLocations[0]
     : undefined;
@@ -248,7 +262,42 @@ export function LocationSelector({ value, compact = false, inverse = false, onCh
             </section>
           )}
 
-          {!isBrazil && !query.trim() && recentLocations.length === 0 && (
+          {country === 'GH' && query.trim().length < 2 && (
+            <section className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div>
+                <p className="mb-2 text-xs font-semibold">Choose a region</p>
+                <div className="max-h-64 overflow-y-auto rounded-xl border p-1">
+                  {ghanaRegions.isFetching && <p className="p-3 text-sm">Loading regions…</p>}
+                  {ghanaRegions.data?.map((region) => (
+                    <button key={region.code} type="button"
+                      aria-pressed={selectedState === region.code}
+                      onClick={() => setSelectedState(region.code)}
+                      className={cn('w-full rounded-lg px-3 py-2.5 text-left text-sm hover:bg-slate-50', selectedState === region.code && 'bg-brand-50 font-bold text-brand-800')}>
+                      {region.name}
+                    </button>
+                  ))}
+                  {!ghanaRegions.isFetching && !ghanaRegions.data?.length && <p className="p-3 text-sm">Region list unavailable. Try searching for a city.</p>}
+                </div>
+              </div>
+              <div>
+                <p className="mb-2 text-xs font-semibold">Choose a city or town</p>
+                <div className="max-h-64 overflow-y-auto rounded-xl border p-1">
+                  {!ghanaRegion && <p className="p-3 text-sm text-slate-500">Select a region first.</p>}
+                  {ghanaCities.isFetching && <p className="p-3 text-sm">Loading towns…</p>}
+                  {ghanaRegion && ghanaCities.data?.map((city) => (
+                    <button key={city} type="button"
+                      className="w-full rounded-lg px-3 py-2.5 text-left text-sm hover:bg-slate-50"
+                      onClick={() => choose({ countryCode: 'GH', state: ghanaRegion.name, stateCode: ghanaRegion.code, city })}>
+                      {city}
+                    </button>
+                  ))}
+                  {ghanaRegion && !ghanaCities.isFetching && !ghanaCities.data?.length && <p className="p-3 text-sm text-slate-500">No towns available. Try searching above.</p>}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {!isBrazil && country !== 'GH' && !query.trim() && recentLocations.length === 0 && (
             <div className="grid min-h-48 place-items-center rounded-xl border border-dashed text-center text-sm text-slate-500">
               <div><MapPin className="mx-auto mb-2 size-6" aria-hidden="true" />Search for a city or area in {market.countryName}.</div>
             </div>

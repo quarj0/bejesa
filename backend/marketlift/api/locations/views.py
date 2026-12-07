@@ -9,6 +9,7 @@ from rest_framework.views import APIView
 
 from listings.models import Listing
 from marketlift.location.catalog import brazil_cities, brazil_state_payload
+from marketlift.location.ghana import ghana_states, ghana_cities
 from marketlift.location.service import geocode_locations, reverse_geocode_location
 from marketlift.location.tokens import encode_location_token
 from marketlift.location.validators import normalize_country_code, validate_coordinates
@@ -89,6 +90,9 @@ class LocationStatesView(APIView):
                 raise _drf(exc) from exc
             return Response({"states": rows, "mode": "catalog", "countryCode": country})
 
+        if country == "GH":
+            return Response({"states": ghana_states(), "mode": "starter_catalog", "countryCode": country})
+
         # For geocoder-driven countries this endpoint remains useful after inventory
         # exists, without pretending we maintain a complete government boundary catalog.
         qs = (
@@ -132,6 +136,8 @@ class LocationCitiesView(APIView):
                 {"cities": cities, "mode": "catalog", "countryCode": country}
             )
 
+        if country == "GH":
+            state = state.removeprefix("GH-")
         qs = Listing.objects.public().filter(country_code=country).exclude(city="")
         if state:
             qs = qs.filter(state_code__iexact=state)
@@ -140,6 +146,15 @@ class LocationCitiesView(APIView):
         cities = list(
             qs.order_by("city").values_list("city", flat=True).distinct()[:limit]
         )
+
+        if country == "GH":
+            seen = {value.casefold() for value in cities}
+            for city in ghana_cities(state, query):
+                if len(cities) >= limit:
+                    break
+                if city.casefold() not in seen:
+                    cities.append(city)
+                    seen.add(city.casefold())
 
         if query and len(cities) < limit:
             try:
@@ -168,7 +183,7 @@ class LocationCitiesView(APIView):
         return Response(
             {
                 "cities": cities,
-                "mode": "inventory+geocoder",
+                "mode": "starter_catalog+inventory+geocoder" if country == "GH" else "inventory+geocoder",
                 "countryCode": country,
             }
         )
