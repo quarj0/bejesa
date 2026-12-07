@@ -98,3 +98,12 @@ jobs:
       - run: flutter test
       - run: bash scripts/configure_native.sh
       - run: flutter build apk --debug --dart-define=MARKETLIFT_API_URL=https://api-dev.bejesa.com
+
+  migration-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/audit_migration.py
