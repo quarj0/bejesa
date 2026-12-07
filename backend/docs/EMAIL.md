@@ -11,8 +11,8 @@ Set these values in the backend deployment environment. Never commit the real AP
 
 ```dotenv
 RESEND_API_KEY=re_...
-DEFAULT_FROM_EMAIL=Marketlift <noreply@marketlift.com.br>
-MARKETLIFT_FRONTEND_URL=https://marketlift.com.br
+DEFAULT_FROM_EMAIL=Marketlift <noreply@bejesa.com>
+MARKETLIFT_FRONTEND_URL=https://bejesa.com
 ```
 
 The sender address or domain must be verified in Resend. Configure SPF, DKIM and
