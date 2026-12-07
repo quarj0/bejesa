@@ -181,7 +181,7 @@ def remove_listing(*, listing, actor, reason: str, request=None):
         user=listing.seller.user,
         notification_type="listing",
         title="Listing removed",
-        body=f"Your listing '{listing.title}' was removed from Marketlift.",
+        body=f"Your listing '{listing.title}' was removed from Bejesa.",
         href="/selling/listings",
         data={"reason": reason},
     )

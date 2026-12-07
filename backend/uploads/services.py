@@ -118,7 +118,7 @@ def _promote_upload_storage(asset: UploadAsset) -> UploadAsset:
         source_backend.delete(source_copy)
     except Exception:
         # The destination is already durable. Abandoned staging objects are also
-        # removed by Marketlift cleanup and should have a provider lifecycle rule.
+        # removed by Bejesa cleanup and should have a provider lifecycle rule.
         pass
     return asset
 

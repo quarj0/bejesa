@@ -1,7 +1,7 @@
 """Relevant, throttled email recommendations from a customer's own interests.
 
 Only public listings from the customer's market are eligible. No tracking
-outside Marketlift, sponsored placements, or automatic marketing consent.
+outside Bejesa, sponsored placements, or automatic marketing consent.
 """
 from datetime import timedelta
 
@@ -81,7 +81,7 @@ def recommend_for_user(*, user, now=None):
         user=user,
         notification_type="recommendation",
         title="A listing you might like",
-        body=f"{listing.title[:120]} is now available on Marketlift.",
+        body=f"{listing.title[:120]} is now available on Bejesa.",
         href=f"/listing/{listing.slug}",
         data={"listingId": str(listing.pk)},
     )

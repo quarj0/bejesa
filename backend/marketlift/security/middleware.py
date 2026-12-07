@@ -53,7 +53,7 @@ def _session_surface(request) -> str:
         or request.path.rstrip("/") == "/api/v1/auth/admin-login"
     ):
         return "admin"
-    if request.headers.get("X-Bejesa-Surface", "").strip().lower() == "admin":
+    if request.headers.get("X-Marketlift-Surface", "").strip().lower() == "admin":
         return "admin"
     return "marketplace"
 

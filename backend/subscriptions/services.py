@@ -116,7 +116,7 @@ def activate_paid_subscription(
         user=seller.user,
         notification_type="subscription",
         title=f"{plan.name} plan activated",
-        body="Your Marketlift seller plan is now active.",
+        body="Your Bejesa seller plan is now active.",
         href="/selling/plan",
     )
     return subscription

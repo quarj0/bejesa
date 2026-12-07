@@ -66,7 +66,7 @@ def _validate_payment_method(*, seller, method: str):
 
 def _split_name(full_name: str):
     bits = (full_name or "").strip().split(maxsplit=1)
-    return (bits[0] if bits else "Marketlift", bits[1] if len(bits) > 1 else "User")
+    return (bits[0] if bits else "Bejesa", bits[1] if len(bits) > 1 else "User")
 
 
 def build_payer(*, user, payer: dict | None, method: str):
@@ -351,7 +351,7 @@ def _send_to_provider(*, payment, payer, card, request=None):
         )
         create_admin_notifications(
             notification_type="payment",
-            title="Marketlift payment failed",
+            title="Bejesa payment failed",
             body=f"Payment {payment.reference} failed during provider checkout.",
             href="/payments",
             data={"paymentId": str(payment.id), "reference": payment.reference},
@@ -372,11 +372,11 @@ def sync_payment_from_provider(
     old = payment.status
     if result.currency and result.currency.upper() != payment.currency.upper():
         raise ValidationError(
-            "Payment provider returned a different currency than the Marketlift payment."
+            "Payment provider returned a different currency than the Bejesa payment."
         )
     if result.amount is not None and _money(result.amount) != _money(payment.amount):
         raise ValidationError(
-            "Payment provider returned a different amount than the Marketlift payment."
+            "Payment provider returned a different amount than the Bejesa payment."
         )
     payment.provider_order_id = result.order_id or payment.provider_order_id
     payment.provider_payment_id = result.payment_id or payment.provider_payment_id
@@ -425,14 +425,14 @@ def sync_payment_from_provider(
                 if new == Payment.Status.PAID
                 else f"Payment {payment.get_status_display().lower()}"
             ),
-            body=f"Marketlift payment {payment.reference} is {payment.get_status_display().lower()}.",
+            body=f"Bejesa payment {payment.reference} is {payment.get_status_display().lower()}.",
             href="/selling/payments",
             data={"payment_id": str(payment.id), "status": new},
         )
         if new == Payment.Status.FAILED:
             create_admin_notifications(
                 notification_type="payment",
-                title="Marketlift payment failed",
+                title="Bejesa payment failed",
                 body=f"Payment {payment.reference} changed to failed.",
                 href="/payments",
                 data={"paymentId": str(payment.id), "reference": payment.reference},

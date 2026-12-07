@@ -76,9 +76,9 @@ def _extract_verified(data: dict) -> ProviderResult:
 
 
 class PaystackProvider(BasePaymentProvider):
-    """Paystack Checkout provider for Marketlift service payments.
+    """Paystack Checkout provider for Bejesa service payments.
 
-    This integration only charges sellers for Marketlift plans/promotions. It is
+    This integration only charges sellers for Bejesa plans/promotions. It is
     deliberately not a buyer -> seller marketplace payment/split implementation.
     """
 

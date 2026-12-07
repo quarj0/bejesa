@@ -259,7 +259,7 @@ def _submit_ghana_refund_after_commit(
         row = GhanaPaystackClient().request_refund(
             transaction=transaction_id,
             amount_cents=amount_cents,
-            reason=reason or "Marketlift buyer protection",
+            reason=reason or "Bejesa buyer protection",
         )
         refund_id = str(row.get("id") or "").strip()
         if not refund_id:
