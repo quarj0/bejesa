@@ -89,7 +89,20 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
-      - run: pnpm audit --audit-level high
+      - name: Capture complete dependency audit
+        if: always()
+        run: |
+          pnpm audit --json > "$RUNNER_TEMP/bejesa-dependency-audit.json" || true
+      - name: Upload dependency audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bejesa-dependency-audit-${{ matrix.app }}
+          path: ${{ runner.temp }}/bejesa-dependency-audit.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Enforce high-severity dependency gate
+        run: pnpm audit --audit-level high
   mobile:
     runs-on: ubuntu-latest
     timeout-minutes: 35
