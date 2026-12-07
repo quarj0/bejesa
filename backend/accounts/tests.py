@@ -145,7 +145,7 @@ class AccountAvatarTests(TestCase):
         request = RequestFactory().post(
             "/graphql/",
             secure=True,
-            HTTP_HOST="api.marketlift.com.br",
+            HTTP_HOST="api.bejesa.com",
         )
 
         updated = update_profile(
@@ -157,7 +157,7 @@ class AccountAvatarTests(TestCase):
 
         self.assertEqual(
             updated.avatar_url,
-            f"https://api.marketlift.com.br/api/v1/uploads/{asset.id}/variants/thumbnail/",
+            f"https://api.bejesa.com/api/v1/uploads/{asset.id}/variants/thumbnail/",
         )
         asset.refresh_from_db()
         self.assertEqual(asset.status, UploadAsset.Status.ATTACHED)
