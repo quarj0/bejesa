@@ -7,7 +7,7 @@ import { createWorkersResponseStoreSelfContainedConfig } from "@vinext/cloudflar
 // Branch previews continue to use their own isolated response cache.
 export default defineConfig(async ({ isPreview }) => {
   const workerName =
-    process.env.MARKETLIFT_CF_WORKER_NAME === "bejesa-dev"
+    (process.env.BEJESA_CF_WORKER_NAME || process.env.MARKETLIFT_CF_WORKER_NAME) === "bejesa-dev"
       ? "bejesa-dev"
       : "bejesa";
 

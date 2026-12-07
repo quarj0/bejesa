@@ -1,6 +1,6 @@
-# Marketlift Admin
+# Bejesa Admin
 
-Standalone Next.js administration console for Marketlift.
+Standalone Next.js administration console for Bejesa.
 
 ## Production administration areas
 
@@ -21,8 +21,9 @@ Provider secrets are never stored or displayed in the browser. Configure them in
 ## Development
 
 ```bash
-pnpm install
-pnpm dev
+cp --update=none .env.example .env.local
+pnpm install --frozen-lockfile
+pnpm dev --port 3000
 pnpm lint
 pnpm build
 ```

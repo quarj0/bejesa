@@ -20,7 +20,7 @@ function resolveApiBaseUrl() {
       ? "https://api.bejesa.com"
       : "http://localhost:8000";
   const raw = (
-    process.env.NEXT_PUBLIC_MARKETLIFT_API_URL || defaultApiBase
+    process.env.NEXT_PUBLIC_BEJESA_API_URL?.trim() || process.env.NEXT_PUBLIC_MARKETLIFT_API_URL?.trim() || defaultApiBase
   ).replace(/\/+$/, "");
   if (typeof window === "undefined") return raw;
 

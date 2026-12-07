@@ -75,7 +75,7 @@ jobs:
       NEXT_PUBLIC_SITE_URL: http://localhost:3001
       NEXT_PUBLIC_MARKETPLACE_URL: http://localhost:3001
       NEXT_PUBLIC_ADMIN_URL: http://localhost:3000
-      NEXT_PUBLIC_MARKETLIFT_API_URL: http://localhost:8000
+      NEXT_PUBLIC_BEJESA_API_URL: http://localhost:8000
     steps:
       - uses: actions/checkout@v4
         with:
@@ -131,6 +131,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/audit_migration.py
+      - run: python3 scripts/report_branding.py
 
   lockfile-refresh:
     # Generate reviewable lockfiles with the real package manager and registry.

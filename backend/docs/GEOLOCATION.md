@@ -1,25 +1,25 @@
-# Marketlift geospatial location
+# Bejesa geospatial location
 
-Marketlift keeps human-readable listing location snapshots (`country_code`, `state`, `state_code`, `city`, `district`) and stores a private PostGIS `PointField` for distance/radius search. Exact listing coordinates are not exposed by the public listing/search serializers.
+Bejesa keeps human-readable listing location snapshots (`country_code`, `state`, `state_code`, `city`, `district`) and stores a private PostGIS `PointField` for distance/radius search. Exact listing coordinates are not exposed by the public listing/search serializers.
 
 ## Place resolution
 
-The geocoder is an adapter configured by `MARKETLIFT_GEOCODER_BACKEND`. Development defaults to the Nominatim adapter; production defaults to the disabled adapter so a production-appropriate provider/self-hosted endpoint can be selected explicitly.
+The geocoder is an adapter configured by `BEJESA_GEOCODER_BACKEND`. The current default is Nominatim. Configure a production-appropriate provider or self-hosted endpoint before launch; public Nominatim is limited to one request per second.
 
 Public endpoints:
 
-- `GET /api/v1/locations/search/?q=Campinas%2C%20Brazil`
-- `GET /api/v1/locations/reverse/?lat=-23.5505&lng=-46.6333`
+- `GET /api/v1/locations/search/?q=Kumasi&countryCode=GH`
+- `GET /api/v1/locations/reverse/?lat=6.6885&lng=-1.6244&countryCode=GH`
 
 Both return normalized location data plus a signed `locationToken`. Pass that token to `createListing`/`updateListing`. When a token is supplied, the backend ignores client-supplied location strings/coordinates and uses the signed resolver values.
 
-`MARKETLIFT_REQUIRE_RESOLVED_LISTING_LOCATION` defaults to true in production. This prevents arbitrary frontend strings from becoming canonical production listing locations.
+`BEJESA_REQUIRE_RESOLVED_LISTING_LOCATION` defaults to true in production. This prevents arbitrary frontend strings from becoming canonical production listing locations.
 
 ## Radius search
 
 REST is the primary public search API:
 
-`GET /api/v1/search/listings/?q=samsung+s21&lat=-23.5505&lng=-46.6333&radius_km=10&sort=distance`
+`GET /api/v1/search/listings/?q=samsung+s21&lat=6.6885&lng=-1.6244&radius_km=10&sort=distance`
 
 GraphQL `listingSearch` supports `latitude`, `longitude`, `radiusKm`, and `sort: "distance"` through the same search service. `nearbyListings` is now a true PostGIS radius query rather than same-city filtering.
 

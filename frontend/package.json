@@ -16,7 +16,7 @@
     "build:vinext": "vite build",
     "start:vinext": "vite preview",
     "deploy:vinext": "vinext-cloudflare deploy",
-    "deploy:dev:vinext": "MARKETLIFT_CF_WORKER_NAME=bejesa-dev NEXT_PUBLIC_SITE_URL=https://dev.bejesa.com NEXT_PUBLIC_MARKETPLACE_URL=https://dev.bejesa.com NEXT_PUBLIC_MARKETLIFT_API_URL=https://api-dev.bejesa.com NEXT_PUBLIC_ADMIN_URL=https://dash-dev.bejesa.com pnpm run deploy:vinext",
+    "deploy:dev:vinext": "BEJESA_CF_WORKER_NAME=bejesa-dev NEXT_PUBLIC_SITE_URL=https://dev.bejesa.com NEXT_PUBLIC_MARKETPLACE_URL=https://dev.bejesa.com NEXT_PUBLIC_BEJESA_API_URL=https://api-dev.bejesa.com NEXT_PUBLIC_ADMIN_URL=https://dash-dev.bejesa.com pnpm run deploy:vinext",
     "preview:vinext": "vinext-cloudflare previews deploy",
     "check:dev": "node scripts/check-dev-environment.mjs"
   },

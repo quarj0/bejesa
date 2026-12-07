@@ -34,9 +34,9 @@ const defaultMediaOrigin =
 const imageOrigins = [
   remotePattern("https://assets.bejesa.com"),
   remotePattern("https://api.pagar.me"),
-  remotePattern(process.env.NEXT_PUBLIC_MARKETLIFT_API_URL || defaultApiOrigin),
+  remotePattern(process.env.NEXT_PUBLIC_BEJESA_API_URL?.trim() || process.env.NEXT_PUBLIC_MARKETLIFT_API_URL || defaultApiOrigin),
   remotePattern(
-    process.env.NEXT_PUBLIC_MARKETLIFT_MEDIA_ORIGIN || defaultMediaOrigin,
+    process.env.NEXT_PUBLIC_BEJESA_MEDIA_ORIGIN?.trim() || process.env.NEXT_PUBLIC_MARKETLIFT_MEDIA_ORIGIN || defaultMediaOrigin,
   ),
 ].filter((pattern): pattern is RemotePattern => pattern !== null);
 

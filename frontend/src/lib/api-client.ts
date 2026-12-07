@@ -57,7 +57,7 @@ export class MarketliftApiError extends Error {
   }
 }
 
-const configuredApiBase = process.env.NEXT_PUBLIC_MARKETLIFT_API_URL?.trim();
+const configuredApiBase = process.env.NEXT_PUBLIC_BEJESA_API_URL?.trim() || process.env.NEXT_PUBLIC_MARKETLIFT_API_URL?.trim();
 
 function resolveApiBaseUrl() {
   const defaultApiBase =
