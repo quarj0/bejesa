@@ -8,7 +8,7 @@ plugins {
 }
 
 
-// Marketlift release signing (never fall back to the debug key).
+// Bejesa release signing (never fall back to the debug key).
 val signingProperties = Properties()
 val signingFile = rootProject.file("key.properties")
 if (signingFile.exists()) FileInputStream(signingFile).use { signingProperties.load(it) }
@@ -41,7 +41,7 @@ android {
         }
     }
 
-    namespace = "br.com.marketlift.marketlift_mobile"
+    namespace = "com.bejesa.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -52,7 +52,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "br.com.marketlift.marketlift_mobile"
+        applicationId = "com.bejesa.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

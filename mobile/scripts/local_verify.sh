@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-API_URL="${MARKETLIFT_API_URL:-https://api.marketlift.com.br}"
-ORIGIN="${MARKETLIFT_WEBSOCKET_ORIGIN:-https://marketlift.com.br}"
+API_URL="${MARKETLIFT_API_URL:-https://api.bejesa.com}"
+ORIGIN="${MARKETLIFT_WEBSOCKET_ORIGIN:-https://bejesa.com}"
 API_URL="${API_URL%/}"
 
 if ! command -v flutter >/dev/null 2>&1; then

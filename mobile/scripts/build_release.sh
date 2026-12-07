@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-: "${MARKETLIFT_API_URL:=https://api.marketlift.com.br}"
-: "${MARKETLIFT_WEBSOCKET_ORIGIN:=https://marketlift.com.br}"
+: "${MARKETLIFT_API_URL:=https://api.bejesa.com}"
+: "${MARKETLIFT_WEBSOCKET_ORIGIN:=https://bejesa.com}"
 if [[ "$MARKETLIFT_API_URL" != https://* || "$MARKETLIFT_WEBSOCKET_ORIGIN" != https://* ]]; then
   echo 'Release endpoints must use HTTPS.' >&2
   exit 1

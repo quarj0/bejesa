@@ -3,7 +3,8 @@ set -euo pipefail
 
 # Run from mobile/
 cd "$(dirname "$0")/.."
-flutter create . --platforms=android,ios --org br.com.marketlift --project-name marketlift_mobile
+flutter create . --platforms=android,ios --org com.bejesa --project-name marketlift_mobile
+# Existing versioned Android runner uses com.bejesa.app. Generated iOS runner is adjusted below.
 
 python3 - <<'PY'
 from pathlib import Path
@@ -16,7 +17,7 @@ import xml.etree.ElementTree as ET
 # generated Java registrant. The hook is idempotent across flutter create runs.
 root_gradle = Path('android/build.gradle.kts')
 if root_gradle.exists():
-    marker = '// Marketlift: AGP9 legacy-KGP compatibility for package_info_plus'
+    marker = '// Bejesa: AGP9 legacy-KGP compatibility for package_info_plus'
     source = root_gradle.read_text()
     if marker not in source:
         root_gradle.write_text(source + '''\n\n''' + marker + '''\nsubprojects {\n    if (name == "package_info_plus") {\n        pluginManager.withPlugin("com.android.library") {\n            if (providers.gradleProperty("android.builtInKotlin").orNull != "true" &&\n                !pluginManager.hasPlugin("org.jetbrains.kotlin.android") &&\n                !pluginManager.hasPlugin("kotlin-android")) {\n                pluginManager.apply("org.jetbrains.kotlin.android")\n            }\n        }\n    }\n}\n''')
@@ -32,11 +33,11 @@ for gradle_path in ('android/build.gradle.kts', 'android/settings.gradle.kts'):
 
 app_gradle = Path('android/app/build.gradle.kts')
 source = app_gradle.read_text()
-marker = '// Marketlift release signing (never fall back to the debug key).'
+marker = '// Bejesa release signing (never fall back to the debug key).'
 if marker not in source:
     source = 'import java.util.Properties\nimport java.io.FileInputStream\n\n' + source
     source = source.replace('android {', '''
-// Marketlift release signing (never fall back to the debug key).
+// Bejesa release signing (never fall back to the debug key).
 val signingProperties = Properties()
 val signingFile = rootProject.file("key.properties")
 if (signingFile.exists()) FileInputStream(signingFile).use { signingProperties.load(it) }
@@ -90,7 +91,7 @@ for permission in (
         root.insert(0, ET.Element('uses-permission', {a_name: permission}))
 app = root.find('application')
 if app is not None:
-    app.set('{http://schemas.android.com/apk/res/android}label', 'Marketlift')
+    app.set('{http://schemas.android.com/apk/res/android}label', 'Bejesa')
     app.set('{http://schemas.android.com/apk/res/android}usesCleartextTraffic', 'false')
     app.set('{http://schemas.android.com/apk/res/android}allowBackup', 'false')
     app.set('{http://schemas.android.com/apk/res/android}fullBackupContent', 'false')
@@ -109,15 +110,18 @@ if not plist.exists():
     raise SystemExit('Flutter iOS runner was not generated')
 with plist.open('rb') as fh:
     values = plistlib.load(fh)
-values['CFBundleDisplayName'] = 'Marketlift'
+values['CFBundleDisplayName'] = 'Bejesa'
+project = Path('ios/Runner.xcodeproj/project.pbxproj')
+if project.exists():
+    project.write_text(project.read_text().replace('com.bejesa.marketliftMobile', 'com.bejesa.app').replace('com.bejesa.marketlift_mobile', 'com.bejesa.app'))
 values['NSPhotoLibraryUsageDescription'] = (
-    'Allow Marketlift to select photos of items you choose to list for sale.'
+    'Allow Bejesa to select photos of items you choose to list for sale.'
 )
 values['NSCameraUsageDescription'] = (
-    'Allow Marketlift to take photos of items you choose to list for sale.'
+    'Allow Bejesa to take photos of items you choose to list for sale.'
 )
 values['NSLocationWhenInUseUsageDescription'] = (
-    'Marketlift uses your location only when you choose Nearby to find listings.'
+    'Bejesa uses your location only when you choose Nearby to find listings.'
 )
 with plist.open('wb') as fh:
     plistlib.dump(values, fh)
