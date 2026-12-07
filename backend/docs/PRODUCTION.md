@@ -29,20 +29,20 @@ Do **not** manage country enable/disable/default state through `.env` after the 
 Marketplace:
 
 ```dotenv
-NEXT_PUBLIC_SITE_URL=https://marketlift.com
-NEXT_PUBLIC_MARKETLIFT_API_URL=https://api.marketlift.com
-NEXT_PUBLIC_MARKETPLACE_URL=https://marketlift.com
-NEXT_PUBLIC_ADMIN_URL=https://dash.marketlift.com.br
+NEXT_PUBLIC_SITE_URL=https://bejesa.com
+NEXT_PUBLIC_MARKETLIFT_API_URL=https://api.bejesa.com
+NEXT_PUBLIC_MARKETPLACE_URL=https://bejesa.com
+NEXT_PUBLIC_ADMIN_URL=https://dash.bejesa.com
 # Set only if public media is served from a separate CDN/storage origin.
-NEXT_PUBLIC_MARKETLIFT_MEDIA_ORIGIN=https://assets.marketlift.com
+NEXT_PUBLIC_MARKETLIFT_MEDIA_ORIGIN=https://assets.bejesa.com
 ```
 
 Admin:
 
 ```dotenv
-NEXT_PUBLIC_MARKETLIFT_API_URL=https://api.marketlift.com
-NEXT_PUBLIC_MARKETPLACE_URL=https://marketlift.com
-NEXT_PUBLIC_ADMIN_URL=https://dash.marketlift.com.br
+NEXT_PUBLIC_MARKETLIFT_API_URL=https://api.bejesa.com
+NEXT_PUBLIC_MARKETPLACE_URL=https://bejesa.com
+NEXT_PUBLIC_ADMIN_URL=https://dash.bejesa.com
 NEXT_PUBLIC_MARKETLIFT_ENVIRONMENT=production
 ```
 
@@ -144,11 +144,11 @@ MARKETLIFT_BUYER_PROTECTION_HOURS=48
 
 Configure **two** Stripe event destinations:
 
-1. Snapshot payment events → `https://api.marketlift.com.br/api/v1/webhooks/stripe/`
+1. Snapshot payment events → `https://api.bejesa.com/api/v1/webhooks/stripe/`
    for Checkout Session, PaymentIntent, charge/refund/dispute and transfer events used
    by `commerce/stripe_webhooks.py`.
 2. Connected-account **Thin** events →
-   `https://api.marketlift.com.br/api/v1/webhooks/stripe/connect/`.
+   `https://api.bejesa.com/api/v1/webhooks/stripe/connect/`.
    Select **Connected accounts**, advanced options → **Thin**, then subscribe to:
    - `v2.core.account[requirements].updated`
    - `v2.core.account[configuration.recipient].capability_status_updated`
@@ -189,7 +189,7 @@ Set at minimum:
 ```dotenv
 MARKETLIFT_PAYMENTS_ENABLED=true
 PAYSTACK_SECRET_KEY=...
-PAYSTACK_CALLBACK_URL=https://marketlift.com/selling/payments
+PAYSTACK_CALLBACK_URL=https://bejesa.com/selling/payments
 ```
 
 Configure Paystack webhooks to the backend Paystack webhook endpoint used by `payments/api` and test a real provider test-mode payment before enabling the market.
