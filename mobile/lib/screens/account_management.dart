@@ -13,7 +13,7 @@ Future<void> openPolicy(BuildContext context, String path) async {
   if (!allowed.contains(path)) return;
   try {
     if (!await launchUrl(
-      Uri.https('marketlift.com.br', '/$path'),
+      Uri.https('bejesa.com', '/$path'),
       mode: LaunchMode.externalApplication,
     )) {
       throw Exception(
@@ -53,7 +53,7 @@ class LegalScreen extends StatelessWidget {
             ),
           const AboutListTile(
             applicationName: 'Marketlift',
-            applicationLegalese: 'Marketlift Company LTDA',
+            applicationLegalese: 'Bejesa',
           ),
         ],
       ),
