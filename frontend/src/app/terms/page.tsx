@@ -6,7 +6,7 @@ import { MarketplaceShell } from "@/components/layout/marketplace-shell";
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description:
-    "Read the Terms and Conditions governing the Marketlift marketplace operated by Marketlift Company LTDA.",
+    "Read the Terms and Conditions governing the Bejesa marketplace.",
   alternates: { canonical: "/terms" },
 };
 
