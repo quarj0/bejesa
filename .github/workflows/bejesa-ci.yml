@@ -1,0 +1,100 @@
+name: Bejesa verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bejesa-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: bejesa_ci
+          POSTGRES_USER: bejesa_ci
+          POSTGRES_PASSWORD: bejesa_ci
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U bejesa_ci" --health-interval 5s --health-timeout 5s --health-retries 15
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://bejesa_ci:bejesa_ci@127.0.0.1:5432/bejesa_ci
+      REDIS_URL: redis://127.0.0.1:6379/0
+      MARKETLIFT_MARKET_CODE: GH
+      MARKETLIFT_ENABLED_MARKETS: GH
+      MARKETLIFT_PAYMENTS_ENABLED: 'false'
+      MARKETLIFT_COMMERCE_ENABLED: 'false'
+      MARKETLIFT_GH_COMMERCE_ENABLED: 'false'
+      MARKETLIFT_GH_IDENTITY_LIVE_ENABLED: 'false'
+      MARKETLIFT_IDENTITY_VERIFICATION_ENABLED: 'false'
+      EMAIL_BACKEND: django.core.mail.backends.locmem.EmailBackend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gdal-bin libgdal-dev libgeos-dev
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --python 3.14
+      - run: uv run --no-sync python manage.py check
+      - run: uv run --no-sync python manage.py makemigrations --check --dry-run
+      - run: uv run --no-sync python manage.py test --noinput
+      - run: uv export --frozen --no-dev --no-hashes --no-emit-project -o /tmp/bejesa-requirements.txt
+      - run: uvx pip-audit -r /tmp/bejesa-requirements.txt
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [frontend, admin]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3001
+      NEXT_PUBLIC_MARKETPLACE_URL: http://localhost:3001
+      NEXT_PUBLIC_ADMIN_URL: http://localhost:3000
+      NEXT_PUBLIC_MARKETLIFT_API_URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm audit --audit-level high
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: bash scripts/configure_native.sh
+      - run: flutter build apk --debug --dart-define=MARKETLIFT_API_URL=https://api-dev.bejesa.com
