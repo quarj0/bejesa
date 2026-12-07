@@ -1,0 +1,93 @@
+name: Frontend checks
+
+# Only the tested release branch authored by the repository owner may run
+# a PR verification on this non-root, production-adjacent runner. Forks and
+# unrelated branches do not execute. Production secrets are not provided.
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketlift-frontend-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    # Only explicitly reviewed owner-authored PR branches can use this runner.
+    # Never run forked, unrelated, or non-owner PR code on the persistent VPS.
+    if: >-
+      github.ref == 'refs/heads/master' ||
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.user.login == 'quarj0' &&
+       (github.event.pull_request.head.ref == 'release/storefront-revert-recovery-20261109' ||
+        github.event.pull_request.head.ref == 'fix/dependabot-glob-security' ||
+        github.event.pull_request.head.ref == 'fix/persist-message-user-block-20261110' ||
+        github.event.pull_request.head.ref == 'feat/home-interest-recommendations-20261110' ||
+        (github.event.pull_request.number == 117 &&
+         github.event.pull_request.head.ref == 'fix/frontend-deployment-freshness')))
+    runs-on: [self-hosted, linux, x64, marketlift-ci]
+    timeout-minutes: 10
+    env:
+      CI: "true"
+      NODE_OPTIONS: "--max-old-space-size=1536"
+    steps:
+      - name: Checkout without persistent GitHub credentials
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Add preinstalled toolchain to Actions PATH
+        shell: bash
+        run: |
+          echo "/home/marketlift-ci/.local/node22/bin" >> "$GITHUB_PATH"
+          echo "/home/marketlift-ci/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Verify preinstalled toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version | cut -d. -f1)" = "v22"
+          test "$(pnpm --version | cut -d. -f1)" = "11"
+          git --version
+          node --version
+          pnpm --version
+          test "$(id -un)" = "marketlift-ci"
+          # Connecting to a Unix socket requires write access, not read.
+          test ! -w /var/run/docker.sock
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
+
+      - name: Verify dependency security guard
+        run: pnpm run test:dependency-security
+
+      - name: Verify persisted conversation blocking
+        run: node --test security/messaging-block-persistence.test.mjs
+
+      - name: Verify homepage recommendation safeguards
+        run: node --test security/home-recommendations.test.mjs
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Verify local Cloudflare/Vinext configuration
+        # Pure tests of preview/dev/production isolation; no provider login or deploy.
+        run: pnpm run test:cloudflare-config
+
+      - name: Guard customer Google authentication wiring
+        # Static regression guard: catches removal of Google sign-in from the
+        # login and registration pages without starting a memory-heavy server.
+        # Full browser tests remain in tests/ for a larger test environment.
+        run: node --test security/google-auth-wiring.test.mjs

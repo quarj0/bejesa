@@ -1,0 +1,92 @@
+# syntax=docker/dockerfile:1.7
+
+FROM python:3.14.6-slim-bookworm AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/app/.venv \
+    UV_PYTHON=/usr/local/bin/python3.14 \
+    UV_PYTHON_DOWNLOADS=never
+
+COPY --from=ghcr.io/astral-sh/uv:0.8.17 /uv /uvx /bin/
+
+WORKDIR /app
+
+# Build dependencies only.
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends \
+        build-essential \
+        libpq-dev \
+        libgdal-dev \
+        libgeos-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install third-party dependencies first so this layer is cached
+# until pyproject.toml or uv.lock changes.
+COPY pyproject.toml uv.lock ./
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync \
+        --frozen \
+        --no-dev \
+        --no-managed-python \
+        --no-install-project
+
+# Now copy the application.
+COPY . .
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync \
+        --frozen \
+        --no-dev \
+        --no-managed-python
+
+RUN /app/.venv/bin/python --version \
+    && /app/.venv/bin/python -c "import daphne; print('Daphne import OK')"
+
+# Static assets are immutable release artifacts; collect them in the image
+# rather than requiring the non-root runtime container to write at startup.
+# Use local build-time settings: no deployment secrets or database connection.
+RUN MARKETLIFT_ENV=development DJANGO_DEBUG=false \
+    /app/.venv/bin/python manage.py collectstatic --noinput
+
+FROM python:3.14.6-slim-bookworm AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/app/.venv/bin:${PATH}"
+
+WORKDIR /app
+
+# Runtime libraries only.
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends \
+        ca-certificates \
+        ffmpeg \
+        libpq5 \
+        libgdal32 \
+        libgeos-c1v5 \
+    && rm -rf /var/lib/apt/lists/* \
+    && addgroup --system marketlift \
+    && adduser \
+        --system \
+        --ingroup marketlift \
+        --home /app \
+        marketlift
+
+COPY --from=builder --chown=marketlift:marketlift /app /app
+
+USER marketlift
+
+EXPOSE 8000
+
+HEALTHCHECK \
+    --interval=15s \
+    --timeout=3s \
+    --start-period=90s \
+    --retries=6 \
+    CMD python -c "import os, socket; s = socket.create_connection(('127.0.0.1', int(os.environ.get('PORT') or '8000')), 2); s.close()"
+
+CMD ["sh", "scripts/start_web.sh"]

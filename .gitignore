@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+node_modules/
+.next/
+.venv/
+__pycache__/
+.dart_tool/

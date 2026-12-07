@@ -1,0 +1,165 @@
+import { test, expect, type Page } from '@playwright/test';
+import { mockApi, respond, listing } from './fixtures';
+
+async function setupPosting(page: Page, goods = false) {
+  await mockApi(page, true);
+  const category = { id: goods ? 'other' : 'services', name: goods ? 'Other' : 'Services', active: true, schemaVersion: 1, description: '', pricing: { mode: 'optional', label: 'Price' }, condition: { enabled: false, required: false, options: [] }, fields: [], subcategories: [] };
+  const submissions: Record<string, unknown>[] = [];
+  await page.route('http://127.0.0.1:8123/**/locations/search/**', route => respond(route, { results: [{ countryCode: 'BR', stateCode: 'SP', state: 'São Paulo', city: 'São Paulo', district: 'Centro', latitude: -23.55, longitude: -46.63, locationToken: 'test-signed-location' }] }));
+  await page.route('http://127.0.0.1:8123/graphql/**', async route => {
+    if (route.request().method() === 'OPTIONS') return respond(route, {});
+    const body = route.request().postDataJSON();
+    if (body.query.includes('CreateAndPublishListing')) {
+      submissions.push(body.variables.input);
+      return respond(route, { data: { createAndPublishListing: { ...listing('posting-test', 'São Paulo'), status: 'published', description: body.variables.input.description, category: 'services', images: [] } } });
+    }
+    if (body.query.includes('query Category(')) return respond(route, { data: { category } });
+    if (body.query.includes('query Categories')) return respond(route, { data: { categories: [category] } });
+    return route.fallback();
+  });
+  return submissions;
+}
+
+test('listing steps show Zod 4 field errors without throwing or validating future steps', async ({ page }) => {
+  await setupPosting(page);
+  const uncaughtValidation: string[] = [];
+  page.on('pageerror', error => {
+    if (/ZodError/.test(error.message)) uncaughtValidation.push(error.message);
+  });
+
+  await page.goto('/selling/listings/new');
+  await page.locator('input[name="title"]').fill('TEST two-step validation check');
+  await page.getByRole('button', { name: /Selecione a categoria|Choose a category/ }).click();
+  await page.locator('#marketlift-category-options').getByRole('button', { name: /Serviços|Services/ }).click();
+  await page.getByRole('button', { name: /Selecionar localização|Select location/ }).click();
+  const location = page.locator('#marketlift-post-location-fields');
+  await location.getByLabel(/Estado|State/, { exact: true }).selectOption('SP');
+  await location.getByLabel(/Cidade|City/, { exact: true }).fill('São Paulo');
+  await location.getByLabel(/Bairro|District|Neighborhood/, { exact: true }).fill('Centro');
+
+  const next = page.getByRole('button', { name: /Continuar|Continue/, exact: true });
+  await expect(next).toBeEnabled();
+  await next.click();
+  const description = page.locator('textarea[name="description"]');
+  await expect(description).toBeVisible();
+  expect(uncaughtValidation).toEqual([]);
+
+  // Description belongs to the details stage, not the initial item/location stage.
+  await next.click();
+  await expect(description.locator('xpath=..').locator('span.text-red-600')).toBeVisible();
+  expect(uncaughtValidation).toEqual([]);
+
+  await description.fill('TEST ONLY: listing description is long enough to proceed to review.');
+  await next.click();
+  await expect(page.getByText('TEST two-step validation check', { exact: true })).toBeVisible();
+  expect(uncaughtValidation).toEqual([]);
+});
+
+test('seller can complete and submit a service listing from the posting form', async ({ page }) => {
+  const submissions = await setupPosting(page);
+  await page.goto('/selling/listings/new');
+  await page.locator('input[name="title"]').fill('TEST listing posting check');
+  await page.getByRole('button', { name: /Selecione a categoria|Choose a category/ }).click();
+  await page.locator('#marketlift-category-options').getByRole('button', { name: /Serviços|Services/ }).click();
+  await page.getByRole('button', { name: /Selecionar localização|Select location/ }).click();
+  const location = page.locator('#marketlift-post-location-fields');
+  await location.getByLabel(/Estado|State/, { exact: true }).selectOption('SP');
+  await location.getByLabel(/Cidade|City/, { exact: true }).fill('São Paulo');
+  await location.getByLabel(/Bairro|District|Neighborhood/, { exact: true }).fill('Centro');
+  await page.getByRole('button', { name: /Continuar|Continue/, exact: true }).click();
+  await page.locator('textarea[name="description"]').fill('TEST ONLY: checking that a seller can submit a complete listing through the posting form.');
+  await page.getByRole('button', { name: /Continuar|Continue/, exact: true }).click();
+  await page.getByRole('button', { name: /Publicar anúncio|Publish listing|Post ad/ }).click();
+  await expect.poll(() => submissions.length).toBe(1);
+  await expect(page.getByRole('heading', { name: /publicado|published/i })).toBeVisible();
+  expect(submissions[0]).toMatchObject({ categoryId: 'services', title: 'TEST listing posting check', city: 'São Paulo', stateCode: 'SP', district: 'Centro', imageUploadIds: [] });
+});
+
+
+for (const directStorageBlocked of [false, true]) {
+  test(`seller can publish a product with three photos${directStorageBlocked ? ' when direct storage is unreachable' : ' after a deployment update'}`, async ({ page }) => {
+    const submissions = await setupPosting(page, true);
+    let serveNewVersion = false;
+    await page.route('**/app-version', async route => {
+      if (!serveNewVersion) return route.continue();
+      await route.fulfill({ contentType: 'text/plain', body: '11111111-1111-4111-8111-111111111111' });
+    });
+    let prepared = 0;
+    let proxied = 0;
+    await page.route('https://storage.example.invalid/**', route => route.abort('failed'));
+    await page.route('http://127.0.0.1:8123/api/v1/uploads/**', async route => {
+      if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': 'http://127.0.0.1:3101', 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS', 'Access-Control-Allow-Headers': 'content-type,x-csrftoken' } });
+      if (route.request().url().endsWith('/prepare/')) {
+        const id = `posting-photo-${++prepared}`;
+        return respond(route, { upload: { id }, target: { method: 'PUT', url: directStorageBlocked ? `https://storage.example.invalid/${id}` : `/api/v1/uploads/${id}/content/` }, fallbackUrl: `/api/v1/uploads/${id}/content/` });
+      }
+      if (route.request().method() === 'PUT') {
+        proxied++;
+        expect(route.request().headers()['x-csrftoken']).toBe('test');
+        expect(route.request().postDataBuffer()!.length).toBeGreaterThan(0);
+      }
+      return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': 'http://127.0.0.1:3101', 'Access-Control-Allow-Credentials': 'true', 'Access-Control-Allow-Methods': 'GET,POST,PUT,OPTIONS', 'Access-Control-Allow-Headers': 'content-type,x-csrftoken' } });
+    });
+    await page.goto('/selling/listings/new');
+    await page.locator('input[name="title"]').fill('TEST product posting check');
+    await page.getByRole('button', { name: /Selecione a categoria|Choose a category/ }).click();
+    await page.locator('#marketlift-category-options').getByRole('button', { name: /Outros|Other/ }).click();
+    await page.getByRole('button', { name: /Selecionar localização|Select location/ }).click();
+    const location = page.locator('#marketlift-post-location-fields');
+    await location.getByLabel(/Estado|State/, { exact: true }).selectOption('SP');
+    await location.getByLabel(/Cidade|City/, { exact: true }).fill('São Paulo');
+    await location.getByLabel(/Bairro|District|Neighborhood/, { exact: true }).fill('Centro');
+    const photos = await page.evaluate(() => [1, 2, 3].map(seed => {
+      const canvas = document.createElement('canvas'); canvas.width = 640; canvas.height = 480;
+      const ctx = canvas.getContext('2d')!;
+      let random = seed * 9013;
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 9; x++) {
+        random = (random * 1664525 + 1013904223) >>> 0;
+        const level = random % 256; ctx.fillStyle = `rgb(${level},${level},${level})`; ctx.fillRect(x * 72, y * 60, 72, 60);
+      }
+      return canvas.toDataURL('image/png').split(',')[1];
+    }));
+    await page.locator('input[type=file][accept*="image/png"]').setInputFiles(photos.map((base64, index) => ({ name: `test-item-view-${index}.png`, mimeType: 'image/png', buffer: Buffer.from(base64, 'base64') })));
+    const next = page.getByRole('button', { name: /Continuar|Continue/, exact: true });
+    await expect(next).toBeEnabled();
+    await next.click();
+    await page.locator('textarea[name="description"]').fill('TEST ONLY: checking a product listing with three photos through the upload and publish flow.');
+    await page.locator('input[name="price"]').fill('50');
+    if (!directStorageBlocked) {
+      serveNewVersion = true;
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+      const update = page.getByRole('button', { name: /Atualizar agora|Update now/ });
+      await expect(update).toBeEnabled();
+      // Storage failure must leave the draft in the current document.
+      await page.evaluate(() => {
+        const open = indexedDB.open;
+        indexedDB.open = () => { throw new DOMException('Storage disabled', 'SecurityError'); };
+        window.addEventListener('restore-test-storage', () => { indexedDB.open = open; }, { once: true });
+      });
+      await update.click();
+      await expect(page.getByRole('alert').filter({ hasText: /Não foi possível salvar o rascunho|could not save the draft/ })).toBeVisible();
+      await expect(page.locator('input[name="price"]')).toHaveValue('50');
+      await page.evaluate(() => window.dispatchEvent(new Event('restore-test-storage')));
+
+      serveNewVersion = false;
+      await Promise.all([page.waitForEvent('load'), update.click()]);
+      await expect(page.getByRole('status').filter({ hasText: /Rascunho e mídia restaurados|Draft and media restored/ })).toBeVisible();
+      await expect(page.locator('input[name="title"]')).toHaveValue('TEST product posting check');
+      // A later reload should still restore the same checkpoint after autosave.
+      page.once('dialog', dialog => dialog.accept());
+      await page.reload();
+      await expect(page.getByRole('status').filter({ hasText: /Rascunho e mídia restaurados|Draft and media restored/ })).toBeVisible();
+      await page.getByRole('button', { name: /Centro/ }).click();
+      await location.getByLabel(/Bairro|District|Neighborhood/, { exact: true }).fill('Centro');
+      await next.click();
+      await expect(page.locator('textarea[name="description"]')).toHaveValue(/checking a product listing/);
+      await expect(page.locator('input[name="price"]')).toHaveValue('50');
+    }
+    await page.getByRole('button', { name: /Continuar|Continue/, exact: true }).click();
+    await page.getByRole('button', { name: /Publicar anúncio|Publish listing|Post ad/ }).click();
+    await expect.poll(() => submissions.length).toBe(1);
+    await expect(page.getByRole('heading', { name: /publicado|published/i })).toBeVisible();
+    expect(submissions[0].imageUploadIds).toHaveLength(3);
+    expect(proxied).toBe(3);
+  });
+}

@@ -1,0 +1,4 @@
+component	source	branch	commit
+backend	quarj0/marketlift-backend	master	50167e698330f8406b87f99f358ce70c7d14e941
+frontend	quarj0/marketlift	master	9947fdc5871c8310fb911405678605d2a760e187
+admin	quarj0/marketlift-admin	main	c7dcccf7a52c9b4a9c6176556f02fc9995902c88

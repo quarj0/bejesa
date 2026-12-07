@@ -1,0 +1,117 @@
+name: Frontend checks
+
+# Dedicated, non-root repository-scoped runner on Contabo. The frontend is still
+# deployed by Vercel; the VPS only performs checks, never hosts this application.
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketlift-admin-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.user.login == 'quarj0')
+    runs-on: [self-hosted, linux, x64, marketlift-admin-ci]
+    timeout-minutes: 45
+    env:
+      CI: "true"
+      NODE_OPTIONS: "--max-old-space-size=2048"
+    steps:
+      - name: Verify production-adjacent runner isolation and aggregate limits
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -un)" = "gha-marketlift-admin"
+          # A Unix socket requires write permission to connect, not read.
+          test ! -w /var/run/docker.sock
+          python3 - <<'PY'
+          from pathlib import Path
+
+          cgroups = [
+              line.split(":", 2)
+              for line in Path("/proc/self/cgroup").read_text().splitlines()
+          ]
+          active = next((part[2] for part in cgroups if part[0] == "0"), "")
+          if not active or "/actions.runner.quarj0-marketlift-admin." not in active:
+              raise SystemExit("Admin CI is not inside its dedicated systemd runner service")
+          service = Path("/sys/fs/cgroup") / active.lstrip("/")
+          shared_slice = service.parent
+          if shared_slice.name != "marketlift-release-ci.slice":
+              raise SystemExit("Admin CI is not inside the shared CI budget slice")
+
+          def require_limits(path: Path, *, cpu_percent: int, memory_bytes: int, max_tasks: int):
+              try:
+                  memory = int((path / "memory.max").read_text().strip())
+                  quota, period = (path / "cpu.max").read_text().split()
+                  tasks = int((path / "pids.max").read_text().strip())
+                  quota, period = int(quota), int(period)
+              except (ValueError, OSError) as exc:
+                  raise SystemExit(f"Missing finite CI limits on {path.name}") from exc
+              if (
+                  memory > memory_bytes
+                  or quota <= 0 or period <= 0
+                  or quota * 100 > period * cpu_percent
+                  or tasks > max_tasks
+              ):
+                  raise SystemExit(f"Unsafe CI cgroup limits on {path.name}")
+
+          # These numeric limits are not secrets. Show them when diagnosing
+          # an installation so we can fix the host rather than bypass guards.
+          for scope in (service, shared_slice):
+              print(
+                  f"CI cgroup {scope.name}: "
+                  f"cpu.max={(scope / 'cpu.max').read_text().strip()}, "
+                  f"memory.max={(scope / 'memory.max').read_text().strip()}, "
+                  f"pids.max={(scope / 'pids.max').read_text().strip()}",
+                  flush=True,
+              )
+
+          gib = 1024**3
+          require_limits(
+              service, cpu_percent=150, memory_bytes=3 * gib, max_tasks=384
+          )
+          require_limits(
+              shared_slice, cpu_percent=175, memory_bytes=3 * gib, max_tasks=512
+          )
+          PY
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Node must be on PATH before pnpm's installer runs on a bare VPS.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.3.4
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm exec next build --webpack
+        env:
+          NEXT_PUBLIC_MARKETLIFT_API_URL: http://127.0.0.1:8123
+      - run: pnpm exec playwright install chromium
+      - run: pnpm test:e2e
+        env:
+          E2E_PRODUCTION: "1"
+      # Repo storage quota was exhausted. Upload is opt-in so a failure
+      # to allocate artifact storage cannot mask the actual test result.
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() && vars.MARKETLIFT_UPLOAD_CI_ARTIFACTS == 'true' }}
+        with:
+          name: browser-regressions
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

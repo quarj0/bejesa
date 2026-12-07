@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f9f8;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--background); font-size: 14px; }
+body { margin: 0; overflow-wrap: anywhere; background: var(--background); color: var(--foreground); font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; font-weight: 400; line-height: 1.45; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: #a7f3d0; color: #064e3b; }
+
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th { height: 42px; padding: 0 16px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; text-align: left; font-size: 10px; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; color: #64748b; white-space: nowrap; }
+.admin-table td { padding: 14px 16px; border-bottom: 1px solid #eef2f7; font-size: 13px; color: #475569; vertical-align: middle; }
+.admin-table tbody tr { transition: background .15s ease; }
+.admin-table tbody tr:hover { background: #fafcfb; }
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 767px) {
+  .admin-table { min-width: 780px; }
+}
+
+/* Admin UX polish */
+:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; }
+input[type="checkbox"] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+.table-scroll { position: relative; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.table-scroll::-webkit-scrollbar { height: 8px; }
+.table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+.admin-table td:first-child, .admin-table th:first-child { padding-left: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Accessibility: keyboard navigation, readable focus, high contrast, and skip navigation. */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: .75rem;
+  z-index: 200;
+  transform: translateY(-160%);
+  border-radius: .5rem;
+  background: #0f172a;
+  color: #fff;
+  padding: .65rem .9rem;
+  font-size: .875rem;
+  font-weight: 800;
+  transition: transform .15s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+
+:focus-visible {
+  outline: 3px solid #059669 !important;
+  outline-offset: 2px !important;
+  box-shadow: none;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #059669 !important;
+  outline-offset: 1px !important;
+}
+
+@media (prefers-contrast: more) {
+  .admin-table th { color: #334155; }
+  .admin-table td { color: #334155; }
+  button, input, select, textarea { border-color: #64748b; }
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight !important; }
+}
+
+
+/* Compact commerce-console typography
+   Keeps the admin information-dense and avoids oversized display weights. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+.font-black,
+.font-extrabold {
+  font-weight: 700 !important;
+}
+
+@media (min-width: 1024px) {
+  .text-4xl {
+    font-size: 2rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .text-3xl {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .text-2xl {
+    font-size: 1.5rem !important;
+    line-height: 1.25 !important;
+  }
+}
+
+/* Secondary admin copy sits on light surfaces and needs body-text contrast. */
+.admin-content .text-slate-400 {
+  color: var(--color-slate-600);
+}
