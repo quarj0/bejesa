@@ -48,8 +48,8 @@ class _GoogleSignInButtonState extends State<GoogleSignInButton> {
                               children: [
                                 Text(
                                   app.t(
-                                    'Ao continuar, você aceita os Termos de Uso e a Política de Privacidade do Marketlift.',
-                                    'By continuing, you accept Marketlift’s Terms of Use and Privacy Policy.',
+                                    'Ao continuar, você aceita os Termos de Uso e a Política de Privacidade do Bejesa.',
+                                    'By continuing, you accept Bejesa’s Terms of Use and Privacy Policy.',
                                   ),
                                 ),
                                 Wrap(

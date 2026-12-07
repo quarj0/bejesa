@@ -133,7 +133,7 @@ void main() {
     state.dispose();
   });
   test(
-    'Google result establishes Marketlift state and logout clears Google provider state',
+    'Google result establishes Bejesa state and logout clears Google provider state',
     () async {
       final api = GoogleTestApi();
       final provider = GoogleTestIdentity();
@@ -179,7 +179,7 @@ void main() {
     },
   );
   test(
-    'password and Google exchanges cannot race Marketlift session state',
+    'password and Google exchanges cannot race Bejesa session state',
     () async {
       final api = GoogleTestApi();
       final provider = GoogleTestIdentity()..pending = Completer<String?>();

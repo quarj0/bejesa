@@ -72,7 +72,7 @@ class _SellerVerificationScreenState extends State<SellerVerificationScreen> {
         title: const Text('Submit verification details?'),
         content: const Text(
           'Your identity number, legal name and date of birth will be sent to the '
-          'Marketlift verification service. Only submit your own information.',
+          'Bejesa verification service. Only submit your own information.',
         ),
         actions: [
           TextButton(

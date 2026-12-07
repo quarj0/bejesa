@@ -53,7 +53,7 @@ def _session_surface(request) -> str:
         or request.path.rstrip("/") == "/api/v1/auth/admin-login"
     ):
         return "admin"
-    if request.headers.get("X-Marketlift-Surface", "").strip().lower() == "admin":
+    if request.headers.get("X-Bejesa-Surface", "").strip().lower() == "admin":
         return "admin"
     return "marketplace"
 
@@ -322,6 +322,6 @@ class MaintenanceModeMiddleware:
             and request.user.is_staff
         ):
             return JsonResponse(
-                {"detail": "Marketlift is temporarily in maintenance mode."}, status=503
+                {"detail": "Bejesa is temporarily in maintenance mode."}, status=503
             )
         return self.get_response(request)

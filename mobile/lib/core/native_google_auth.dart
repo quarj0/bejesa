@@ -29,15 +29,15 @@ class AndroidGoogleIdentityProvider implements GoogleIdentityProvider {
       );
     if (_serverClientId != null && _serverClientId != serverClientId) {
       throw MarketliftFailure(
-        'Sign-in configuration changed. Restart Marketlift and try again.',
+        'Sign-in configuration changed. Restart Bejesa and try again.',
       );
     }
     _serverClientId = serverClientId;
     try {
       _initialization ??= _google.initialize(serverClientId: serverClientId);
       await _initialization;
-      // Always allow explicit account selection after Marketlift logout.
-      // Marketlift does not persist the Google token.
+      // Always allow explicit account selection after Bejesa logout.
+      // Bejesa does not persist the Google token.
       await _google.signOut();
       final account = await _google.authenticate();
       final token = account.authentication.idToken;
@@ -109,7 +109,7 @@ class NativeGoogleAuth {
       final user = objectOf(result['user']);
       if (result['authenticated'] != true || textOf(user['id']).isEmpty) {
         throw MarketliftFailure(
-          'Could not confirm your Marketlift session. Try again.',
+          'Could not confirm your Bejesa session. Try again.',
         );
       }
       return NativeGoogleResult(user: MarketUser.fromJson(user));

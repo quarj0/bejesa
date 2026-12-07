@@ -63,7 +63,7 @@ class PaystackWebhookView(APIView):
         data = payload.get("data") if isinstance(payload.get("data"), dict) else {}
         reference = str(data.get("reference") or "").strip()
 
-        # Marketlift service value is fulfilled only after our worker re-verifies
+        # Bejesa service value is fulfilled only after our worker re-verifies
         # the transaction directly with Paystack. Unknown events can be acknowledged.
         try:
             if event == "charge.success" and reference:

@@ -37,8 +37,8 @@ class _SellerDashboardScreenState extends State<SellerDashboardScreen> {
             const SizedBox(height: 12),
             Text(
               app.t(
-                'Comece a vender no Marketlift',
-                'Start selling on Marketlift',
+                'Comece a vender no Bejesa',
+                'Start selling on Bejesa',
               ),
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),

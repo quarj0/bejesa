@@ -52,7 +52,7 @@ class LegalScreen extends StatelessWidget {
               onTap: () => openPolicy(context, entry.key),
             ),
           const AboutListTile(
-            applicationName: 'Marketlift',
+            applicationName: 'Bejesa',
             applicationLegalese: 'Bejesa',
           ),
         ],

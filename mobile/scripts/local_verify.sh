@@ -16,7 +16,7 @@ if ! command -v dart >/dev/null 2>&1; then
   exit 1
 fi
 
-printf '\n== Marketlift mobile local preflight ==\n'
+printf '\n== Bejesa mobile local preflight ==\n'
 printf 'API: %s\nAllowed WebSocket origin: %s\n' "$API_URL" "$ORIGIN"
 printf '\n== Device and toolchain status ==\n'
 flutter --version
