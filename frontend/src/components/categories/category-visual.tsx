@@ -549,7 +549,7 @@ const photosById = new Map(
       .filter((id) => id === asset)
       .map((id) => [
         id,
-        `https://assets.marketlift.com.br/categories/photographic/v1/${asset}.webp`,
+        `https://assets.bejesa.com/categories/photographic/v1/${asset}.webp`,
       ] as const),
   ),
 );
