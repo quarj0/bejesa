@@ -204,19 +204,19 @@ class PaymentTests(TestCase):
         provider.name = "stripe"
         provider.create_order.side_effect = PaymentProviderError("provider timeout")
         with patch("payments.services.get_payment_provider", return_value=provider):
-            with self.assertRaises(ValidationError):
-                create_promotion_payment(
-                    seller=self.seller, listing=self.listing, product=self.product,
-                    method="card", idempotency_key=key,
-                )
+            attempt = create_promotion_payment(
+                seller=self.seller, listing=self.listing, product=self.product,
+                method="card", idempotency_key=key,
+            )
+            self.assertEqual(attempt.status, Payment.Status.PENDING)
             first = Payment.objects.get(idempotency_key=key)
             original_id, original_ref = first.pk, first.reference
             self.assertEqual(first.status, Payment.Status.PENDING)
-            with self.assertRaises(ValidationError):
-                create_promotion_payment(
-                    seller=self.seller, listing=self.listing, product=self.product,
-                    method="card", idempotency_key=key,
-                )
+            attempt = create_promotion_payment(
+                seller=self.seller, listing=self.listing, product=self.product,
+                method="card", idempotency_key=key,
+            )
+            self.assertEqual(attempt.status, Payment.Status.PENDING)
             replay = Payment.objects.get(idempotency_key=key)
             self.assertEqual(replay.pk, original_id)
             self.assertEqual(replay.reference, original_ref)
