@@ -28,7 +28,7 @@ from sellers.models import SellerProfile
 
 @override_settings(
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
-    MARKETLIFT_FRONTEND_URL="https://dev.marketlift.com.br",
+    MARKETLIFT_FRONTEND_URL="https://dev.bejesa.com",
     ANYMAIL={"RESEND_API_KEY": "test-key-do-not-send"},
     MARKETLIFT_RECOMMENDATIONS_ENABLED=True,
 )
@@ -197,7 +197,7 @@ class SettingsDeliveryIntegrationTests(TestCase):
         self.assertIn("List-Unsubscribe-Post", msg.extra_headers)
         self.assertIn("Unsubscribe:", msg.body)
         url = unsubscribe_url(opted)
-        path = url.removeprefix("https://api-dev.marketlift.com.br")
+        path = url.removeprefix("https://api-dev.bejesa.com")
         self.assertTrue(path.startswith("/api/v1/notifications/unsubscribe/"))
         self.assertEqual(self.client.get(path).status_code, 200)
         opted.settings.refresh_from_db()
@@ -242,7 +242,7 @@ class SettingsDeliveryIntegrationTests(TestCase):
                 "/graphql/",
                 {"query": operation},
                 content_type="application/json",
-                HTTP_ORIGIN="https://dev.marketlift.com.br",
+                HTTP_ORIGIN="https://dev.bejesa.com",
             ).json()
             self.assertIn("errors", result)
             self.assertEqual(MarketingCampaign.objects.count(), 0)
