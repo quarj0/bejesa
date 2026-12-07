@@ -10,10 +10,10 @@ class DatabaseSettingsTests(SimpleTestCase):
 
         self.assertEqual(config["ENGINE"], "django.contrib.gis.db.backends.postgis")
         self.assertEqual(config["HOST"], "127.0.0.1")
-        self.assertEqual(config["PORT"], 5433)
-        self.assertEqual(config["NAME"], "marketlift")
-        self.assertEqual(config["USER"], "marketlift")
-        self.assertEqual(config["PASSWORD"], "marketlift")
+        self.assertEqual(config["PORT"], 5544)
+        self.assertEqual(config["NAME"], "bejesa")
+        self.assertEqual(config["USER"], "bejesa")
+        self.assertEqual(config["PASSWORD"], "bejesa")
 
     def test_production_parses_neon_style_url_and_preserves_options(self):
         config = database_config(
