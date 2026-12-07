@@ -73,11 +73,11 @@ class MarketliftState extends ChangeNotifier {
             markets.where((m) => m['countryCode'] == preferred).firstOrNull ??
             active;
         if (selected.isNotEmpty) {
-          repository.countryCode = textOf(selected['countryCode'], 'BR');
+          repository.countryCode = textOf(selected['countryCode'], 'GH');
           repository.market = selected;
         }
       } catch (_) {
-        /* Previously configured Brazil browsing remains available offline. */
+        /* Previously configured market browsing remains available offline. */
       }
       account = await repository.session();
       if (signedIn) {

@@ -1,7 +1,7 @@
 {
-  "name": "Marketlift Brasil — Compre e venda",
-  "short_name": "Marketlift",
-  "description": "Compre e venda com vendedores locais no Brasil.",
+  "name": "Bejesa — Buy and sell locally",
+  "short_name": "Bejesa",
+  "description": "Buy and sell with local sellers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -27,5 +27,5 @@
     }
   ],
   "id": "/",
-  "lang": "pt-BR"
+  "lang": "en-GH"
 }

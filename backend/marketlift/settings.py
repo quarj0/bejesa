@@ -77,7 +77,7 @@ MARKETLIFT_MARKET_CURRENCY_SYMBOL = MARKETLIFT_MARKET.currency_symbol
 MARKETLIFT_MARKET_PAYMENT_METHODS = MARKETLIFT_MARKET.payment_methods
 
 SECRET_KEY = os.getenv(
-    "DJANGO_SECRET_KEY", "django-insecure-marketlift-local-development-only"
+    "DJANGO_SECRET_KEY", "django-insecure-bejesa-local-development-only"
 )
 SECRET_KEY_FALLBACKS = env_list("DJANGO_SECRET_KEY_FALLBACKS")
 DEBUG = env_bool("DJANGO_DEBUG", not IS_PRODUCTION)
@@ -163,7 +163,7 @@ ASGI_APPLICATION = "marketlift.asgi.application"
 
 DATABASE_URL = env_text("DATABASE_URL")
 
-LOCAL_DATABASE_URL = "postgresql://127.0.0.1:5433/marketlift"
+LOCAL_DATABASE_URL = "postgresql://127.0.0.1:5544/bejesa"
 
 
 def database_config(database_url: str, *, is_production: bool) -> dict:
@@ -254,7 +254,7 @@ CSRF_TRUSTED_ORIGINS = [
     MARKETLIFT_ADMIN_FRONTEND_URL,
 ]
 
-REDIS_URL = env_text("REDIS_URL", "redis://127.0.0.1:6379/0")
+REDIS_URL = env_text("REDIS_URL", "redis://127.0.0.1:6380/0")
 
 
 def redis_database_url(database: int) -> str:

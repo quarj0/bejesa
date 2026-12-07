@@ -31,7 +31,7 @@ tasks.register<Delete>("clean") {
 }
 
 
-// Marketlift: AGP9 legacy-KGP compatibility for package_info_plus
+// Bejesa: AGP9 legacy-KGP compatibility for package_info_plus
 subprojects {
     if (name == "package_info_plus") {
         pluginManager.withPlugin("com.android.library") {
