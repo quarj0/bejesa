@@ -91,7 +91,7 @@ class StripeBillingProvider(BasePaymentProvider):
         plan = SellerPlan.objects.select_for_update().get(pk=plan.pk)
         if not plan.stripe_product_id:
             product = self.call(self.client.v1.products.create, {
-                "name": f"Marketlift {plan.name}", "metadata": {"marketlift_plan": plan.code},
+                "name": f"Bejesa {plan.name}", "metadata": {"marketlift_plan": plan.code},
             }, {"idempotency_key": f"billing-product:{plan.pk}"}, operation="products.create")
             plan.stripe_product_id = product["id"]
             plan.save(update_fields=("stripe_product_id", "updated_at"))
@@ -132,7 +132,7 @@ class StripeBillingProvider(BasePaymentProvider):
         else:
             params.update(mode="payment", line_items=[{"quantity": 1, "price_data": {
                 "currency": payment.currency.lower(), "unit_amount": int(payment.amount * 100),
-                "product_data": {"name": f"Marketlift {payment.promotion_product.name}"},
+                "product_data": {"name": f"Bejesa {payment.promotion_product.name}"},
             }}], payment_intent_data={"metadata": metadata})
         result = self.call(self.client.v1.checkout.sessions.create, params, {"idempotency_key": payment.idempotency_key}, operation="checkout.sessions.create")
         return self.extract(result)

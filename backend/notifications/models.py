@@ -34,7 +34,7 @@ class Notification(UUIDTimeStampedModel):
 
 
 class WebPushSubscription(UUIDTimeStampedModel):
-    """One browser/PWA Push API subscription owned by a Marketlift account.
+    """One browser/PWA Push API subscription owned by a Bejesa account.
 
     The endpoint itself contains a bearer-like opaque token, so uniqueness is
     enforced with a SHA-256 digest rather than indexing the endpoint text.

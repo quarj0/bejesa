@@ -13,7 +13,7 @@ from subscriptions.models import SellerPlan
 
 
 class Command(BaseCommand):
-    help = "Seed Marketlift categories, category fields, seller plans, and promotion products."
+    help = "Seed Bejesa categories, category fields, seller plans, and promotion products."
 
     def add_arguments(self, parser):
         parser.add_argument(

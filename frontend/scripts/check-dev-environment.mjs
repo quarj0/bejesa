@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Verify the three stable Marketlift staging domains from an external network.
+ * Verify the three stable Bejesa staging domains from an external network.
  * No keys, accounts, or production services are used.
  *
  * Run: node scripts/check-dev-environment.mjs
@@ -38,7 +38,7 @@ async function probe(label, url, headers = {}) {
 }
 
 async function main() {
-  console.log("Marketlift stable development smoke check");
+  console.log("Bejesa stable development smoke check");
   console.log("No temporary Cloudflare preview domains or production API are permitted.\n");
 
   for (const [label, url] of [

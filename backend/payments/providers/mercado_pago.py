@@ -78,9 +78,9 @@ class MercadoPagoProvider(BasePaymentProvider):
             "total_amount": amount,
             "external_reference": payment.reference,
             "description": (
-                "Marketlift seller plan"
+                "Bejesa seller plan"
                 if payment.purpose == "subscription"
-                else "Marketlift listing promotion"
+                else "Bejesa listing promotion"
             ),
             "payer": payer,
             "transactions": {
