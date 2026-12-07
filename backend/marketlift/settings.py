@@ -15,6 +15,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / ".env")
 
+# Public Bejesa deployment namespace; preserve internal Django setting names.
+# Reject conflicting aliases rather than silently selecting another environment.
+for _key, _value in tuple(os.environ.items()):
+    if _key.startswith("BEJESA_"):
+        _legacy = "MARKETLIFT_" + _key.removeprefix("BEJESA_")
+        if _legacy in os.environ and os.environ[_legacy] != _value:
+            raise ImproperlyConfigured(f"Conflicting configuration: {_key} and {_legacy}")
+        os.environ[_legacy] = _value
+
+
 
 def env_bool(name: str, default: bool = False) -> bool:
     return os.getenv(name, str(default)).strip().lower() in {"1", "true", "yes", "on"}
@@ -53,7 +63,7 @@ MARKETLIFT_ENV = os.getenv("MARKETLIFT_ENV", "development").strip().lower()
 IS_PRODUCTION = MARKETLIFT_ENV in {"production", "prod", "staging"}
 
 # Market/country configuration. Domain code uses ISO country/currency values and
-# provider interfaces; Brazil is only the compatibility default. A deployment can
+# provider interfaces; Ghana is the initial deployment default. A deployment can
 # switch markets without rewriting listing/search/payment business logic.
 MARKETLIFT_MARKET_CODE = os.getenv("MARKETLIFT_MARKET_CODE", "GH").strip().upper()
 MARKETLIFT_MARKET = get_market_profile(MARKETLIFT_MARKET_CODE)
@@ -277,7 +287,7 @@ CHANNEL_LAYERS = {
         ),
         "CONFIG": {
             "hosts": [CHANNEL_REDIS_URL],
-            "prefix": os.getenv("MARKETLIFT_CHANNEL_PREFIX", "marketlift:channels"),
+            "prefix": os.getenv("MARKETLIFT_CHANNEL_PREFIX", "bejesa:channels"),
             "capacity": int(os.getenv("MARKETLIFT_CHANNEL_CAPACITY", "1000")),
             "expiry": int(os.getenv("MARKETLIFT_CHANNEL_EXPIRY_SECONDS", "60")),
         },
@@ -365,7 +375,7 @@ MARKETLIFT_STORAGE_BACKENDS = {
     )
 }
 MARKETLIFT_LOCAL_UPLOAD_ROOT = Path(
-    os.getenv("MARKETLIFT_LOCAL_UPLOAD_ROOT", BASE_DIR / ".marketlift-uploads")
+    os.getenv("MARKETLIFT_LOCAL_UPLOAD_ROOT", BASE_DIR / ".bejesa-uploads")
 )
 
 R2_ACCESS_KEY_ID = os.getenv("R2_ACCESS_KEY_ID", "").strip()
@@ -374,12 +384,12 @@ R2_ACCOUNT_ID = os.getenv("R2_ACCOUNT_ID", "").strip()
 R2_ENDPOINT_URL = os.getenv("R2_ENDPOINT_URL", "").strip()
 if not R2_ENDPOINT_URL and R2_ACCOUNT_ID:
     R2_ENDPOINT_URL = f"https://{R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-R2_PUBLIC_BUCKET = os.getenv("R2_PUBLIC_BUCKET", "marketlift-public").strip()
+R2_PUBLIC_BUCKET = os.getenv("R2_PUBLIC_BUCKET", "bejesa-public").strip()
 # R2_MEDIA_BUCKET remains accepted as a compatibility alias for deployments that
 # adopted the earlier env name before `R2_PRIVATE_BUCKET` was standardized.
-R2_PRIVATE_BUCKET = os.getenv("R2_PRIVATE_BUCKET", "marketlift-private").strip()
-R2_EVIDENCE_BUCKET = os.getenv("R2_EVIDENCE_BUCKET", "marketlift-evidence").strip()
-R2_TEMP_BUCKET = os.getenv("R2_TEMP_BUCKET", "marketlift-temp").strip()
+R2_PRIVATE_BUCKET = os.getenv("R2_PRIVATE_BUCKET", "bejesa-private").strip()
+R2_EVIDENCE_BUCKET = os.getenv("R2_EVIDENCE_BUCKET", "bejesa-evidence").strip()
+R2_TEMP_BUCKET = os.getenv("R2_TEMP_BUCKET", "bejesa-temp").strip()
 R2_PUBLIC_BASE_URL = os.getenv("R2_PUBLIC_BASE_URL", "").strip()
 
 MARKETLIFT_S3_ENDPOINT_URL = R2_ENDPOINT_URL
@@ -652,7 +662,7 @@ MARKETLIFT_GEOCODER_LANGUAGE = env_text(
     "MARKETLIFT_GEOCODER_LANGUAGE", MARKETLIFT_MARKET.geocoder_language
 )
 MARKETLIFT_GEOCODER_USER_AGENT = os.getenv(
-    "MARKETLIFT_GEOCODER_USER_AGENT", "Marketlift/0.1 development"
+    "MARKETLIFT_GEOCODER_USER_AGENT", "Bejesa/0.1 development"
 )
 MARKETLIFT_IBGE_LOCATIONS_BASE_URL = os.getenv(
     "MARKETLIFT_IBGE_LOCATIONS_BASE_URL",
@@ -740,7 +750,7 @@ CELERY_BEAT_SCHEDULE.update(
 
 _media_storage_options = {
     "location": os.getenv(
-        "MARKETLIFT_DJANGO_STORAGE_LOCATION", str(BASE_DIR / ".marketlift-remote")
+        "MARKETLIFT_DJANGO_STORAGE_LOCATION", str(BASE_DIR / ".bejesa-remote")
     ),
     "base_url": os.getenv("MARKETLIFT_DJANGO_STORAGE_BASE_URL", "/media/"),
 }
