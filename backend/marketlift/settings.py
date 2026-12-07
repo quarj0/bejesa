@@ -91,14 +91,16 @@ SECRET_KEY = os.getenv(
 )
 SECRET_KEY_FALLBACKS = env_list("DJANGO_SECRET_KEY_FALLBACKS")
 DEBUG = env_bool("DJANGO_DEBUG", not IS_PRODUCTION)
-ALLOWED_HOSTS = [
-    "api.bejesa.com",
-    "bejesa.com",
-    "dash.bejesa.com",
-    # Only the isolated staging backend accepts this fixed hostname.
-    # No wildcard branch-preview hosts are trusted.
-    *(["api-dev.bejesa.com"] if MARKETLIFT_ENV == "staging" else []),
-]
+def allowed_hosts_for_environment(environment: str) -> list[str]:
+    hosts = ["api.bejesa.com", "bejesa.com", "dash.bejesa.com"]
+    if environment == "staging":
+        hosts.append("api-dev.bejesa.com")
+    if environment == "development":
+        hosts.extend(["localhost", "127.0.0.1", "[::1]"])
+    return hosts
+
+
+ALLOWED_HOSTS = allowed_hosts_for_environment(MARKETLIFT_ENV)
 
 INSTALLED_APPS = [
     "daphne",
