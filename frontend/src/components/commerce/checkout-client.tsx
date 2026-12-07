@@ -247,7 +247,7 @@ export function CheckoutClient({ listingId }: { listingId: string }) {
           </div>
           <p className="mt-2 text-sm text-slate-500">
             {locale === "pt-BR"
-              ? "O pagamento é concluído no provedor seguro. O Marketlift libera os recebimentos do vendedor após o prazo de proteção."
+              ? "O pagamento é concluído no provedor seguro. O Bejesa libera os recebimentos do vendedor após o prazo de proteção."
               : `Payment is completed securely with ${isGhana ? "Paystack" : "Stripe"}. Seller funds are released only after delivery and the buyer-protection period.`}
           </p>
           {resumeUrl && (
@@ -391,7 +391,7 @@ export function CheckoutClient({ listingId }: { listingId: string }) {
           </div>
           <p className="mt-4 text-sm leading-6 text-slate-600">
             {isGhana
-              ? "Continue to Paystack to pay securely with Mobile Money or card. Marketlift never sees your card details."
+              ? "Continue to Paystack to pay securely with Mobile Money or card. Bejesa never sees your card details."
               : locale === "pt-BR"
                 ? "Você será direcionado ao Stripe para concluir o pagamento com segurança."
                 : "Continue to Stripe to complete payment securely."}
@@ -485,7 +485,7 @@ export function CheckoutClient({ listingId }: { listingId: string }) {
         <p className="mt-3 text-center text-[11px] leading-4 text-slate-500">
           {locale === "pt-BR" ? (
             <>
-              Ao continuar, o pedido fica registrado no Marketlift para entrega,
+              Ao continuar, o pedido fica registrado no Bejesa para entrega,
               suporte, disputa e reembolso. Você concorda com os{" "}
               <Link className="font-semibold text-brand-700 hover:underline" href="/terms">
                 Termos e Condições
@@ -498,7 +498,7 @@ export function CheckoutClient({ listingId }: { listingId: string }) {
             </>
           ) : (
             <>
-              By continuing, the order is recorded in Marketlift for
+              By continuing, the order is recorded in Bejesa for
               fulfillment, support, disputes and refunds. You agree to the{" "}
               <Link className="font-semibold text-brand-700 hover:underline" href="/terms">
                 Terms &amp; Conditions

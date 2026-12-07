@@ -115,7 +115,7 @@ function BrazilVerification() {
     <section className="rounded-2xl border bg-white p-5 sm:p-7" aria-labelledby="payment-identity-heading">
       <ShieldCheck className="size-9 text-brand-600" aria-hidden="true" />
       <h2 id="payment-identity-heading" className="mt-3 text-xl font-black">{text('Nível 2 — Identidade para pagamentos', 'Tier 2 — Identity for payments')}</h2>
-      <p className="mt-2 text-sm text-slate-600">{text('Necessário para receber pagamentos de anúncios pelo Marketlift. Conclua a verificação segura de identidade, que pode incluir um documento aceito, uma selfie e prova de vida.', 'Required to receive listing payments through Marketlift. Complete the secure identity check, which may include an accepted identity document, a selfie and a liveness check.')}</p>
+      <p className="mt-2 text-sm text-slate-600">{text('Necessário para receber pagamentos de anúncios pelo Bejesa. Conclua a verificação segura de identidade, que pode incluir um documento aceito, uma selfie e prova de vida.', 'Required to receive listing payments through Bejesa. Complete the secure identity check, which may include an accepted identity document, a selfie and a liveness check.')}</p>
       <VerificationStatus value={tier2} pt={pt} />
       {paymentIdentityVerified ? <div className="mt-4"><p className="text-sm text-brand-700">{text('Identidade verificada. Conclua também a ativação de pagamentos e os requisitos da sua conta.', 'Identity verified. Complete payment activation and any remaining account requirements.')}</p><Link href="/selling/payments" className="mt-3 inline-block font-bold text-brand-700 underline">{text('Configurar pagamentos', 'Set up payments')}</Link></div> : <>
         {!verifiedDetails && <p className="mt-4 text-sm font-semibold">{text('Conclua o Nível 1 primeiro.', 'Complete Tier 1 first.')}</p>}
@@ -127,7 +127,7 @@ function BrazilVerification() {
         {tier2 && tier2.status !== 'rejected' && <Button variant="outline" className="mt-3" disabled={refresh.isPending} onClick={() => refresh.mutate(tier2.id)}>{text('Atualizar situação', 'Refresh status')}</Button>}
       </>}
     </section>
-    <p className="text-xs leading-5 text-slate-500">{text('A verificação confirma dados ou identidade; não garante a qualidade do anúncio nem elimina todos os riscos. Negocie com cuidado e mantenha conversas e pagamentos no Marketlift.', 'Verification confirms details or identity; it does not guarantee a listing or remove every risk. Trade carefully and keep conversations and payments on Marketlift.')}</p>
+    <p className="text-xs leading-5 text-slate-500">{text('A verificação confirma dados ou identidade; não garante a qualidade do anúncio nem elimina todos os riscos. Negocie com cuidado e mantenha conversas e pagamentos no Bejesa.', 'Verification confirms details or identity; it does not guarantee a listing or remove every risk. Trade carefully and keep conversations and payments on Bejesa.')}</p>
   </div>;
 }
 

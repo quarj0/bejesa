@@ -32,22 +32,22 @@ export function SafeMeetupSuggestions({ location }: { location: Location }) {
   const copy = portuguese
     ? {
         title: "Encontre um ponto de encontro mais seguro",
-        body: "Prefira locais públicos, movimentados e com funcionários. Estas opções abrem uma busca no mapa e não usam os créditos de geocodificação do Marketlift.",
+        body: "Prefira locais públicos, movimentados e com funcionários. Estas opções abrem uma busca no mapa e não usam os créditos de geocodificação do Bejesa.",
         police: "Delegacia de polícia",
         mall: "Shopping center",
         cafe: "Café público movimentado",
-        note: "Confirme o local com a outra pessoa. O Marketlift não verifica nem garante a segurança de estabelecimentos externos.",
+        note: "Confirme o local com a outra pessoa. O Bejesa não verifica nem garante a segurança de estabelecimentos externos.",
         policeQuery: "delegacia de polícia",
         mallQuery: "shopping center",
         cafeQuery: "café movimentado",
       }
     : {
         title: "Find a safer meetup place",
-        body: "Prefer a staffed, busy public place. These options open a map search and do not use Marketlift geocoding credits.",
+        body: "Prefer a staffed, busy public place. These options open a map search and do not use Bejesa geocoding credits.",
         police: "Police station",
         mall: "Shopping centre",
         cafe: "Busy public café",
-        note: "Agree on the venue with the other person. Marketlift does not verify or guarantee third-party venues.",
+        note: "Agree on the venue with the other person. Bejesa does not verify or guarantee third-party venues.",
         policeQuery: "police station",
         mallQuery: "shopping centre",
         cafeQuery: "busy cafe",
