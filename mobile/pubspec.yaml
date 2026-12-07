@@ -1,5 +1,5 @@
 name: marketlift_mobile
-description: Native Android and iOS client for Marketlift Company LTDA.
+description: Native Android and iOS client for Bejesa.
 publish_to: none
 version: 0.1.0+1
 environment:
@@ -30,7 +30,7 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: ../public/icons/icon-512.png
+  image_path: ../frontend/public/icons/icon-512.png
   adaptive_icon_background: "#10203D"
-  adaptive_icon_foreground: ../public/icons/icon-512.png
+  adaptive_icon_foreground: ../frontend/public/icons/icon-512.png
   remove_alpha_ios: true
