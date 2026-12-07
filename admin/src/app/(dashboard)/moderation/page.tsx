@@ -169,7 +169,7 @@ export default function ModerationPage() {
                           Remove
                         </button>
                       }
-                      title="Remove approved listing from Marketlift?"
+                      title="Remove approved listing from Bejesa?"
                       description="The listing will become unavailable, but the earlier approval remains recorded as the final decision for that moderation case."
                       confirmLabel="Remove listing"
                       tone="danger"

@@ -192,7 +192,7 @@ function CategoryPolicyEditor({
               {category.active ? "Active" : "Hidden"}
             </span>
           </div>
-          <p className="mt-2 text-xs leading-5 text-slate-500">Control whether this category is classifieds-only or supports Marketlift checkout.</p>
+          <p className="mt-2 text-xs leading-5 text-slate-500">Control whether this category is classifieds-only or supports Bejesa checkout.</p>
         </div>
         <div className="grid flex-1 gap-4 lg:grid-cols-2 xl:max-w-3xl">
           <label className="text-[10px] font-black uppercase tracking-wide text-slate-400">
@@ -467,7 +467,7 @@ export function CommerceClient() {
       {loadFailed && !loading && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">Commerce data could not be loaded. Use Refresh to try again.</p>}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-xl border border-slate-200 bg-white p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Gross order value</p><p className="mt-2 text-xl font-black text-slate-900">{feedUnavailable ? "—" : <CurrencyValues rows={summary.currencies} field="grossCents" />}</p></div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Marketlift fees</p><p className="mt-2 text-xl font-black text-slate-900">{feedUnavailable ? "—" : <CurrencyValues rows={summary.currencies} field="marketplaceFeeCents" />}</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Bejesa fees</p><p className="mt-2 text-xl font-black text-slate-900">{feedUnavailable ? "—" : <CurrencyValues rows={summary.currencies} field="marketplaceFeeCents" />}</p></div>
         <div className="rounded-xl border border-slate-200 bg-white p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Seller funds held</p><p className="mt-2 text-xl font-black text-slate-900">{feedUnavailable ? "—" : <CurrencyValues rows={summary.currencies} field="heldSellerFundsCents" />}</p></div>
         <div className="rounded-xl border border-slate-200 bg-white p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">Open disputes</p><p className="mt-2 text-2xl font-black text-slate-900">{feedUnavailable ? "—" : summary.openDisputes}</p></div>
       </div>

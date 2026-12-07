@@ -383,7 +383,7 @@ export function SettingsClient() {
           <section className="rounded-xl border border-slate-200 bg-white">
             <Head
               title="Platform information"
-              desc="Core Marketlift configuration."
+              desc="Core Bejesa configuration."
               action={
                 <AdminButton variant="outline" onClick={openPlatformEditor}>
                   Edit
@@ -430,7 +430,7 @@ export function SettingsClient() {
             <div className="divide-y divide-slate-100 px-5">
               <Toggle
                 title="User registration"
-                description="Allow new users to create Marketlift accounts."
+                description="Allow new users to create Bejesa accounts."
                 enabled={config.allowNewRegistrations}
                 action={() =>
                   void update(

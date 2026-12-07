@@ -167,7 +167,7 @@ export function MarketingCampaigns() {
             disabled={busy !== null}
             onChange={(event) => setSubject(event.target.value)}
             className="mt-1 block h-11 w-full rounded-lg border border-slate-300 px-3 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-            placeholder="An update from Marketlift"
+            placeholder="An update from Bejesa"
           />
         </label>
         <label className="block text-sm font-semibold text-slate-800">

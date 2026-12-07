@@ -99,7 +99,7 @@ test("mobile admin dashboard exposes real operational navigation and keyboard se
   await expect(page.getByRole("heading", { name: /Welcome, Test/ })).toBeVisible();
   await expect(page.getByRole("link", { name: "Review queue", exact: true })).toBeVisible();
   await page.keyboard.press("Control+k");
-  await expect(page.getByRole("dialog", { name: /Search Marketlift admin/ })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: /Search Bejesa admin/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Open navigation" }).click();
   const navigation = page.getByRole("dialog", { name: "Administration navigation" });

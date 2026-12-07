@@ -96,7 +96,7 @@ export function EntityActions({
       {canModerate && !unavailableLifecycle && currentStatus !== "Rejected" && (
         <ActionDialog
           trigger={<AdminButton variant="danger">Remove listing</AdminButton>}
-          title="Remove listing from Marketlift?"
+          title="Remove listing from Bejesa?"
           description={`${name} will no longer be available in the marketplace. Any earlier moderation approval remains in the audit history.`}
           confirmLabel="Remove listing"
           tone="danger"

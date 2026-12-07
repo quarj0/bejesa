@@ -10,7 +10,7 @@ async function requestFetch(input: RequestInfo | URL, init: RequestInit = {}) {
     if (deadline.aborted) {
       throw new MarketliftApiError("The request timed out. Check the current status before retrying an action.", 408);
     }
-    throw new MarketliftApiError("Could not connect to the Marketlift API. Check your connection and try again.", 503);
+    throw new MarketliftApiError("Could not connect to the Bejesa API. Check your connection and try again.", 503);
   }
 }
 
