@@ -32,8 +32,9 @@ jobs:
     env:
       DATABASE_URL: postgresql://bejesa_ci:bejesa_ci@127.0.0.1:5432/bejesa_ci
       REDIS_URL: redis://127.0.0.1:6379/0
-      MARKETLIFT_MARKET_CODE: GH
-      MARKETLIFT_ENABLED_MARKETS: GH
+      MARKETLIFT_MARKET_CODE: BR
+      MARKETLIFT_ENABLED_MARKETS: BR,GH
+      MARKETLIFT_COMMERCE_PROVIDER: stripe
       MARKETLIFT_PAYMENTS_ENABLED: 'false'
       MARKETLIFT_COMMERCE_ENABLED: 'false'
       MARKETLIFT_GH_COMMERCE_ENABLED: 'false'
@@ -50,6 +51,12 @@ jobs:
       - run: uv run --no-sync python manage.py check
       - run: uv run --no-sync python manage.py makemigrations --check --dry-run
       - run: uv run --no-sync python manage.py test --noinput
+      - name: Ghana-specific regression suite
+        env:
+          MARKETLIFT_MARKET_CODE: GH
+          MARKETLIFT_ENABLED_MARKETS: GH
+          MARKETLIFT_COMMERCE_PROVIDER: paystack
+        run: uv run --no-sync python manage.py test payments.tests_ghana_marketplace verifications.tests_ghana_didit --noinput
       - run: uv export --frozen --no-dev --no-hashes --no-emit-project -o /tmp/bejesa-requirements.txt
       - run: uvx pip-audit -r /tmp/bejesa-requirements.txt
   web:
