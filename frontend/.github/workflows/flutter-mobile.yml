@@ -1,3 +1,5 @@
+# Inactive inherited workflow. Do not move to the repository root.
+# Bejesa uses the root .github/workflows/bejesa-ci.yml workflow.
 name: Flutter mobile
 on:
   pull_request:
@@ -30,7 +32,7 @@ jobs:
       - run: dart format lib test
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build apk --debug --dart-define=MARKETLIFT_API_URL=https://api.marketlift.com.br
+      - run: flutter build apk --debug --dart-define=MARKETLIFT_API_URL=https://api.bejesa.com
       - name: Upload Android debug APK
         if: success()
         uses: actions/upload-artifact@v4
