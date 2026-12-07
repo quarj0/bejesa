@@ -33,7 +33,7 @@ from sellers.models import SellerProfile
     MARKETLIFT_PAYMENTS_ENABLED=True,
     MARKETLIFT_COMMERCE_PROVIDER="stripe",
     PAYSTACK_SECRET_KEY="sk_test_ghana_marketplace",
-    MARKETLIFT_FRONTEND_URL="https://dev.marketlift.com.br",
+    MARKETLIFT_FRONTEND_URL="https://dev.bejesa.com",
     STRIPE_SECRET_KEY="sk_test_stripe",
     STRIPE_WEBHOOK_SECRET="whsec_stripe",
     STRIPE_CONNECT_WEBHOOK_SECRET="whsec_connect",
@@ -550,7 +550,7 @@ class GhanaCommerceTests(TestCase):
     @override_settings(
         MARKETLIFT_ENV="production",
         MARKETLIFT_GH_IDENTITY_LIVE_ENABLED=False,
-        PAYSTACK_SECRET_KEY="sk_live_test_placeholder",
+        PAYSTACK_SECRET_KEY="sk_live_fixture",
     )
     def test_production_requires_ghana_identity_approval(self):
         self.assertFalse(commerce_ready_for_country("GH"))
