@@ -5,9 +5,9 @@
  *
  * Run: node scripts/check-dev-environment.mjs
  */
-const site = "https://dev.marketlift.com.br";
-const admin = "https://dash-dev.marketlift.com.br";
-const api = "https://api-dev.marketlift.com.br";
+const site = "https://dev.bejesa.com";
+const admin = "https://dash-dev.bejesa.com";
+const api = "https://api-dev.bejesa.com";
 const timeout = Number(process.env.MARKETLIFT_CHECK_TIMEOUT_MS || 15000);
 
 let failures = 0;
