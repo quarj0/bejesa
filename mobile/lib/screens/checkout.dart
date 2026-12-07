@@ -12,7 +12,7 @@ import '../core/marketlift_state.dart';
 import '../design/marketlift_ui.dart';
 import '../models/market_models.dart';
 
-/// The app never accepts raw card numbers. Stripe's external hosted checkout
+/// The app never accepts raw card numbers. The provider's external hosted checkout
 /// completes payment, and webhook-confirmed server orders remain authoritative.
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({required this.listingId, super.key});
@@ -96,7 +96,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           content: const Text(
             'The order will be created with your selected '
             'fulfillment and payment method. Payment is completed '
-            'on the payment provider, outside Marketlift. You are not charged by this button.',
+            'on the payment provider, outside Bejesa. You are not charged by this button.',
           ),
           actions: [
             TextButton(
@@ -216,7 +216,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     ),
                   );
                 }
-                final currency = textOf(data['currency'], 'BRL');
+                final currency = textOf(data['currency'], textOf(state.repository.market['currency'], 'GHS'));
                 final countryCode = currency == 'GHS' ? 'GH' : 'BR';
                 final payments = currency == 'GHS'
                     ? ['mobile_money', 'card']
@@ -336,6 +336,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   trailing: Text(
                                     money(
                                       numberOf(quote.data!['totalCents']) / 100,
+                                      currency: textOf(quote.data!['currency'], currency),
                                     ),
                                   ),
                                 ),
