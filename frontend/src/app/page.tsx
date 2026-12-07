@@ -35,7 +35,7 @@ export default async function HomePage() {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: "Bejesa",
-      alternateName: ["Bejesa Ghana", "Bejesa Ghana"],
+      alternateName: ["Bejesa Ghana"],
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
@@ -60,7 +60,6 @@ export default async function HomePage() {
       "@id": `${siteUrl}/#website`,
       name: "Bejesa",
       alternateName: [
-        "Bejesa Ghana",
         "Bejesa Ghana",
         "bejesa.com",
       ],
