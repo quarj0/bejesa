@@ -194,7 +194,7 @@ export default function LoginPage() {
                       autoFocus
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
-                      placeholder="you@marketlift.com.br"
+                      placeholder="you@bejesa.com"
                       className="h-12 w-full rounded-xl border border-slate-200 pl-10 pr-3.5 text-sm outline-none focus:border-[#0b63f6] focus:ring-2 focus:ring-[#0b63f6]/10"
                     />
                   </div>
