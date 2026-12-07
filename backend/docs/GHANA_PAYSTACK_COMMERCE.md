@@ -21,10 +21,10 @@ Do not paste an API key into a frontend NEXT_PUBLIC variable. `PAYSTACK_CALLBACK
 Share the **same** Redis and Paystack secret with the Celery worker. Celery Beat schedules verification and settlement release; do not run two Beat instances. The Paystack Dashboard needs the signed webhook:
 
 ```text
-https://api-dev.marketlift.com.br/api/v1/webhooks/paystack/
+https://api-dev.bejesa.com/api/v1/webhooks/paystack/
 ```
 
-The same endpoint processes service payments and marketplace charges/transfers/refunds. Paystack signs the raw payload using HMAC-SHA512; Marketlift verifies it before queueing any event. Production callback: `https://api.marketlift.com.br/api/v1/webhooks/paystack/`.
+The same endpoint processes service payments and marketplace charges/transfers/refunds. Paystack signs the raw payload using HMAC-SHA512; Marketlift verifies it before queueing any event. Production callback: `https://api.bejesa.com/api/v1/webhooks/paystack/`.
 
 Apply the new migration and check the backend after deploying:
 
