@@ -1,3 +1,5 @@
+# Inactive inherited workflow. Do not move to the repository root.
+# Bejesa uses the root .github/workflows/bejesa-ci.yml workflow.
 name: CI
 
 on:
@@ -282,12 +284,12 @@ jobs:
               app.get("uuid") != os.environ["COOLIFY_DEV_APP_UUID"]
               or branch != "dev"
               or "quarj0/marketlift-backend" not in repository
-              or "api-dev.marketlift.com.br" not in hostnames
-              or "api.marketlift.com.br" in hostnames
+              or "api-dev.bejesa.com" not in hostnames
+              or "api.bejesa.com" in hostnames
           ):
               print("::error::Coolify UUID does not describe the isolated dev backend; deployment blocked.")
               sys.exit(1)
-          print("Verified Coolify target: backend dev branch on api-dev.marketlift.com.br")
+          print("Verified Coolify target: backend dev branch on api-dev.bejesa.com")
           PY
 
           # Recheck HEAD immediately before queuing to avoid deploying an
