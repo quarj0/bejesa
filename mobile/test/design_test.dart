@@ -10,7 +10,7 @@ void main() {
         home: const Scaffold(body: Brand()),
       ),
     );
-    expect(find.bySemanticsLabel('Marketlift'), findsOneWidget);
+    expect(find.bySemanticsLabel('Bejesa'), findsOneWidget);
   });
   testWidgets('empty state is accessible and readable', (tester) async {
     await tester.pumpWidget(
