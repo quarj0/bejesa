@@ -4,9 +4,9 @@ import { T } from "@/components/i18n/t";
 import { MarketplaceShell } from "@/components/layout/marketplace-shell";
 
 export const metadata: Metadata = {
-  title: "About Marketlift Brazil",
+  title: "About Bejesa",
   description:
-    "Learn about Marketlift, the Brazilian online marketplace for local classified listings across vehicles, property, electronics, fashion and more.",
+    "Learn about Bejesa, the online marketplace for local classified listings across vehicles, property, electronics, fashion and more.",
   alternates: { canonical: "/about" },
 };
 
@@ -23,7 +23,7 @@ export default function AboutPage() {
       <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="rounded-2xl border bg-white p-7 shadow-sm sm:p-10">
           <p className="text-sm font-bold uppercase tracking-wider text-brand-700">
-            Marketlift · Brazil
+            Bejesa · Ghana
           </p>
           <h1 className="mt-2 text-4xl font-black text-slate-950">
             <T id="about.title" />
