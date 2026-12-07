@@ -23,7 +23,7 @@ bash scripts/local_verify.sh       # Generates runners, analyzes, tests, builds 
 ```
 
 The preflight uses `https://api.bejesa.com` unless overridden.
-**Prefer staging:** `MARKETLIFT_API_URL=https://<your-staging-api> MARKETLIFT_WEBSOCKET_ORIGIN=https://<allowed-marketplace-origin> bash scripts/local_verify.sh`.
+**Prefer staging:** `BEJESA_API_URL=https://<your-staging-api> BEJESA_WEBSOCKET_ORIGIN=https://<allowed-marketplace-origin> bash scripts/local_verify.sh`.
 For offline-only unit/build testing, prefix `SKIP_API_CHECK=1`. This skips only the public health request, not later network-dependent tests on the phone.
 
 Install and run on Android:
@@ -31,13 +31,13 @@ Install and run on Android:
 ```bash
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
 flutter devices
-flutter run --dart-define=MARKETLIFT_API_URL=https://api.bejesa.com \
-  --dart-define=MARKETLIFT_WEBSOCKET_ORIGIN=https://bejesa.com
+flutter run --dart-define=BEJESA_API_URL=https://api.bejesa.com \
+  --dart-define=BEJESA_WEBSOCKET_ORIGIN=https://bejesa.com
 ```
 
 Use the same staging values used to build if testing staging. **Changing the API URL requires rebuilding the APK.** When using a local server, `localhost` inside a physical phone is the phone, not your computer: use a reachable LAN address or `adb reverse tcp:8000 tcp:8000` for an Android USB device. An HTTPS staging API is recommended; never weaken production TLS verification.
 
-On macOS, after `bash scripts/configure_native.sh`, run `flutter run -d <iOS-simulator-id> --dart-define=MARKETLIFT_API_URL=https://api.bejesa.com --dart-define=MARKETLIFT_WEBSOCKET_ORIGIN=https://bejesa.com`; `flutter devices` shows simulator IDs. A physical iPhone needs Xcode signing. **No iOS executable is supplied by Linux CI.**
+On macOS, after `bash scripts/configure_native.sh`, run `flutter run -d <iOS-simulator-id> --dart-define=BEJESA_API_URL=https://api.bejesa.com --dart-define=BEJESA_WEBSOCKET_ORIGIN=https://bejesa.com`; `flutter devices` shows simulator IDs. A physical iPhone needs Xcode signing. **No iOS executable is supplied by Linux CI.**
 
 ## 3. Automated checks (must pass before manual QA)
 

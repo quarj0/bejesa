@@ -120,7 +120,7 @@ jobs:
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: bash scripts/configure_native.sh
-      - run: flutter build apk --debug --dart-define=MARKETLIFT_API_URL=https://api-dev.bejesa.com
+      - run: flutter build apk --debug --dart-define=BEJESA_API_URL=https://api-dev.bejesa.com
 
   migration-audit:
     runs-on: ubuntu-latest

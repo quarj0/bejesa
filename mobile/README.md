@@ -17,7 +17,7 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 
 The script reports public backend health (HTTP 404 is a warning, not a build blocker), generates Android/iOS runners,
 runs Flutter analysis and unit tests, then builds a **debug APK**. Override
-`MARKETLIFT_API_URL` and `MARKETLIFT_WEBSOCKET_ORIGIN` for staging, rather
+`BEJESA_API_URL` and `BEJESA_WEBSOCKET_ORIGIN` for staging, rather
 than changing source code. An APK passing CI is not a substitute for device QA.
 
 ## Quick start
@@ -31,7 +31,7 @@ cd mobile
 bash scripts/configure_native.sh
 flutter analyze
 flutter test
-flutter run --dart-define=MARKETLIFT_API_URL=https://api.bejesa.com --dart-define=MARKETLIFT_WEBSOCKET_ORIGIN=https://bejesa.com
+flutter run --dart-define=BEJESA_API_URL=https://api.bejesa.com --dart-define=BEJESA_WEBSOCKET_ORIGIN=https://bejesa.com
 ```
 
 Use `flutter build appbundle --release` for a Play Store build after configuring
@@ -68,7 +68,7 @@ any plugins that still apply KGP to releases supporting built-in Kotlin:
 [Flutter's migration guide](https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin).
 
 The mobile WebSocket client supplies an `Origin` header because Django Channels
-validates it even for native clients. Set `MARKETLIFT_WEBSOCKET_ORIGIN` to an
+validates it even for native clients. Set `BEJESA_WEBSOCKET_ORIGIN` to an
 **exact origin permitted by the backend's**
 `MARKETLIFT_WEBSOCKET_ALLOWED_ORIGINS` (typically the marketplace frontend
 origin). The session cookie still provides authentication; `Origin` alone

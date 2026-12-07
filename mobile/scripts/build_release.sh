@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-: "${MARKETLIFT_API_URL:=https://api.bejesa.com}"
-: "${MARKETLIFT_WEBSOCKET_ORIGIN:=https://bejesa.com}"
-if [[ "$MARKETLIFT_API_URL" != https://* || "$MARKETLIFT_WEBSOCKET_ORIGIN" != https://* ]]; then
+: "${BEJESA_API_URL:=${MARKETLIFT_API_URL:-https://api.bejesa.com}}"
+: "${BEJESA_WEBSOCKET_ORIGIN:=${MARKETLIFT_WEBSOCKET_ORIGIN:-https://bejesa.com}}"
+if [[ "$BEJESA_API_URL" != https://* || "$BEJESA_WEBSOCKET_ORIGIN" != https://* ]]; then
   echo 'Release endpoints must use HTTPS.' >&2
   exit 1
 fi
@@ -14,5 +14,5 @@ fi
 flutter analyze --no-fatal-infos
 flutter test
 flutter build appbundle --release \
-  --dart-define="MARKETLIFT_API_URL=$MARKETLIFT_API_URL" \
-  --dart-define="MARKETLIFT_WEBSOCKET_ORIGIN=$MARKETLIFT_WEBSOCKET_ORIGIN" "$@"
+  --dart-define="BEJESA_API_URL=$BEJESA_API_URL" \
+  --dart-define="BEJESA_WEBSOCKET_ORIGIN=$BEJESA_WEBSOCKET_ORIGIN" "$@"

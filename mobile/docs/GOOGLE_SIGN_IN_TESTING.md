@@ -31,8 +31,8 @@ bash scripts/configure_native.sh
 flutter analyze --no-fatal-infos
 flutter test
 flutter build apk --debug \
-  --dart-define=MARKETLIFT_API_URL=https://YOUR-STAGING-API \
-  --dart-define=MARKETLIFT_WEBSOCKET_ORIGIN=https://YOUR-STAGING-FRONTEND
+  --dart-define=BEJESA_API_URL=https://YOUR-STAGING-API \
+  --dart-define=BEJESA_WEBSOCKET_ORIGIN=https://YOUR-STAGING-FRONTEND
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
 ```
 

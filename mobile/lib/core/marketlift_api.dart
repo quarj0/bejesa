@@ -17,8 +17,11 @@ class MarketliftApi {
     : baseUrl =
           (baseUrl ??
                   const String.fromEnvironment(
-                    'MARKETLIFT_API_URL',
-                    defaultValue: 'https://api.bejesa.com',
+                    'BEJESA_API_URL',
+                    defaultValue: String.fromEnvironment(
+                      'MARKETLIFT_API_URL',
+                      defaultValue: 'https://api.bejesa.com',
+                    ),
                   ))
               .replaceAll(RegExp(r'/$'), ''),
       _dio = Dio(
@@ -52,8 +55,11 @@ class MarketliftApi {
   /// Django Channels validates websocket Origin even for non-browser clients.
   /// The origin must also be configured in the backend allowed origins.
   static const websocketOrigin = String.fromEnvironment(
-    'MARKETLIFT_WEBSOCKET_ORIGIN',
-    defaultValue: 'https://bejesa.com',
+    'BEJESA_WEBSOCKET_ORIGIN',
+    defaultValue: String.fromEnvironment(
+      'MARKETLIFT_WEBSOCKET_ORIGIN',
+      defaultValue: 'https://bejesa.com',
+    ),
   );
 
   Map<String, String> get socketHeaders => {
