@@ -55,7 +55,7 @@ IS_PRODUCTION = MARKETLIFT_ENV in {"production", "prod", "staging"}
 # Market/country configuration. Domain code uses ISO country/currency values and
 # provider interfaces; Brazil is only the compatibility default. A deployment can
 # switch markets without rewriting listing/search/payment business logic.
-MARKETLIFT_MARKET_CODE = os.getenv("MARKETLIFT_MARKET_CODE", "BR").strip().upper()
+MARKETLIFT_MARKET_CODE = os.getenv("MARKETLIFT_MARKET_CODE", "GH").strip().upper()
 MARKETLIFT_MARKET = get_market_profile(MARKETLIFT_MARKET_CODE)
 MARKETLIFT_ENABLED_MARKET_CODES = env_list(
     "MARKETLIFT_ENABLED_MARKETS", MARKETLIFT_MARKET_CODE
@@ -82,12 +82,12 @@ SECRET_KEY = os.getenv(
 SECRET_KEY_FALLBACKS = env_list("DJANGO_SECRET_KEY_FALLBACKS")
 DEBUG = env_bool("DJANGO_DEBUG", not IS_PRODUCTION)
 ALLOWED_HOSTS = [
-    "api.marketlift.com.br",
-    "marketlift.com.br",
-    "dash.marketlift.com.br",
+    "api.bejesa.com",
+    "bejesa.com",
+    "dash.bejesa.com",
     # Only the isolated staging backend accepts this fixed hostname.
     # No wildcard branch-preview hosts are trusted.
-    *(["api-dev.marketlift.com.br"] if MARKETLIFT_ENV == "staging" else []),
+    *(["api-dev.bejesa.com"] if MARKETLIFT_ENV == "staging" else []),
 ]
 
 INSTALLED_APPS = [
@@ -225,21 +225,21 @@ STORAGES = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 MARKETLIFT_FRONTEND_URL = env_text(
-    "MARKETLIFT_FRONTEND_URL", "https://marketlift.com.br"
+    "MARKETLIFT_FRONTEND_URL", "https://bejesa.com"
 )
 MARKETLIFT_ADMIN_FRONTEND_URL = env_text(
-    "MARKETLIFT_ADMIN_FRONTEND_URL", "https://dash.marketlift.com.br"
+    "MARKETLIFT_ADMIN_FRONTEND_URL", "https://dash.bejesa.com"
 )
 _BROWSER_ORIGINS = f"{MARKETLIFT_FRONTEND_URL},{MARKETLIFT_ADMIN_FRONTEND_URL}"
 
 MARKETLIFT_FRONTEND_URL = env_text(
     "MARKETLIFT_FRONTEND_URL",
-    "https://marketlift.com.br",
+    "https://bejesa.com",
 ).rstrip("/")
 
 MARKETLIFT_ADMIN_FRONTEND_URL = env_text(
     "MARKETLIFT_ADMIN_FRONTEND_URL",
-    "https://dash.marketlift.com.br",
+    "https://dash.bejesa.com",
 ).rstrip("/")
 
 CORS_ALLOWED_ORIGINS = [
@@ -467,7 +467,7 @@ ANYMAIL = {
 
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL",
-    "Marketlift <noreply@marketlift.com.br>",
+    "Bejesa <noreply@bejesa.com>",
 )
 
 # Provider-backed capabilities are disabled for the initial production release.
@@ -504,7 +504,7 @@ MARKETLIFT_COMMERCE_ENABLED = env_bool("MARKETLIFT_COMMERCE_ENABLED", False)
 # because the Paystack key already handles marketplace service billing.
 MARKETLIFT_GH_COMMERCE_ENABLED = env_bool("MARKETLIFT_GH_COMMERCE_ENABLED", False)
 # Marketplace buyer/seller commerce. Stripe Connect is the production provider.
-MARKETLIFT_COMMERCE_PROVIDER = os.getenv("MARKETLIFT_COMMERCE_PROVIDER", "stripe").strip().lower()
+MARKETLIFT_COMMERCE_PROVIDER = os.getenv("MARKETLIFT_COMMERCE_PROVIDER", "paystack").strip().lower()
 STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "").strip()
 STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "").strip()
 STRIPE_CONNECT_WEBHOOK_SECRET = os.getenv(
