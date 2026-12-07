@@ -150,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 TextButton(
                   onPressed: () => context.push('/register'),
                   child: Text(
-                    app.t('Criar conta no Marketlift', 'Create an account'),
+                    app.t('Criar conta no Bejesa', 'Create an account'),
                   ),
                 ),
               ],
@@ -482,7 +482,7 @@ class AccountScreen extends StatelessWidget {
               ),
               const SizedBox(height: 15),
               Text(
-                app.t('Sua conta Marketlift', 'Your Marketlift account'),
+                app.t('Sua conta Bejesa', 'Your Bejesa account'),
                 style: const TextStyle(
                   fontSize: 21,
                   fontWeight: FontWeight.w700,
@@ -856,7 +856,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 final uri = Uri.tryParse(notification.href);
                                 if (uri != null &&
                                     (uri.host.isEmpty ||
-                                        uri.host == 'marketlift.com.br') &&
+                                        uri.host == 'bejesa.com') &&
                                     (uri.scheme.isEmpty ||
                                         uri.scheme == 'https') &&
                                     uri.path.startsWith('/')) {
