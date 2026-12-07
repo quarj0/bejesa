@@ -156,7 +156,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const router = useRouter();
   const { canAccess, dashboard, toast } = useAdminData();
   const environment = (
-    process.env.NEXT_PUBLIC_MARKETLIFT_ENVIRONMENT ||
+    process.env.NEXT_PUBLIC_BEJESA_ENVIRONMENT || process.env.NEXT_PUBLIC_MARKETLIFT_ENVIRONMENT ||
     process.env.NODE_ENV ||
     "development"
   ).replace(/\b\w/g, (c) => c.toUpperCase());
