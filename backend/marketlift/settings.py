@@ -193,7 +193,7 @@ def database_config(database_url: str, *, is_production: bool) -> dict:
         conn_health_checks=True,
     )
     if using_local_fallback:
-        config.update(USER="marketlift", PASSWORD="marketlift")
+        config.update(USER="bejesa", PASSWORD="bejesa")
     config.setdefault("OPTIONS", {}).setdefault(
         "connect_timeout",
         int(os.getenv("MARKETLIFT_DEPENDENCY_TIMEOUT_SECONDS", "5")),
