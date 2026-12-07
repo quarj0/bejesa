@@ -13,7 +13,7 @@ const listingFields =
 class MarketliftRepository {
   MarketliftRepository(this.api);
   final MarketliftApi api;
-  String countryCode = 'BR';
+  String countryCode = 'GH';
   Map<String, dynamic> market = {'countryCode': 'BR', 'currency': 'BRL'};
 
   Future<Map<String, dynamic>> capabilities() => api.get('/api/v1/market/');

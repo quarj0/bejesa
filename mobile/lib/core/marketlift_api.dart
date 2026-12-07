@@ -18,7 +18,7 @@ class MarketliftApi {
           (baseUrl ??
                   const String.fromEnvironment(
                     'MARKETLIFT_API_URL',
-                    defaultValue: 'https://api.marketlift.com.br',
+                    defaultValue: 'https://api.bejesa.com',
                   ))
               .replaceAll(RegExp(r'/$'), ''),
       _dio = Dio(
@@ -53,7 +53,7 @@ class MarketliftApi {
   /// The origin must also be configured in the backend allowed origins.
   static const websocketOrigin = String.fromEnvironment(
     'MARKETLIFT_WEBSOCKET_ORIGIN',
-    defaultValue: 'https://marketlift.com.br',
+    defaultValue: 'https://bejesa.com',
   );
 
   Map<String, String> get socketHeaders => {

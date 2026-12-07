@@ -62,7 +62,7 @@ const configuredApiBase = process.env.NEXT_PUBLIC_MARKETLIFT_API_URL?.trim();
 function resolveApiBaseUrl() {
   const defaultApiBase =
     process.env.NODE_ENV === "production"
-      ? "https://api.marketlift.com.br"
+      ? "https://api.bejesa.com"
       : "http://localhost:8000";
   const raw = (configuredApiBase || defaultApiBase).replace(/\/+$/, "");
   if (typeof window === "undefined") return raw;
@@ -192,7 +192,7 @@ export async function graphqlRequest<T>(
       process.env.NEXT_PUBLIC_MARKETPLACE_URL?.trim();
     const fallbackOrigin =
       process.env.NODE_ENV === "production"
-        ? "https://marketlift.com.br"
+        ? "https://bejesa.com"
         : "http://localhost:3001";
 
     try {
@@ -202,7 +202,7 @@ export async function graphqlRequest<T>(
       );
       serverOrigin =
         process.env.NODE_ENV === "production" && isLoopback
-          ? "https://marketlift.com.br"
+          ? "https://bejesa.com"
           : parsed.origin;
     } catch {
       serverOrigin = fallbackOrigin;
