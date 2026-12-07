@@ -5,16 +5,16 @@ import { HomepageContent } from "@/components/marketplace/homepage-content";
 import { publicCategories, publicHomeFeed } from "@/lib/public-data";
 
 export const metadata: Metadata = {
-  title: "Marketlift Brasil — Compre e venda online",
+  title: "Bejesa — Buy and sell locally",
   description:
-    "Compre e venda carros, celulares, eletrônicos, imóveis, moda e muito mais perto de você no Marketlift Brasil.",
+    "Buy and sell cars, phones, electronics, property, fashion and more near you on Bejesa.",
   alternates: { canonical: "/" },
 };
 
 async function HomepageData() {
   const [categories, feed] = await Promise.all([
     publicCategories(),
-    publicHomeFeed("BR"),
+    publicHomeFeed("GH"),
   ]);
 
   return (
@@ -27,15 +27,15 @@ async function HomepageData() {
 
 export default async function HomePage() {
   const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://marketlift.com.br"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://bejesa.com"
   ).replace(/\/+$/, "");
   const structuredData = [
     {
       "@context": "https://schema.org",
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "Marketlift",
-      alternateName: ["Marketlift Brasil", "Marketlift Brazil"],
+      name: "Bejesa",
+      alternateName: ["Bejesa Ghana", "Bejesa Ghana"],
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
@@ -44,30 +44,30 @@ export default async function HomePage() {
         contentUrl: `${siteUrl}/brand/marketlift-mark.png`,
         width: 512,
         height: 512,
-        caption: "Marketlift",
+        caption: "Bejesa",
       },
       image: { "@id": `${siteUrl}/#logo` },
       description:
-        "Marketlift is a Brazilian online marketplace for local classified listings, connecting buyers and sellers of vehicles, property, electronics, fashion and everyday items.",
+        "Bejesa is an online marketplace for local classified listings, connecting buyers and sellers of vehicles, property, electronics, fashion and everyday items.",
       areaServed: {
         "@type": "Country",
-        name: "Brazil",
+        name: "Ghana",
       },
     },
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
-      name: "Marketlift",
+      name: "Bejesa",
       alternateName: [
-        "Marketlift Brasil",
-        "Marketlift Brazil",
-        "marketlift.com.br",
+        "Bejesa Ghana",
+        "Bejesa Ghana",
+        "bejesa.com",
       ],
       url: siteUrl,
       description:
-        "Brazilian marketplace for buying and selling through local classified listings.",
-      inLanguage: ["pt-BR", "en"],
+        "Marketplace for buying and selling through local classified listings.",
+      inLanguage: ["en", "pt-BR"],
       publisher: { "@id": `${siteUrl}/#organization` },
       about: { "@id": `${siteUrl}/#organization` },
       potentialAction: {
