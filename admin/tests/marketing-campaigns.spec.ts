@@ -47,7 +47,7 @@ test("admin marketing campaigns require explicit confirmation and show delivery 
         data = { data: { queueMarketingCampaign: { id: variables?.id, status: "queued" } } };
       } else if (query.includes("PlatformConfiguration")) {
         data = { data: { platformConfiguration: {
-          marketplaceName: "Marketlift", supportEmail: "support@marketlift.com.br",
+          marketplaceName: "Marketlift", supportEmail: "support@bejesa.com",
           allowNewRegistrations: true, allowSellerActivation: true,
           maintenanceMode: false, automatedListingFlagging: true,
           sellerVerificationRequired: true, defaultListingDurationDays: 90,
