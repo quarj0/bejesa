@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Personal-data erasure requested",
-  description: "Information about a Marketlift personal-data erasure request and retention review.",
+  description: "Information about a Bejesa personal-data erasure request and retention review.",
   robots: { index: false, follow: false },
 };
 
@@ -19,7 +19,7 @@ export default function AccountDeletionRequestedPage() {
       </p>
       <p className="mt-4 text-sm leading-7 text-slate-700">
         Records may have to be retained for legal obligations, open disputes or
-        fraud prevention. Contact Marketlift support if you need information about
+        fraud prevention. Contact Bejesa support if you need information about
         your request or wish to exercise additional privacy rights.
       </p>
       <div className="mt-6 flex flex-wrap gap-4">

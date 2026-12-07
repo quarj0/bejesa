@@ -6,7 +6,7 @@ import { SearchResultsClient } from "@/components/search/search-results-client";
 export const metadata: Metadata = {
   title: "Produtos à venda em todo o Brasil",
   description:
-    "Encontre carros, celulares, eletrônicos, moda, imóveis e muito mais de vendedores locais em todo o Brasil na Marketlift.",
+    "Find cars, phones, electronics, fashion, property and more from local sellers on Bejesa.",
   alternates: { canonical: "/search" },
 };
 

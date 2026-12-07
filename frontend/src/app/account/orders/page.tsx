@@ -36,7 +36,7 @@ function OrderCard({ order }: { order: CommerceOrder }) {
       window.clearInterval(interval);
     };
   }, []);
-  const title = String(order.listingSnapshot.title || (locale === "pt-BR" ? "Pedido Marketlift" : "Marketlift order"));
+  const title = String(order.listingSnapshot.title || (locale === "pt-BR" ? "Pedido Bejesa" : "Bejesa order"));
   const image = String((order.listingSnapshot.images as string[] | undefined)?.[0] || "/images/listing-placeholder.svg");
   const deliveryPin = String(order.shipment?.deliveryPin || "");
   const pixCode = useMemo(() => String(order.payment?.checkoutData?.qr_code || ""), [order.payment?.checkoutData]);
@@ -152,7 +152,7 @@ function OrderCard({ order }: { order: CommerceOrder }) {
       {order.fulfillmentMethod === "local_delivery" && order.status === "out_for_delivery" && (
         <div className="mt-4 space-y-1 text-sm text-slate-600">
           <strong>{locale === "pt-BR" ? "Como confirmar a entrega" : "How delivery is confirmed"}</strong>
-          <p className="mt-1 text-xs leading-5">{locale === "pt-BR" ? "Depois de receber o item, informe o PIN acima ao entregador. Ele registra o PIN no Marketlift e seu pedido muda automaticamente para entregue." : "After receiving the item, tell the rider the PIN above. The rider enters it in Marketlift and your order automatically changes to delivered."}</p>
+          <p className="mt-1 text-xs leading-5">{locale === "pt-BR" ? "Depois de receber o item, informe o PIN acima ao entregador. Ele registra o PIN no Bejesa e seu pedido muda automaticamente para entregue." : "After receiving the item, tell the rider the PIN above. The rider enters it in Bejesa and your order automatically changes to delivered."}</p>
         </div>
       )}
 
@@ -219,7 +219,7 @@ export default function OrdersPage() {
         </div>
         {query.isLoading && <PageLoading label={locale === "pt-BR" ? "Carregando pedidos..." : "Loading orders..."} />}
         {query.isError && <InlineError title={locale === "pt-BR" ? "Não foi possível carregar seus pedidos" : "Your orders could not be loaded"} description={locale === "pt-BR" ? "Tente novamente." : "Please try again."} onRetry={() => query.refetch()} />}
-        {!query.isLoading && !query.isError && orders.length === 0 && <EmptyState title={locale === "pt-BR" ? "Nenhum pedido ainda" : "No orders yet"} description={locale === "pt-BR" ? "Quando você comprar um item pelo checkout do Marketlift, ele aparecerá aqui." : "Items purchased through Marketlift checkout will appear here."} href="/search" action={locale === "pt-BR" ? "Ver anúncios" : "Browse listings"} />}
+        {!query.isLoading && !query.isError && orders.length === 0 && <EmptyState title={locale === "pt-BR" ? "Nenhum pedido ainda" : "No orders yet"} description={locale === "pt-BR" ? "Quando você comprar um item pelo checkout do Bejesa, ele aparecerá aqui." : "Items purchased through Bejesa checkout will appear here."} href="/search" action={locale === "pt-BR" ? "Ver anúncios" : "Browse listings"} />}
         {orders.length > 0 && (
           <div className="space-y-4">
             {orders.map((order) => <OrderCard key={order.id} order={order} />)}

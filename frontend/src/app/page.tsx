@@ -40,8 +40,8 @@ export default async function HomePage() {
       logo: {
         "@type": "ImageObject",
         "@id": `${siteUrl}/#logo`,
-        url: `${siteUrl}/brand/marketlift-mark.png`,
-        contentUrl: `${siteUrl}/brand/marketlift-mark.png`,
+        url: `${siteUrl}/brand/bejesa-mark.svg`,
+        contentUrl: `${siteUrl}/brand/bejesa-mark.svg`,
         width: 512,
         height: 512,
         caption: "Bejesa",

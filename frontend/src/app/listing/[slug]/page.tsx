@@ -123,7 +123,7 @@ export async function generateMetadata({
   const { slug } = await params;
   let listing;
   try { listing = await publicListing(slug); }
-  catch { return { title: "Marketlift" }; }
+  catch { return { title: "Bejesa" }; }
 
   if (!listing) {
     return {
