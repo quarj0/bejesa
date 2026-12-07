@@ -176,7 +176,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   }
   return (
     <aside
-      aria-label="Marketlift administration"
+      aria-label="Bejesa administration"
       className="flex h-full w-68 flex-col bg-[#101b18] text-slate-300"
     >
       <div className="flex h-18.5 items-center border-b border-white/8 px-5">
@@ -195,7 +195,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </div>
           <div>
             <div className="text-[17px] font-black tracking-tight text-white">
-              Marketlift
+              Bejesa
             </div>
             <div className="text-[9px] font-bold uppercase tracking-[.24em] text-emerald-400">
               Admin console

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { default: "Bejesa Admin", template: "%s | Bejesa Admin" },
   description: "Bejesa marketplace administration, trust, revenue and operations console",
   robots: { index: false, follow: false },
-  icons: { icon: "/brand/marketlift-mark.png" },
+  icons: { icon: "/brand/bejesa-mark.svg" },
 };
 
 export const viewport: Viewport = {

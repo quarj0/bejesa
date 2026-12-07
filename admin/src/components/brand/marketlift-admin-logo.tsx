@@ -7,13 +7,13 @@ export function MarketliftAdminLogo({ onNavigate }: { onNavigate?: () => void })
       href="/dashboard"
       onClick={onNavigate}
       className="inline-flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#02122f]"
-      aria-label="Marketlift Admin dashboard"
+      aria-label="Bejesa Admin dashboard"
     >
       <Image
-        src="/brand/marketlift-logo.png"
-        alt="Marketlift"
-        width={1105}
-        height={195}
+        src="/brand/bejesa-logo.svg"
+        alt="Bejesa"
+        width={232}
+        height={64}
         priority
         className="h-auto w-36.25 object-contain sm:w-39.5"
       />

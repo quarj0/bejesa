@@ -12,24 +12,24 @@ interface MarketliftLogoProps {
 
 const logoSources = {
   compact: {
-    src: "/brand/marketlift-logo.png",
-    width: 1105,
-    height: 195,
+    src: "/brand/bejesa-logo.svg",
+    width: 232,
+    height: 64,
   },
   default: {
-    src: "/brand/marketlift-logo.png",
-    width: 1105,
-    height: 195,
+    src: "/brand/bejesa-logo.svg",
+    width: 232,
+    height: 64,
   },
   large: {
-    src: "/brand/marketlift-logo-full.png",
-    width: 1130,
-    height: 795,
+    src: "/brand/bejesa-logo-full.svg",
+    width: 320,
+    height: 220,
   },
   mark: {
-    src: "/brand/marketlift-mark.png",
-    width: 512,
-    height: 512,
+    src: "/brand/bejesa-mark.svg",
+    width: 64,
+    height: 64,
   },
 } as const;
 
@@ -43,7 +43,7 @@ export function MarketliftLogo({
   return (
     <Link
       href="/"
-      aria-label="Marketlift"
+      aria-label="Bejesa"
       className={cn(
         "inline-flex shrink-0 items-center overflow-hidden rounded-xl bg-ink-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950",
         size === "compact" && "gap-1",
@@ -53,14 +53,6 @@ export function MarketliftLogo({
     >
       {size === "compact" ? (
         <>
-          <Image
-            src={logoSources.mark.src}
-            alt=""
-            width={logoSources.mark.width}
-            height={logoSources.mark.height}
-            priority={priority}
-            className="block size-9 shrink-0 object-contain"
-          />
           <Image
             src={logoSources.compact.src}
             alt=""
@@ -73,7 +65,7 @@ export function MarketliftLogo({
       ) : (
         <Image
           src={source.src}
-          alt="Marketlift"
+          alt="Bejesa"
           width={source.width}
           height={source.height}
           priority={priority}

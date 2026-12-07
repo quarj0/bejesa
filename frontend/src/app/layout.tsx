@@ -60,15 +60,15 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [
       {
-        url: "/seo/marketlift-social-card.png",
-        width: 1732,
-        height: 908,
+        url: "/seo/bejesa-social-card.png",
+        width: 960,
+        height: 504,
         alt: "Bejesa — Buy, sell and grow locally",
       },
       {
-        url: "/seo/marketlift-social-square.png",
-        width: 1254,
-        height: 1254,
+        url: "/seo/bejesa-social-square.png",
+        width: 512,
+        height: 512,
         alt: "Bejesa — Buy, sell and grow locally",
       },
     ],
@@ -79,9 +79,9 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [
       {
-        url: "/seo/marketlift-social-card.png",
-        width: 1732,
-        height: 908,
+        url: "/seo/bejesa-social-card.png",
+        width: 960,
+        height: 504,
         alt: "Bejesa — Buy, sell and grow locally",
       },
     ],
@@ -89,17 +89,17 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/brand/marketlift-mark.png",
-        type: "image/png",
-        sizes: "512x512",
+        url: "/brand/bejesa-mark.svg",
+        type: "image/svg+xml",
+        sizes: "any",
       },
     ],
-    shortcut: "/brand/marketlift-mark.png",
+    shortcut: "/brand/bejesa-mark.svg",
     apple: [
       {
-        url: "/brand/marketlift-mark.png",
-        type: "image/png",
-        sizes: "512x512",
+        url: "/brand/bejesa-mark.svg",
+        type: "image/svg+xml",
+        sizes: "any",
       },
     ],
   },

@@ -103,10 +103,10 @@ export default function LoginPage() {
 
         <div className="relative">
           <Image
-            src="/brand/marketlift-logo.png"
-            alt="Marketlift"
-            width={1105}
-            height={195}
+            src="/brand/bejesa-logo.svg"
+            alt="Bejesa"
+            width={232}
+            height={64}
             priority
             className="h-auto w-62.5"
           />
@@ -120,7 +120,7 @@ export default function LoginPage() {
             Buy · Sell · Grow
           </p>
           <h1 className="mt-4 text-4xl font-black leading-tight xl:text-5xl">
-            Operate Marketlift with the same product rules users see.
+            Operate Bejesa with the same product rules users see.
           </h1>
           <p className="mt-5 max-w-lg text-sm leading-7 text-slate-300">
             Moderate marketplace risk, manage selling capacity, support customers
@@ -155,10 +155,10 @@ export default function LoginPage() {
           <div className="lg:hidden">
             <div className="rounded-2xl bg-[#02122f] p-4">
               <Image
-                src="/brand/marketlift-logo.png"
-                alt="Marketlift"
-                width={1105}
-                height={195}
+                src="/brand/bejesa-logo.svg"
+                alt="Bejesa"
+                width={232}
+                height={64}
                 priority
                 className="h-auto w-46.25"
               />
