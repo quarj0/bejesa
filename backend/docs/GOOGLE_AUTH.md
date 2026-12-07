@@ -18,7 +18,7 @@ continue using their dedicated email-code sign-in.
    accounts that should be able to test sign-in.
 2. Create an OAuth client of type **Web application**, preferably separate from
    production. Add this exact **Authorized redirect URI**:
-   `https://api-dev.marketlift.com.br/api/v1/auth/google/callback/`.
+   `https://api-dev.bejesa.com/api/v1/auth/google/callback/`.
    The app uses redirects, so JavaScript origins and a frontend Google SDK are
    not required. The only scopes requested are `openid email profile`.
 3. In the backend dev deployment's secret/environment settings, set:
@@ -26,16 +26,16 @@ continue using their dedicated email-code sign-in.
    ```dotenv
    GOOGLE_OAUTH_CLIENT_ID=<dev web client ID>
    GOOGLE_OAUTH_CLIENT_SECRET=<dev web client secret>
-   GOOGLE_OAUTH_REDIRECT_URI=https://api-dev.marketlift.com.br/api/v1/auth/google/callback/
-   MARKETLIFT_FRONTEND_URL=https://dev.marketlift.com.br
+   GOOGLE_OAUTH_REDIRECT_URI=https://api-dev.bejesa.com/api/v1/auth/google/callback/
+   MARKETLIFT_FRONTEND_URL=https://dev.bejesa.com
    ```
 
 4. Deploy backend `dev` with `uv sync --frozen` and
    `python manage.py migrate --noinput` to create `accounts_googleidentity`.
    Deploy marketplace `dev`. No frontend OAuth environment variables are needed.
-5. `GET https://api-dev.marketlift.com.br/api/v1/auth/google/` must return
+5. `GET https://api-dev.bejesa.com/api/v1/auth/google/` must return
    `{"enabled":true}`. The Google button appears only when the backend is configured.
-   Open `https://dev.marketlift.com.br/register` or `/login` and complete consent.
+   Open `https://dev.bejesa.com/register` or `/login` and complete consent.
 
 For local development use an exact registered callback such as
 `http://localhost:8000/api/v1/auth/google/callback/` and frontend
@@ -45,8 +45,8 @@ consistent. Plain HTTP is accepted only on loopback outside production/staging.
 ## Production
 
 Use a separate production Web client and backend secret settings, callback
-`https://api.marketlift.com.br/api/v1/auth/google/callback/`, and frontend
-`https://marketlift.com.br`. Complete Google's audience/branding publication
+`https://api.bejesa.com/api/v1/auth/google/callback/`, and frontend
+`https://bejesa.com`. Complete Google's audience/branding publication
 requirements before allowing the general public to sign in. Configure the
 production API's existing secure cookies, CORS and CSRF trusted frontend origins
 normally. Register callbacks explicitly; wildcards and branch-preview domains
