@@ -6,7 +6,7 @@ import { T } from '@/components/i18n/t';
 
 export const metadata: Metadata = {
   title: 'Marketplace Safety',
-  description: 'Learn how to buy, sell, meet and communicate safely on Marketlift Brazil.',
+  description: 'Learn how to buy, sell, meet and communicate safely on Bejesa.',
   alternates: { canonical: '/safety' },
 };
 

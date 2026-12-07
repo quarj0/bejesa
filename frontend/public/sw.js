@@ -1,4 +1,4 @@
-const CACHE = "bejesa-shell-v5";
+const CACHE = "bejesa-shell-v6";
 const FALLBACK = "/offline";
 
 self.addEventListener("install", (event) =>

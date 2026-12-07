@@ -97,9 +97,9 @@ export const metadata: Metadata = {
     shortcut: "/brand/bejesa-mark.svg",
     apple: [
       {
-        url: "/brand/bejesa-mark.svg",
-        type: "image/svg+xml",
-        sizes: "any",
+        url: "/icons/bejesa-192.png",
+        type: "image/png",
+        sizes: "192x192",
       },
     ],
   },

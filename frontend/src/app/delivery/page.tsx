@@ -215,8 +215,8 @@ export default function DeliveryPage() {
             </h2>
             <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-500">
               {locale === "pt-BR"
-                ? "Esta conta não está habilitada como entregador Marketlift. O acesso é concedido e revogado pelo administrador."
-                : "This account is not enabled as a Marketlift rider. Rider access is granted and revoked by an administrator."}
+                ? "Esta conta não está habilitada como entregador Bejesa. O acesso é concedido e revogado pelo administrador."
+                : "This account is not enabled as a Bejesa rider. Rider access is granted and revoked by an administrator."}
             </p>
           </div>
         ) : ordersQuery.isLoading ? (
