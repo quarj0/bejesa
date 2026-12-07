@@ -117,3 +117,32 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/audit_migration.py
+
+  lockfile-refresh:
+    # Generate reviewable lockfiles with the real package manager and registry.
+    # No write token, no deployment and no bypass of frozen-lockfile checks.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name == 'push' && github.ref == 'refs/heads/migration/bejesa-foundation'
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [frontend, admin]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bejesa-lockfile-${{ matrix.app }}
+          path: ${{ matrix.app }}/pnpm-lock.yaml
+          if-no-files-found: error
+          retention-days: 3
