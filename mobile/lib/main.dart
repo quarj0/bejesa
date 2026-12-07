@@ -65,7 +65,7 @@ class _MarketliftAppState extends State<MarketliftApp> {
       if (data is! Map) return;
       final notice = data['notification'];
       if (notice is! Map) return;
-      final text = (notice['title'] ?? 'New Marketlift notification')
+      final text = (notice['title'] ?? 'New Bejesa notification')
           .toString();
       _messengerKey.currentState?.showSnackBar(
         SnackBar(
@@ -325,7 +325,7 @@ class _MarketliftAppState extends State<MarketliftApp> {
       ),
     ],
     errorBuilder: (_, state) => Scaffold(
-      appBar: AppBar(title: const Text('Marketlift')),
+      appBar: AppBar(title: const Text('Bejesa')),
       body: Center(
         child: FilledButton(
           onPressed: () => router.go('/'),
@@ -346,7 +346,7 @@ class _MarketliftAppState extends State<MarketliftApp> {
   Widget build(BuildContext context) {
     final state = context.watch<MarketliftState>();
     return MaterialApp.router(
-      title: 'Marketlift',
+      title: 'Bejesa',
       scaffoldMessengerKey: _messengerKey,
       debugShowCheckedModeBanner: false,
       theme: marketliftTheme(Brightness.light),

@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Marketlift Admin", template: "%s | Marketlift Admin" },
-  description: "Marketlift marketplace administration, trust, revenue and operations console",
+  title: { default: "Bejesa Admin", template: "%s | Bejesa Admin" },
+  description: "Bejesa marketplace administration, trust, revenue and operations console",
   robots: { index: false, follow: false },
   icons: { icon: "/brand/marketlift-mark.png" },
 };

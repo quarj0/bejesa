@@ -7,9 +7,9 @@ import { createWorkersResponseStoreSelfContainedConfig } from "@vinext/cloudflar
 // Branch previews continue to use their own isolated response cache.
 export default defineConfig(async ({ isPreview }) => {
   const workerName =
-    process.env.MARKETLIFT_CF_WORKER_NAME === "marketlift-dev"
-      ? "marketlift-dev"
-      : "marketlift";
+    process.env.MARKETLIFT_CF_WORKER_NAME === "bejesa-dev"
+      ? "bejesa-dev"
+      : "bejesa";
 
   const cache = await createWorkersResponseStoreSelfContainedConfig({
     worker: workerName,
@@ -39,7 +39,7 @@ export default defineConfig(async ({ isPreview }) => {
       },
       env: {
         ...cache.env,
-        // The helper sets worker: "marketlift", which becomes script_name in
+        // The helper sets worker: "bejesa", which becomes script_name in
         // upload metadata and targets production even in a Worker Preview.
         // cf's typed durableObject binding requires a worker, so use its raw
         // binding escape hatch to omit script_name and own this namespace.

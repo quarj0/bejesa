@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "assets.marketlift.com.br",
+        hostname: "assets.bejesa.com",
         pathname: "/**",
       },
     ],
