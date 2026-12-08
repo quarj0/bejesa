@@ -96,7 +96,7 @@ jobs:
         run: pnpm exec playwright test tests/ghana-location.spec.ts tests/market-entry-links.spec.ts
       - name: Upload failed browser diagnostics
         if: failure() && matrix.app == 'frontend'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bejesa-browser-failure
           path: |
@@ -110,7 +110,7 @@ jobs:
           pnpm audit --json > "$RUNNER_TEMP/bejesa-dependency-audit.json" || true
       - name: Upload dependency audit report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bejesa-dependency-audit-${{ matrix.app }}
           path: ${{ runner.temp }}/bejesa-dependency-audit.json
@@ -181,7 +181,7 @@ jobs:
           node-version: '24'
       - run: corepack enable
       - run: pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bejesa-lockfile-${{ matrix.app }}
           path: ${{ matrix.app }}/pnpm-lock.yaml
