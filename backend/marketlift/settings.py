@@ -59,6 +59,7 @@ def normalize_browser_origin(value: str) -> str:
 
 
 MARKETLIFT_ENV = os.getenv("MARKETLIFT_ENV", "development").strip().lower()
+MARKETLIFT_PUBLIC_API_URL = env_text("MARKETLIFT_PUBLIC_API_URL")
 # Staging runs with the same secure-cookie / HTTPS defaults as production.
 IS_PRODUCTION = MARKETLIFT_ENV in {"production", "prod", "staging"}
 

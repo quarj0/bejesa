@@ -4,19 +4,19 @@ Bejesa routes marketplace commerce by **seller country**. Brazil remains on Stri
 
 ## Required Coolify development environment
 
-Keep the existing Brazil Stripe variables unchanged. Set the following in the **development backend**:
+Use independent Bejesa test credentials; leave Brazil Stripe credentials unset for Ghana-only staging. Set the following in the **staging backend**:
 
 ```dotenv
-MARKETLIFT_COMMERCE_ENABLED=true
-MARKETLIFT_GH_COMMERCE_ENABLED=true
-MARKETLIFT_PAYMENTS_ENABLED=true
+BEJESA_COMMERCE_ENABLED=true
+BEJESA_GH_COMMERCE_ENABLED=true
+BEJESA_PAYMENTS_ENABLED=true
 PAYSTACK_SECRET_KEY=sk_test_REPLACE_WITH_REAL_KEY
 PAYSTACK_PUBLIC_KEY=pk_test_REPLACE_WITH_REAL_KEY
 # Keep the existing PAYSTACK_CALLBACK_URL already used for seller plan billing
 DIDIT_GH_WORKFLOW_ID=REPLACE_WITH_ACTUAL_WORKFLOW_ID
 ```
 
-Do not paste an API key into a frontend NEXT_PUBLIC variable. `PAYSTACK_CALLBACK_URL` is the existing service-billing callback configuration; marketplace checkout itself sends a verified return URL to the order list. Leave `MARKETLIFT_COMMERCE_PROVIDER=stripe` for Brazil. Enable Ghana in **Admin → Markets** and select `paystack` for billing, `didit` for identity. Configure country-specific plans and prices there.
+Do not paste an API key into a frontend NEXT_PUBLIC variable. `PAYSTACK_CALLBACK_URL` is the existing service-billing callback configuration; marketplace checkout itself sends a verified return URL to the order list. Set `BEJESA_COMMERCE_PROVIDER=paystack` for Ghana staging. Enable Ghana in **Admin → Markets** and select `paystack` for billing, `didit` for identity. Configure country-specific plans and prices there.
 
 Share the **same** Redis and Paystack secret with the Celery worker. Celery Beat schedules verification and settlement release; do not run two Beat instances. The Paystack Dashboard needs the signed webhook:
 

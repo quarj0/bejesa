@@ -76,3 +76,15 @@ test("persistent dev Worker uses a separate script, durable object and R2 cache"
     }
   }
 });
+
+
+test("an invalid Worker target cannot fall back to production", async () => {
+  const original = process.env.BEJESA_CF_WORKER_NAME;
+  try {
+    process.env.BEJESA_CF_WORKER_NAME = "invalid-staging-target";
+    await assert.rejects(() => config({ isPreview: false }), /Invalid Bejesa Worker target/);
+  } finally {
+    if (original === undefined) delete process.env.BEJESA_CF_WORKER_NAME;
+    else process.env.BEJESA_CF_WORKER_NAME = original;
+  }
+});
