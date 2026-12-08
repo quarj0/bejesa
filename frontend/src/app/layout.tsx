@@ -15,28 +15,28 @@ import { QueryProvider } from "@/providers/query-provider";
 import { RealtimeProvider } from "@/providers/realtime-provider";
 
 const siteDescription =
-  "Compre e venda carros, celulares, eletrônicos, imóveis, moda e muito mais com vendedores locais no Marketlift Brasil.";
+  "Buy and sell cars, phones, electronics, property, fashion and more with local sellers on Bejesa.";
 
 export const metadata: Metadata = {
   title: {
-    default: "Marketlift Brasil — Compre e venda online",
-    template: "%s | Marketlift",
+    default: "Bejesa — Buy and sell locally",
+    template: "%s | Bejesa",
   },
   description: siteDescription,
   manifest: "/manifest.webmanifest",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ||
       (process.env.NODE_ENV === "production"
-        ? "https://marketlift.com.br"
+        ? "https://bejesa.com"
         : "http://localhost:3001"),
   ),
-  applicationName: "Marketlift",
-  creator: "Marketlift",
-  publisher: "Marketlift",
+  applicationName: "Bejesa",
+  creator: "Bejesa",
+  publisher: "Bejesa",
   category: "marketplace",
   appleWebApp: {
     capable: true,
-    title: "Marketlift",
+    title: "Bejesa",
     statusBarStyle: "default",
   },
   robots: {
@@ -53,53 +53,53 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Marketlift",
-    locale: "pt_BR",
+    siteName: "Bejesa",
+    locale: "en_GH",
     alternateLocale: ["en_US"],
-    title: "Marketlift Brasil — Compre e venda online",
+    title: "Bejesa — Buy and sell locally",
     description: siteDescription,
     images: [
       {
-        url: "/seo/marketlift-social-card.png",
-        width: 1732,
-        height: 908,
-        alt: "Marketlift — Buy, sell and grow locally",
+        url: "/seo/bejesa-social-card.png",
+        width: 960,
+        height: 504,
+        alt: "Bejesa — Buy, sell and grow locally",
       },
       {
-        url: "/seo/marketlift-social-square.png",
-        width: 1254,
-        height: 1254,
-        alt: "Marketlift — Buy, sell and grow locally",
+        url: "/seo/bejesa-social-square.png",
+        width: 512,
+        height: 512,
+        alt: "Bejesa — Buy, sell and grow locally",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Marketlift Brasil — Compre e venda online",
+    title: "Bejesa — Buy and sell locally",
     description: siteDescription,
     images: [
       {
-        url: "/seo/marketlift-social-card.png",
-        width: 1732,
-        height: 908,
-        alt: "Marketlift — Buy, sell and grow locally",
+        url: "/seo/bejesa-social-card.png",
+        width: 960,
+        height: 504,
+        alt: "Bejesa — Buy, sell and grow locally",
       },
     ],
   },
   icons: {
     icon: [
       {
-        url: "/brand/marketlift-mark.png",
-        type: "image/png",
-        sizes: "512x512",
+        url: "/brand/bejesa-mark.svg",
+        type: "image/svg+xml",
+        sizes: "any",
       },
     ],
-    shortcut: "/brand/marketlift-mark.png",
+    shortcut: "/brand/bejesa-mark.svg",
     apple: [
       {
-        url: "/brand/marketlift-mark.png",
+        url: "/icons/bejesa-192.png",
         type: "image/png",
-        sizes: "512x512",
+        sizes: "192x192",
       },
     ],
   },
@@ -120,7 +120,7 @@ function AppPrerenderFallback() {
       aria-live="polite"
       aria-busy="true"
     >
-      <span className="sr-only">Loading Marketlift</span>
+      <span className="sr-only">Loading Bejesa</span>
 
       <div className="border-b bg-ink-950">
         <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
@@ -154,7 +154,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="pt-BR"
+      lang="en-GH"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
       className="font-sans"

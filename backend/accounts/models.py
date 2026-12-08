@@ -45,7 +45,7 @@ class UserManager(DjangoUserManager):
 
 class User(AbstractUser):
     """
-    Marketlift customer identity.
+    Bejesa customer identity.
 
     Buying and selling use the same account. A user becomes a seller by gaining
     a sellers.SellerProfile; seller is intentionally not an account role.

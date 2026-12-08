@@ -78,6 +78,8 @@ RUN apt-get update \
 
 COPY --from=builder --chown=marketlift:marketlift /app /app
 
+RUN mkdir -p /app/.bejesa-uploads && chown marketlift:marketlift /app/.bejesa-uploads
+
 USER marketlift
 
 EXPOSE 8000

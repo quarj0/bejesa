@@ -148,7 +148,7 @@ export function GhanaVerificationClient() {
             </div>
             <label className="flex items-start gap-3 text-sm">
               <input type="checkbox" required checked={detailsConsent} onChange={e=>setDetailsConsent(e.target.checked)} className="mt-1"/>
-              <span>I consent to Marketlift and Didit processing these identity details for verification according to the <Link href="/privacy" className="underline">Privacy Policy</Link>.</span>
+              <span>I consent to Bejesa and Didit processing these identity details for verification according to the <Link href="/privacy" className="underline">Privacy Policy</Link>.</span>
             </label>
             <Button type="submit" loading={submit.isPending} disabled={!detailsConsent || submit.isPending}>Continue</Button>
           </form>
@@ -159,7 +159,7 @@ export function GhanaVerificationClient() {
         <ShieldCheck className="size-8 text-brand-700" aria-hidden="true"/>
         <h2 className="mt-3 text-xl font-semibold">Tier 2 — Identity for payments</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          Complete the secure Didit identity and liveness checks. Marketlift does not accept uploaded Ghana Card copies.
+          Complete the secure Didit identity and liveness checks. Bejesa does not accept uploaded Ghana Card copies.
           Financial and regulatory checks may still be required before withdrawals are enabled.
         </p>
         <VerificationBadge item={tier2}/>

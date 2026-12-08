@@ -125,7 +125,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
           </button>
           <div className="hidden min-w-0 lg:block xl:mr-3" aria-label="Current administration section">
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-600">{currentArea?.[2] || "Administration"}</p>
-            <p className="truncate text-sm font-bold text-slate-900">{currentArea?.[0] || "Marketlift Admin"}</p>
+            <p className="truncate text-sm font-bold text-slate-900">{currentArea?.[0] || "Bejesa Admin"}</p>
           </div>
           <button
             type="button"
@@ -325,7 +325,7 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
           setSearchOpen(false);
           setQuery("");
         }}
-        title="Search Marketlift admin"
+        title="Search Bejesa admin"
         description="Jump directly to any area you can access."
         size="lg"
       >

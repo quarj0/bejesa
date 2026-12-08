@@ -1,0 +1,10 @@
+.git
+.github
+.env
+.env.*
+node_modules
+.next
+playwright-report
+test-results
+*.pem
+*.key

@@ -32,10 +32,10 @@ def _stripe_object_to_dict(value) -> dict:
 
 
 class StripeCommerceProvider(CommerceProvider):
-    """Stripe Connect adapter for Marketlift marketplace commerce.
+    """Stripe Connect adapter for Bejesa marketplace commerce.
 
     Every Stripe API request goes through one StripeClient instance. The SDK pins
-    the matching Stripe API version automatically, so Marketlift deliberately
+    the matching Stripe API version automatically, so Bejesa deliberately
     does not set Stripe-Version itself.
 
     Connected sellers use Accounts v2 recipient capabilities first. When Stripe
@@ -43,7 +43,7 @@ class StripeCommerceProvider(CommerceProvider):
     the adapter falls back to its proven merchant+recipient request.
     Buyer payments are created on the platform, then the seller share is
     transferred only after the
-    Marketlift delivery/buyer-protection workflow releases the settlement.
+    Bejesa delivery/buyer-protection workflow releases the settlement.
     """
 
     code = "stripe"
@@ -128,7 +128,7 @@ class StripeCommerceProvider(CommerceProvider):
             payload.get("display_name")
             or payload.get("name")
             or payload.get("email")
-            or "Marketlift seller"
+            or "Bejesa seller"
         ).strip()
         contact_email = str(payload.get("email") or "").strip()
         country = str(payload.get("country") or "BR").strip().lower()
@@ -168,7 +168,7 @@ class StripeCommerceProvider(CommerceProvider):
         # Some Stripe platform/country configurations require the merchant
         # capability as a dependency. Never retry with the *same* idempotency
         # key and different parameters; reuse the legacy key for compatibility
-        # with prior Marketlift onboarding attempts.
+        # with prior Bejesa onboarding attempts.
         fallback = {
             **params,
             "defaults": {
@@ -245,7 +245,7 @@ class StripeCommerceProvider(CommerceProvider):
     def create_customer(self, *, payload: dict, idempotency_key: str) -> dict:
         """Compatibility helper for provider-neutral code paths.
 
-        Current Marketlift hosted Checkout uses customer_email and does not need
+        Current Bejesa hosted Checkout uses customer_email and does not need
         to persist a Stripe Customer for each buyer.
         """
         return self._call(
@@ -267,8 +267,8 @@ class StripeCommerceProvider(CommerceProvider):
         idempotency_key: str,
     ) -> dict:
         raise CommerceProviderError(
-            "Direct card vaulting is disabled. Marketlift uses Stripe-hosted Checkout "
-            "so raw card data never reaches the Marketlift backend.",
+            "Direct card vaulting is disabled. Bejesa uses Stripe-hosted Checkout "
+            "so raw card data never reaches the Bejesa backend.",
             retryable=False,
         )
 
@@ -297,11 +297,11 @@ class StripeCommerceProvider(CommerceProvider):
         )
 
     def create_order(self, *, payload: dict, idempotency_key: str) -> dict:
-        """Create hosted Checkout on the Marketlift platform account.
+        """Create hosted Checkout on the Bejesa platform account.
 
         This intentionally does NOT set payment_intent_data.transfer_data.
         A Destination Charge would move the seller share immediately, which
-        conflicts with Marketlift buyer protection. Instead the full buyer charge
+        conflicts with Bejesa buyer protection. Instead the full buyer charge
         lands on the platform and a later /v1/transfers call releases only the
         seller proceeds after delivery and the protection window.
         """
@@ -318,7 +318,7 @@ class StripeCommerceProvider(CommerceProvider):
             amount = int(item.get("amount") or item.get("unit_amount") or 0)
             quantity = int(item.get("quantity") or 1)
             name = str(
-                item.get("description") or item.get("name") or "Marketlift item"
+                item.get("description") or item.get("name") or "Bejesa item"
             )[:255]
             if amount <= 0 or quantity <= 0:
                 raise CommerceProviderError(
@@ -406,7 +406,7 @@ class StripeCommerceProvider(CommerceProvider):
         amount_cents: int,
         idempotency_key: str,
     ) -> dict:
-        """Release seller proceeds after Marketlift marks them available."""
+        """Release seller proceeds after Bejesa marks them available."""
         if amount_cents <= 0:
             raise CommerceProviderError(
                 "Stripe transfer amount must be positive.",

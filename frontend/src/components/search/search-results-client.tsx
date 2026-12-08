@@ -1278,8 +1278,8 @@ export function SearchResultsClient({
                             ? "Avisaremos quando um novo anúncio corresponder a esta busca."
                             : "We’ll notify you when a new listing matches this search."
                           : portuguese
-                            ? "Salve esta busca e o Marketlift avisará quando um novo anúncio corresponder aos mesmos termos e filtros."
-                            : "Save this search and Marketlift will notify you when a new listing matches the same terms and filters."}
+                            ? "Salve esta busca e o Bejesa avisará quando um novo anúncio corresponder aos mesmos termos e filtros."
+                            : "Save this search and Bejesa will notify you when a new listing matches the same terms and filters."}
                       </p>
 
                       <div className="mt-4 flex flex-wrap gap-2">

@@ -229,7 +229,7 @@ class ListingMedia(UUIDTimeStampedModel):
         on_delete=models.SET_NULL,
         related_name="listing_media",
     )
-    # Kept for legacy/external image URLs. New Marketlift uploads use `upload`.
+    # Kept for legacy/external image URLs. New Bejesa uploads use `upload`.
     url = models.CharField(max_length=1000, blank=True)
     alt_text = models.CharField(max_length=180, blank=True)
     sort_order = models.PositiveIntegerField(default=0)

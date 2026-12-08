@@ -116,8 +116,8 @@ The S3-compatible adapter uses Marketlift's existing HTTP client dependency and 
 Neon hosts the PostgreSQL database. Uploaded media stays in separate Cloudflare
 R2 buckets. The development buckets are `marketlift-dev-public`,
 `marketlift-dev-private`, `marketlift-dev-evidence`, and `marketlift-dev-temp`.
-They were created with CORS allowing only `https://dev.marketlift.com.br` and
-`https://dash-dev.marketlift.com.br`; the temporary bucket permits GET, HEAD and
+They were created with CORS allowing only `https://dev.bejesa.com` and
+`https://dash-dev.bejesa.com`; the temporary bucket permits GET, HEAD and
 PUT with Content-Type, and the others permit GET and HEAD. Credentials and
 signed URLs still control access. Public access is not enabled on these buckets.
 

@@ -63,7 +63,7 @@ export function DeploymentUpdate({
   return (
     <aside className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-amber-50 px-4 py-2 text-sm text-amber-950">
       <span role="status">
-        {pt ? "Uma nova versão do Marketlift está disponível." : "A new version of Marketlift is available."}
+        {pt ? "Uma nova versão do Bejesa está disponível." : "A new version of Bejesa is available."}
         {!onUpdate && (pt ? " Termine a edição antes de atualizar." : " Finish editing before updating.")}
       </span>
       {onUpdate && (

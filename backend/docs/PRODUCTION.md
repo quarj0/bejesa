@@ -4,7 +4,7 @@ For the GitHub Actions deployment path to a Contabo VPS, including initial
 server setup, secrets, TLS and rollback behavior, see
 [Contabo continuous deployment](CONTABO_DEPLOYMENT.md).
 
-Marketlift is a multi-market classifieds platform. Country availability, the default market, payment provider selection, supported payment methods, identity-provider selection, and per-market plan/promotion pricing are **database/admin configuration**. Deployment secrets and infrastructure addresses remain environment configuration.
+Bejesa is a multi-market classifieds platform. Country availability, the default market, payment provider selection, supported payment methods, identity-provider selection, and per-market plan/promotion pricing are **database/admin configuration**. Deployment secrets and infrastructure addresses remain environment configuration.
 
 The administrator console exposes **Settings → Production readiness** and **Markets**. These are the operational source of truth before launch: a market cannot be newly enabled/defaulted through the admin API while its required launch configuration is blocked.
 
@@ -29,21 +29,21 @@ Do **not** manage country enable/disable/default state through `.env` after the 
 Marketplace:
 
 ```dotenv
-NEXT_PUBLIC_SITE_URL=https://marketlift.com
-NEXT_PUBLIC_MARKETLIFT_API_URL=https://api.marketlift.com
-NEXT_PUBLIC_MARKETPLACE_URL=https://marketlift.com
-NEXT_PUBLIC_ADMIN_URL=https://dash.marketlift.com.br
+NEXT_PUBLIC_SITE_URL=https://bejesa.com
+NEXT_PUBLIC_BEJESA_API_URL=https://api.bejesa.com
+NEXT_PUBLIC_MARKETPLACE_URL=https://bejesa.com
+NEXT_PUBLIC_ADMIN_URL=https://dash.bejesa.com
 # Set only if public media is served from a separate CDN/storage origin.
-NEXT_PUBLIC_MARKETLIFT_MEDIA_ORIGIN=https://assets.marketlift.com
+NEXT_PUBLIC_BEJESA_MEDIA_ORIGIN=https://assets.bejesa.com
 ```
 
 Admin:
 
 ```dotenv
-NEXT_PUBLIC_MARKETLIFT_API_URL=https://api.marketlift.com
-NEXT_PUBLIC_MARKETPLACE_URL=https://marketlift.com
-NEXT_PUBLIC_ADMIN_URL=https://dash.marketlift.com.br
-NEXT_PUBLIC_MARKETLIFT_ENVIRONMENT=production
+NEXT_PUBLIC_BEJESA_API_URL=https://api.bejesa.com
+NEXT_PUBLIC_MARKETPLACE_URL=https://bejesa.com
+NEXT_PUBLIC_ADMIN_URL=https://dash.bejesa.com
+NEXT_PUBLIC_BEJESA_ENVIRONMENT=production
 ```
 
 Payments and identity verification are no longer controlled by frontend build flags. The backend `/api/v1/market/` capabilities and admin-managed market configuration are authoritative, so turning a provider on after its backend setup does not require a special frontend feature build.
@@ -118,16 +118,16 @@ A zero/missing list result is normal API behavior. Missing configuration require
 
 ### Buyer → seller marketplace commerce: Stripe Connect
 
-Buyer checkout and seller settlement use Stripe Connect. Marketlift creates the buyer
+Buyer checkout and seller settlement use Stripe Connect. Bejesa creates the buyer
 charge on the **platform account** and keeps the seller portion on the platform until
 delivery confirmation plus the buyer-protection window. When the settlement becomes
-available, Marketlift creates a separate Stripe Transfer for the seller proceeds. This
+available, Bejesa creates a separate Stripe Transfer for the seller proceeds. This
 is intentionally **Separate Charges and Transfers**, not a Destination Charge: a
 Destination Charge would transfer the seller share immediately and would weaken the
-existing Marketlift protected-delivery flow. Do not describe Marketlift as a legal
+existing Bejesa protected-delivery flow. Do not describe Bejesa as a legal
 escrow service.
 
-Marketlift uses the official Stripe Python SDK and one `StripeClient` for all Stripe
+Bejesa uses the official Stripe Python SDK and one `StripeClient` for all Stripe
 requests. The SDK pins its Stripe API version automatically; do not configure a
 `Stripe-Version` override.
 
@@ -144,11 +144,11 @@ MARKETLIFT_BUYER_PROTECTION_HOURS=48
 
 Configure **two** Stripe event destinations:
 
-1. Snapshot payment events → `https://api.marketlift.com.br/api/v1/webhooks/stripe/`
+1. Snapshot payment events → `https://api.bejesa.com/api/v1/webhooks/stripe/`
    for Checkout Session, PaymentIntent, charge/refund/dispute and transfer events used
    by `commerce/stripe_webhooks.py`.
 2. Connected-account **Thin** events →
-   `https://api.marketlift.com.br/api/v1/webhooks/stripe/connect/`.
+   `https://api.bejesa.com/api/v1/webhooks/stripe/connect/`.
    Select **Connected accounts**, advanced options → **Thin**, then subscribe to:
    - `v2.core.account[requirements].updated`
    - `v2.core.account[configuration.recipient].capability_status_updated`
@@ -164,23 +164,23 @@ banking requirements in its hosted flow.
 
 A seller is commerce-ready when the Stripe transfer capability is active and there is
 no currently-due or past-due onboarding requirement. That successful Stripe KYC can
-satisfy Marketlift verification for commerce-enabled sellers. Classified-only sellers
-who never enable online checkout can continue through Marketlift's independent seller
+satisfy Bejesa verification for commerce-enabled sellers. Classified-only sellers
+who never enable online checkout can continue through Bejesa's independent seller
 verification workflow.
 
 Buyer card/Pix details are collected by Stripe-hosted Checkout; the marketplace
 frontend does not need a Stripe publishable or secret key for the current hosted flow.
-Pix must also be enabled for the Marketlift Stripe account before it is shown in
+Pix must also be enabled for the Bejesa Stripe account before it is shown in
 production.
 
-Marketlift listings remain the marketplace product catalog and source of truth. We do
+Bejesa listings remain the marketplace product catalog and source of truth. We do
 not mirror every listing into Stripe Products because that would create a second
-catalog and synchronization burden. Checkout uses the selected Marketlift listing's
+catalog and synchronization burden. Checkout uses the selected Bejesa listing's
 current server-side price to build Stripe Checkout line items.
 
 ### Platform service payments
 
-Seller subscriptions and listing promotions remain on the generalized Marketlift service-payment provider layer and are separate from buyer → seller Stripe commerce.
+Seller subscriptions and listing promotions remain on the generalized Bejesa service-payment provider layer and are separate from buyer → seller Stripe commerce.
 
 #### Paystack
 
@@ -189,7 +189,7 @@ Set at minimum:
 ```dotenv
 MARKETLIFT_PAYMENTS_ENABLED=true
 PAYSTACK_SECRET_KEY=...
-PAYSTACK_CALLBACK_URL=https://marketlift.com/selling/payments
+PAYSTACK_CALLBACK_URL=https://bejesa.com/selling/payments
 ```
 
 Configure Paystack webhooks to the backend Paystack webhook endpoint used by `payments/api` and test a real provider test-mode payment before enabling the market.
@@ -213,7 +213,7 @@ Brazil now uses two distinct Didit verification tiers. See
 requirements, webhook setup and live acceptance checks. Existing manual or
 Stripe-derived seller badges do not grant Tier 2: sellers must complete it before
 online checkout or withdrawals. Deploy the backend and migrations before the
-marketplace/admin clients. Stripe approval does not grant either Marketlift tier.
+marketplace/admin clients. Stripe approval does not grant either Bejesa tier.
 
 The secure identity submission/storage/manual-review workflow remains available for sellers who do not use Stripe Connect. External country identity verification is adapter-driven. For a market that requires that separate provider, install and test the adapter before enabling it:
 

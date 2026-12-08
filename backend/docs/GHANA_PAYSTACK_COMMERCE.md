@@ -1,30 +1,30 @@
 # Ghana Paystack commerce — deployment and test checklist
 
-Marketlift routes marketplace commerce by **seller country**. Brazil remains on Stripe and Ghana uses Paystack, sharing the existing Marketlift order, shipment, ledger, buyer protection, dispute and notification workflows.
+Bejesa routes marketplace commerce by **seller country**. Brazil remains on Stripe and Ghana uses Paystack, sharing the existing Bejesa order, shipment, ledger, buyer protection, dispute and notification workflows.
 
 ## Required Coolify development environment
 
-Keep the existing Brazil Stripe variables unchanged. Set the following in the **development backend**:
+Use independent Bejesa test credentials; leave Brazil Stripe credentials unset for Ghana-only staging. Set the following in the **staging backend**:
 
 ```dotenv
-MARKETLIFT_COMMERCE_ENABLED=true
-MARKETLIFT_GH_COMMERCE_ENABLED=true
-MARKETLIFT_PAYMENTS_ENABLED=true
+BEJESA_COMMERCE_ENABLED=true
+BEJESA_GH_COMMERCE_ENABLED=true
+BEJESA_PAYMENTS_ENABLED=true
 PAYSTACK_SECRET_KEY=sk_test_REPLACE_WITH_REAL_KEY
 PAYSTACK_PUBLIC_KEY=pk_test_REPLACE_WITH_REAL_KEY
 # Keep the existing PAYSTACK_CALLBACK_URL already used for seller plan billing
 DIDIT_GH_WORKFLOW_ID=REPLACE_WITH_ACTUAL_WORKFLOW_ID
 ```
 
-Do not paste an API key into a frontend NEXT_PUBLIC variable. `PAYSTACK_CALLBACK_URL` is the existing service-billing callback configuration; marketplace checkout itself sends a verified return URL to the order list. Leave `MARKETLIFT_COMMERCE_PROVIDER=stripe` for Brazil. Enable Ghana in **Admin → Markets** and select `paystack` for billing, `didit` for identity. Configure country-specific plans and prices there.
+Do not paste an API key into a frontend NEXT_PUBLIC variable. `PAYSTACK_CALLBACK_URL` is the existing service-billing callback configuration; marketplace checkout itself sends a verified return URL to the order list. Set `BEJESA_COMMERCE_PROVIDER=paystack` for Ghana staging. Enable Ghana in **Admin → Markets** and select `paystack` for billing, `didit` for identity. Configure country-specific plans and prices there.
 
 Share the **same** Redis and Paystack secret with the Celery worker. Celery Beat schedules verification and settlement release; do not run two Beat instances. The Paystack Dashboard needs the signed webhook:
 
 ```text
-https://api-dev.marketlift.com.br/api/v1/webhooks/paystack/
+https://api-dev.bejesa.com/api/v1/webhooks/paystack/
 ```
 
-The same endpoint processes service payments and marketplace charges/transfers/refunds. Paystack signs the raw payload using HMAC-SHA512; Marketlift verifies it before queueing any event. Production callback: `https://api.marketlift.com.br/api/v1/webhooks/paystack/`.
+The same endpoint processes service payments and marketplace charges/transfers/refunds. Paystack signs the raw payload using HMAC-SHA512; Bejesa verifies it before queueing any event. Production callback: `https://api.bejesa.com/api/v1/webhooks/paystack/`.
 
 Apply the new migration and check the backend after deploying:
 
@@ -37,7 +37,7 @@ uv run python manage.py test payments.tests_ghana_marketplace payments.tests_pay
 
 ## Verification safety
 
-The **reusable Didit link** (`/u/...`) is not the API workflow ID. Use `DIDIT_GH_WORKFLOW_ID` from Didit's console, so each Marketlift seller gets a distinct verified server-owned session with the expected Ghana document country `GHA` and secure callback.
+The **reusable Didit link** (`/u/...`) is not the API workflow ID. Use `DIDIT_GH_WORKFLOW_ID` from Didit's console, so each Bejesa seller gets a distinct verified server-owned session with the expected Ghana document country `GHA` and secure callback.
 
 **Do not use the Ghana seller-money launch flag in production until the NIA identity-compliance requirement is resolved.** Didit currently documents OCR, card document and selfie/liveness checks for Ghana; its standard Ghana workflow does not establish an authoritative NIA registry biometric match. The present backend correctly keeps such a result **under review**, not automatically approved, and does not grant Tier 2/withdrawal rights from that evidence alone. `MARKETLIFT_GH_IDENTITY_LIVE_ENABLED=false` remains the default production safety gate. A flag alone must never replace authoritative evidence.
 

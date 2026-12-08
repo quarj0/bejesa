@@ -1,6 +1,6 @@
-# Marketlift Flutter — local Android/iOS QA (2026-10-08)
+# Bejesa Flutter — local Android/iOS QA (2026-10-08)
 
-**Scope:** `feat/flutter-mobile`, `mobile/`. This is a **development build**, not a production release. Run against an isolated staging API where possible. The currently configured default is `https://api.marketlift.com.br`; do **not** create public test advertisements, initiate real payments or send sensitive identification data on production just to test.
+**Scope:** `feat/flutter-mobile`, `mobile/`. This is a **development build**, not a production release. Run against an isolated staging API where possible. The currently configured default is `https://api.bejesa.com`; do **not** create public test advertisements, initiate real payments or send sensitive identification data on production just to test.
 
 ## 1. Prerequisites
 
@@ -22,8 +22,8 @@ adb devices                        # Android connected and authorized
 bash scripts/local_verify.sh       # Generates runners, analyzes, tests, builds APK
 ```
 
-The preflight uses `https://api.marketlift.com.br` unless overridden.
-**Prefer staging:** `MARKETLIFT_API_URL=https://<your-staging-api> MARKETLIFT_WEBSOCKET_ORIGIN=https://<allowed-marketplace-origin> bash scripts/local_verify.sh`.
+The preflight uses `https://api.bejesa.com` unless overridden.
+**Prefer staging:** `BEJESA_API_URL=https://<your-staging-api> BEJESA_WEBSOCKET_ORIGIN=https://<allowed-marketplace-origin> bash scripts/local_verify.sh`.
 For offline-only unit/build testing, prefix `SKIP_API_CHECK=1`. This skips only the public health request, not later network-dependent tests on the phone.
 
 Install and run on Android:
@@ -31,13 +31,13 @@ Install and run on Android:
 ```bash
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
 flutter devices
-flutter run --dart-define=MARKETLIFT_API_URL=https://api.marketlift.com.br \
-  --dart-define=MARKETLIFT_WEBSOCKET_ORIGIN=https://marketlift.com.br
+flutter run --dart-define=BEJESA_API_URL=https://api.bejesa.com \
+  --dart-define=BEJESA_WEBSOCKET_ORIGIN=https://bejesa.com
 ```
 
 Use the same staging values used to build if testing staging. **Changing the API URL requires rebuilding the APK.** When using a local server, `localhost` inside a physical phone is the phone, not your computer: use a reachable LAN address or `adb reverse tcp:8000 tcp:8000` for an Android USB device. An HTTPS staging API is recommended; never weaken production TLS verification.
 
-On macOS, after `bash scripts/configure_native.sh`, run `flutter run -d <iOS-simulator-id> --dart-define=MARKETLIFT_API_URL=https://api.marketlift.com.br --dart-define=MARKETLIFT_WEBSOCKET_ORIGIN=https://marketlift.com.br`; `flutter devices` shows simulator IDs. A physical iPhone needs Xcode signing. **No iOS executable is supplied by Linux CI.**
+On macOS, after `bash scripts/configure_native.sh`, run `flutter run -d <iOS-simulator-id> --dart-define=BEJESA_API_URL=https://api.bejesa.com --dart-define=BEJESA_WEBSOCKET_ORIGIN=https://bejesa.com`; `flutter devices` shows simulator IDs. A physical iPhone needs Xcode signing. **No iOS executable is supplied by Linux CI.**
 
 ## 3. Automated checks (must pass before manual QA)
 
@@ -46,7 +46,7 @@ On macOS, after `bash scripts/configure_native.sh`, run `flutter run -d <iOS-sim
 | A01 | `flutter analyze --no-fatal-infos` | No analyzer errors/warnings (style infos may remain). |
 | A02 | `flutter test` | Every test passes, including BRL/model/accessibility and native WebSocket URL/Origin tests. |
 | A03 | `flutter build apk --debug` via script | Nonempty `build/app/outputs/flutter-apk/app-debug.apk`. |
-| A04 | `adb install -r ...` and open Marketlift | Installs and launches without fatal exception or endless loading. |
+| A04 | `adb install -r ...` and open Bejesa | Installs and launches without fatal exception or endless loading. |
 | A05 | `curl -i <API>/api/v1/health/` | HTTP 200 is healthy. If deployed API returns 404, preflight warns and continues compiling; actual API flows stay **BLOCKED** until investigated. |
 
 ## 4. Manual QA matrix

@@ -44,7 +44,7 @@ export default function PaymentsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Payments"
-        description="Monitor Marketlift subscription and promotion transactions. Monetary totals are kept separate by currency."
+        description="Monitor Bejesa subscription and promotion transactions. Monetary totals are kept separate by currency."
         actions={
           <AdminButton
             variant="outline"

@@ -345,7 +345,7 @@ class WebPushTests(TestCase):
                 os.environ,
                 {
                     "MARKETLIFT_VAPID_PRIVATE_KEY": _vapid_private_key(),
-                    "MARKETLIFT_VAPID_SUBJECT": "mailto:support@marketlift.com.br",
+                    "MARKETLIFT_VAPID_SUBJECT": "mailto:support@bejesa.com",
                 },
                 clear=False,
             ),

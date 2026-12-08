@@ -1,6 +1,6 @@
 # Ghana: Didit seller identity verification
 
-Marketlift already has a country-aware Didit hosted Tier 1/Tier 2 workflow for Ghana, separate from its Brazilian CPF workflow. The seller's country is `GH`, and the session's `expected_details.id_country` is `GHA`.
+Bejesa already has a country-aware Didit hosted Tier 1/Tier 2 workflow for Ghana, separate from its Brazilian CPF workflow. The seller's country is `GH`, and the session's `expected_details.id_country` is `GHA`.
 
 ## Linking the Ghana workflow
 
@@ -8,18 +8,18 @@ The public `https://verify.didit.me/u/...` link is a *reusable workflow entry UR
 
 1. In the Didit business console, open the Ghana-capable workflow behind your reusable link. Verify that it includes the appropriate Ghana Card, document, selfie and liveness checks.
 2. Copy the actual **workflow ID** from the Didit console. Configure the **development backend** with it as `DIDIT_GH_WORKFLOW_ID` (not the `/u/...` URL).
-3. Existing `DIDIT_API_KEY`, `DIDIT_ENVIRONMENT` and `DIDIT_WEBHOOK_SECRET` must correspond to the application/environment that owns the workflow. Keep the existing Brazil `DIDIT_TIER2_WORKFLOW_ID` unchanged.
-4. In Marketlift Admin → Markets → Ghana, select `didit` as identity provider and ensure Ghana is enabled for development.
-5. Marketlift creates **one backend-owned session per seller** via Didit `POST /v3/session/`; its `vendor_data` refers to the specific verification attempt. The signed webhook and backend session refresh are the source of truth—never authorize a seller merely because their browser returned from Didit.
+3. Existing `DIDIT_API_KEY`, `DIDIT_ENVIRONMENT` and `DIDIT_WEBHOOK_SECRET` must correspond to the application/environment that owns the workflow. Leave Brazil credentials unset for Ghana-only staging. Never reuse original deployment credentials.
+4. In Bejesa Admin → Markets → Ghana, select `didit` as identity provider and ensure Ghana is enabled for development.
+5. Bejesa creates **one backend-owned session per seller** via Didit `POST /v3/session/`; its `vendor_data` refers to the specific verification attempt. The signed webhook and backend session refresh are the source of truth—never authorize a seller merely because their browser returned from Didit.
 
 Example development configuration (values are illustrative):
 
 ```dotenv
-MARKETLIFT_MARKET_CODE=GH
-MARKETLIFT_ENABLED_MARKET_CODES=BR,GH
+BEJESA_MARKET_CODE=GH
+BEJESA_ENABLED_MARKETS=GH
 MARKETLIFT_IDENTITY_VERIFICATION_ENABLED=true
-DIDIT_API_KEY=<existing-didit-api-key>
-DIDIT_ENVIRONMENT=live
+DIDIT_API_KEY=<independent-bejesa-sandbox-api-key>
+DIDIT_ENVIRONMENT=sandbox
 DIDIT_GH_WORKFLOW_ID=<actual-ghana-workflow-id>
 DIDIT_WEBHOOK_SECRET=<matching-webhook-secret>
 ```
@@ -42,4 +42,4 @@ uv run python manage.py test \
 
 Verify that a Ghana Tier 2 session is created with the correct workflow, the secure redirect opens, the webhook reports progress, approval does not falsely label an NIA-verified identity, and Brazil still uses its separate workflow.
 
-Marketplace checkout and transfers through Paystack are a **separate unfinished integration**. Paystack seller-plan/promotion billing does not automatically implement protected listing purchases or withdrawals.
+Marketplace checkout and transfers through Paystack are a separate implementation with independent sandbox acceptance and compliance gates. Paystack seller-plan/promotion billing does not automatically implement protected listing purchases or withdrawals.

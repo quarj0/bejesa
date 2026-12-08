@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   // temporarily unavailable. The client view loads category data separately.
   const name = localizedName(slug);
   const title = `${name} à venda no Brasil`;
-  const description = `Encontre anúncios de ${name.toLocaleLowerCase("pt-BR")} perto de você no Marketlift Brasil.`;
+  const description = `Find ${name} listings near you on Bejesa.`;
 
   return {
     title,

@@ -1,7 +1,7 @@
 """Relevant, throttled email recommendations from a customer's own interests.
 
 Only public listings from the customer's market are eligible. No tracking
-outside Marketlift, sponsored placements, or automatic marketing consent.
+outside Bejesa, sponsored placements, or automatic marketing consent.
 """
 from datetime import timedelta
 
@@ -81,7 +81,7 @@ def recommend_for_user(*, user, now=None):
         user=user,
         notification_type="recommendation",
         title="A listing you might like",
-        body=f"{listing.title[:120]} is now available on Marketlift.",
+        body=f"{listing.title[:120]} is now available on Bejesa.",
         href=f"/listing/{listing.slug}",
         data={"listingId": str(listing.pk)},
     )
@@ -105,6 +105,9 @@ def generate_due_recommendations(*, batch_size=100, now=None):
             has_recent=Exists(RecentlyViewedListing.objects.filter(user_id=OuterRef("pk"))),
         )
         .filter(Q(has_saved=True) | Q(has_recent=True))
+        # Respect opt-outs before the bounded batch is selected. Accounts
+        # without a settings row use the default opted-in preference.
+        .filter(Q(settings__email_recommendations=True) | Q(settings__isnull=True))
         .filter(
             Q(settings__recommendations_checked_at__isnull=True)
             | Q(settings__recommendations_checked_at__lte=now - RECOMMENDATION_INTERVAL)

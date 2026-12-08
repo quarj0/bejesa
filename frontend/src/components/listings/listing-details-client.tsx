@@ -794,7 +794,7 @@ export function ListingDetailsClient({ slug, initialListing }: { slug: string; i
 
           <div className="relative h-[min(78dvh,760px)] w-full overflow-hidden rounded-xl bg-black sm:rounded-2xl">
             <Image
-              src={image || "/brand/marketlift-mark.png"}
+              src={image || "/brand/bejesa-mark.svg"}
               alt={`${listing.title}, image ${active + 1}`}
               fill
               className="object-contain"

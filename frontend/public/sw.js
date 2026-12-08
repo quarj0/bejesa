@@ -1,4 +1,4 @@
-const CACHE = "marketlift-shell-v5";
+const CACHE = "bejesa-shell-v7";
 const FALLBACK = "/offline";
 
 self.addEventListener("install", (event) =>
@@ -20,7 +20,7 @@ self.addEventListener("activate", (event) =>
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((key) => key.startsWith("marketlift-shell-") && key !== CACHE)
+          .filter((key) => key.startsWith("bejesa-shell-") && key !== CACHE)
           .map((key) => caches.delete(key)),
       );
       await self.clients.claim();
@@ -60,18 +60,18 @@ self.addEventListener("push", (event) => {
         payload = event.data ? event.data.json() : {};
       } catch {
         payload = {
-          title: "Marketlift",
+          title: "Bejesa",
           body: event.data ? event.data.text() : "You have a new update.",
         };
       }
 
       const href = safeHref(payload.href);
       const notificationId = String(payload.id || "update");
-      await self.registration.showNotification(payload.title || "Marketlift", {
-        body: payload.body || "You have a new Marketlift update.",
-        icon: "/icons/icon-192.png",
-        badge: "/icons/icon-192.png",
-        tag: `marketlift-${notificationId}`,
+      await self.registration.showNotification(payload.title || "Bejesa", {
+        body: payload.body || "You have a new Bejesa update.",
+        icon: "/icons/bejesa-192.png",
+        badge: "/icons/bejesa-192.png",
+        tag: `bejesa-${notificationId}`,
         data: {
           href,
           notificationId,

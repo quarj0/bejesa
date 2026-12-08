@@ -10,17 +10,17 @@ async function requestFetch(input: RequestInfo | URL, init: RequestInit = {}) {
     if (deadline.aborted) {
       throw new MarketliftApiError("The request timed out. Check the current status before retrying an action.", 408);
     }
-    throw new MarketliftApiError("Could not connect to the Marketlift API. Check your connection and try again.", 503);
+    throw new MarketliftApiError("Could not connect to the Bejesa API. Check your connection and try again.", 503);
   }
 }
 
 function resolveApiBaseUrl() {
   const defaultApiBase =
     process.env.NODE_ENV === "production"
-      ? "https://api.marketlift.com.br"
+      ? "https://api.bejesa.com"
       : "http://localhost:8000";
   const raw = (
-    process.env.NEXT_PUBLIC_MARKETLIFT_API_URL || defaultApiBase
+    process.env.NEXT_PUBLIC_BEJESA_API_URL?.trim() || process.env.NEXT_PUBLIC_MARKETLIFT_API_URL?.trim() || defaultApiBase
   ).replace(/\/+$/, "");
   if (typeof window === "undefined") return raw;
 

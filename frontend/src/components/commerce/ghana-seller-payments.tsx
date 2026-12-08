@@ -59,7 +59,7 @@ export function GhanaSellerPayments({
   return (
     <section className="space-y-4">
       <header className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
-        <h2 className="text-lg font-semibold text-slate-900">Marketlift Payments</h2>
+        <h2 className="text-lg font-semibold text-slate-900">Bejesa Payments</h2>
         <p className="mt-1 text-sm text-slate-600">
           Receive protected listing payments in Ghana cedis through Paystack.
           Set up a Ghanaian bank or Mobile Money destination after your identity is verified.
@@ -121,7 +121,7 @@ export function GhanaSellerPayments({
             />
           </label>
           <p className="text-xs text-slate-600">
-            Paystack verifies your payout destination. Marketlift stores a masked destination and recipient reference, not your full account number.
+            Paystack verifies your payout destination. Bejesa stores a masked destination and recipient reference, not your full account number.
           </p>
           <div className="flex flex-wrap gap-2">
             <Button type="submit" disabled={activate.isPending || !bankCode || accountNumber.length < 9 || institutions.isLoading}>

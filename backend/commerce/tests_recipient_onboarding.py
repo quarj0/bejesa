@@ -10,7 +10,7 @@ from commerce.providers.stripe import StripeCommerceProvider
 from commerce.seller_payouts import StripeSellerPayoutAdapter, get_seller_payout_adapter
 
 
-@override_settings(MARKETLIFT_FRONTEND_URL="https://dev.marketlift.com.br")
+@override_settings(MARKETLIFT_FRONTEND_URL="https://dev.bejesa.com")
 class RecipientFirstStripeTests(SimpleTestCase):
     def setUp(self):
         # No Stripe API calls or real credentials needed.
@@ -85,7 +85,7 @@ class RecipientFirstStripeTests(SimpleTestCase):
             self.provider.create_kyc_link("acct_private_test")
         return_url = call.call_args.args[1]["use_case"]["account_onboarding"]["return_url"]
         self.assertEqual(
-            return_url, "https://dev.marketlift.com.br/selling/payments?stripe=return"
+            return_url, "https://dev.bejesa.com/selling/payments?stripe=return"
         )
         self.assertNotIn("acct_private_test", return_url)
 

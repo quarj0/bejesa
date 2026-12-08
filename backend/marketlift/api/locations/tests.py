@@ -67,3 +67,50 @@ class LocationReferenceTests(TestCase):
     def test_invalid_state_is_rejected_by_city_catalog(self):
         response = self.client.get("/api/v1/locations/cities/", {"state": "XX"})
         self.assertEqual(response.status_code, 400)
+
+
+class GhanaLocationCatalogTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+        from platform_settings.market_catalog import ensure_market_catalog
+        from platform_settings.models import Market
+
+        ensure_market_catalog()
+        Market.objects.filter(code="GH").update(is_enabled=True)
+        cache.clear()
+        self.addCleanup(cache.clear)
+        self.client = APIClient()
+
+    def test_regions_exist_without_listing_inventory(self):
+        response = self.client.get("/api/v1/locations/states/", {"countryCode": "GH"})
+        self.assertEqual(response.status_code, 200)
+        states = {item["code"]: item["name"] for item in response.json()["states"]}
+        self.assertEqual(len(states), 16)
+        self.assertEqual(states["AH"], "Ashanti")
+        self.assertEqual(states["AA"], "Greater Accra")
+
+    @patch("marketlift.api.locations.views.geocode_locations")
+    def test_ashanti_towns_work_without_provider(self, geocode):
+        response = self.client.get("/api/v1/locations/cities/", {"countryCode": "GH", "state": "AH"})
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Kumasi", response.json()["cities"])
+        self.assertNotIn("Accra", response.json()["cities"])
+        geocode.assert_not_called()
+
+    @patch("marketlift.api.locations.views.reverse_geocode_location")
+    def test_reverse_returns_signed_ghana_location(self, reverse):
+        from marketlift.location.contracts import LocationCandidate
+        from marketlift.location.tokens import decode_location_token
+
+        reverse.return_value = LocationCandidate(
+            latitude=6.6885, longitude=-1.6244, label="Kumasi, Ashanti, Ghana",
+            country_code="GH", country="Ghana", state="Ashanti",
+            state_code="AH", city="Kumasi", provider="test",
+        )
+        response = self.client.get("/api/v1/locations/reverse/", {
+            "countryCode": "GH", "lat": 6.6885, "lng": -1.6244,
+        })
+        self.assertEqual(response.status_code, 200)
+        result = response.json()["result"]
+        self.assertEqual(result["city"], "Kumasi")
+        self.assertEqual(decode_location_token(result["locationToken"])["country_code"], "GH")

@@ -3,7 +3,7 @@ import 'package:marketlift_mobile/core/marketlift_api.dart';
 
 void main() {
   test('native websocket connects over WSS with an allowed Origin', () {
-    final api = MarketliftApi(baseUrl: 'https://api.marketlift.com.br/');
+    final api = MarketliftApi(baseUrl: 'https://api.bejesa.com/');
     expect(api.socketUrl.scheme, 'wss');
     expect(api.socketUrl.path, '/ws/realtime/');
     expect(api.socketHeaders['Origin'], MarketliftApi.websocketOrigin);

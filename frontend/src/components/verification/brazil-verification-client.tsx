@@ -29,7 +29,7 @@ export function PaymentIdentityNotice({ verified }: PaymentIdentityNoticeProps) 
       <div className="flex items-center gap-2 rounded-xl border px-3 py-2 text-sm">
         <BadgeCheck className="size-4 shrink-0" aria-hidden="true" />
         <span className="font-semibold">
-          {pt ? "Identidade Nível 2 verificada no Marketlift." : "Marketlift Tier 2 identity verified."}
+          {pt ? "Identidade Nível 2 verificada no Bejesa." : "Bejesa Tier 2 identity verified."}
         </span>
       </div>
     );

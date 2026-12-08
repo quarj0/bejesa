@@ -30,10 +30,10 @@ def _marketing_api_origin() -> str:
             raise ValidationError("Marketing unsubscribe origin must be an HTTPS API origin.")
         return explicit
     host = urlsplit(settings.MARKETLIFT_FRONTEND_URL).hostname
-    if host == "dev.marketlift.com.br":
-        return "https://api-dev.marketlift.com.br"
-    if host in {"marketlift.com.br", "www.marketlift.com.br"}:
-        return "https://api.marketlift.com.br"
+    if host == "dev.bejesa.com":
+        return "https://api-dev.bejesa.com"
+    if host in {"bejesa.com", "www.bejesa.com"}:
+        return "https://api.bejesa.com"
     raise ValidationError("Configure MARKETLIFT_PUBLIC_API_URL for marketing unsubscribe links.")
 
 

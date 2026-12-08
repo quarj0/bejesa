@@ -322,6 +322,6 @@ class MaintenanceModeMiddleware:
             and request.user.is_staff
         ):
             return JsonResponse(
-                {"detail": "Marketlift is temporarily in maintenance mode."}, status=503
+                {"detail": "Bejesa is temporarily in maintenance mode."}, status=503
             )
         return self.get_response(request)

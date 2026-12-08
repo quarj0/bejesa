@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { API_BASE_URL } from "@/lib/api-client";
-export const siteBase = (process.env.NEXT_PUBLIC_SITE_URL || "https://marketlift.com.br").replace(/\/+$/, "");
+export const siteBase = (process.env.NEXT_PUBLIC_SITE_URL || "https://bejesa.com").replace(/\/+$/, "");
 export const xmlEscape = (value: string) => value.replace(/[<>&"']/g, (char) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[char]!));
 export const xmlResponse = (body: string) => new Response(`<?xml version="1.0" encoding="UTF-8"?>${body}`, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=900, stale-while-revalidate=900" } });
 export async function sitemapData(bucket?: string) {

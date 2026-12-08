@@ -13,9 +13,9 @@ def marketing_unsubscribe(request, token: str):
         success = unsubscribe_user(token)
         response = HttpResponse(
             "<h1>Marketing emails disabled</h1><p>You will no longer receive "
-            "promotional email from Marketlift.</p>" if success
+            "promotional email from Bejesa.</p>" if success
             else "<h1>Link expired or invalid</h1><p>Update your preferences "
-                 "after signing in to Marketlift.</p>",
+                 "after signing in to Bejesa.</p>",
             content_type="text/html; charset=utf-8",
             status=200 if success else 400,
         )
@@ -23,9 +23,9 @@ def marketing_unsubscribe(request, token: str):
         response = HttpResponse(
             "<!doctype html><html lang='en'><head>"
                 "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-                "<title>Unsubscribe from Marketlift</title></head>"
+                "<title>Unsubscribe from Bejesa</title></head>"
                 "<body style='font:16px system-ui;max-width:38rem;margin:3rem auto;padding:1rem'>"
-                "<h1>Stop Marketlift marketing emails?</h1>"
+                "<h1>Stop Bejesa marketing emails?</h1>"
                 "<p>You can enable them again later in your account settings.</p>"
                 "<form method='post'><button type='submit' "
                 "style='padding:0.8rem 1.2rem'>Unsubscribe</button></form>"

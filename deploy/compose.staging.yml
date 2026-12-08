@@ -1,0 +1,69 @@
+name: bejesa-staging
+# API, worker and beat share an isolated staging database and Redis service.
+# Provide deploy/.env.staging (ignored by Git) or BEJESA_STAGE_ENV_FILE.
+x-backend: &backend
+  image: bejesa-backend:staging
+  build:
+    context: ../backend
+    dockerfile: Dockerfile.server
+  env_file:
+    - ${BEJESA_STAGE_ENV_FILE:-.env.staging}
+  environment:
+    BEJESA_ENV: staging
+    DJANGO_DEBUG: "false"
+    BEJESA_FRONTEND_URL: https://dev.bejesa.com
+    BEJESA_ADMIN_FRONTEND_URL: https://dash-dev.bejesa.com
+    BEJESA_PUBLIC_API_URL: https://api-dev.bejesa.com
+    BEJESA_GH_IDENTITY_LIVE_ENABLED: "false"
+    BEJESA_LOCAL_UPLOAD_ROOT: /app/.bejesa-uploads
+    PORT: "8000"
+  restart: unless-stopped
+  init: true
+  entrypoint: ["python", "scripts/staging_preflight.py"]
+  volumes:
+    - stage_uploads:/app/.bejesa-uploads
+
+services:
+  api:
+    <<: *backend
+    command: ["sh", "scripts/start_web.sh"]
+    # Private loopback publication for a host TLS proxy. On Coolify, route
+    # the API service's internal port 8000 instead; remove host publication.
+    ports:
+      - "127.0.0.1:${BEJESA_STAGE_API_PORT:-18000}:8000"
+
+  worker:
+    <<: *backend
+    command: ["celery", "-A", "marketlift", "worker", "--loglevel=info", "--concurrency=2"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+
+  beat:
+    <<: *backend
+    command: ["celery", "-A", "marketlift", "beat", "--loglevel=info", "--schedule=/tmp/bejesa-staging-beat"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+
+  admin:
+    image: bejesa-admin:staging
+    build:
+      context: ../admin
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_BEJESA_API_URL: https://api-dev.bejesa.com
+        NEXT_PUBLIC_MARKETPLACE_URL: https://dev.bejesa.com
+        NEXT_PUBLIC_ADMIN_URL: https://dash-dev.bejesa.com
+        NEXT_PUBLIC_BEJESA_ENVIRONMENT: staging
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${BEJESA_STAGE_ADMIN_PORT:-13000}:3000"
+
+volumes:
+  stage_uploads:

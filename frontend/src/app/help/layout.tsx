@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Help Center",
   description:
-    "Get help with buying, selling, accounts, messaging and marketplace safety on Marketlift Brazil.",
+    "Get help with buying, selling, accounts, messaging and marketplace safety on Bejesa.",
   alternates: { canonical: "/help" },
 };
 

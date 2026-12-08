@@ -1,17 +1,18 @@
+name: bejesa-local
 services:
   postgres:
     image: postgis/postgis:17-3.5-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-marketlift}
-      POSTGRES_USER: ${POSTGRES_USER:-marketlift}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-marketlift}
+      POSTGRES_DB: ${POSTGRES_DB:-bejesa}
+      POSTGRES_USER: ${POSTGRES_USER:-bejesa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bejesa}
     ports:
-      - "${POSTGRES_PORT:-5433}:5432"
+      - "${POSTGRES_PORT:-5544}:5432"
     volumes:
-      - marketlift_postgres_data:/var/lib/postgresql/data
+      - bejesa_postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-marketlift} -d ${POSTGRES_DB:-marketlift}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bejesa} -d ${POSTGRES_DB:-bejesa}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -21,9 +22,9 @@ services:
     restart: unless-stopped
     command: redis-server --appendonly yes
     ports:
-      - "${REDIS_PORT:-6379}:6379"
+      - "${REDIS_PORT:-6380}:6379"
     volumes:
-      - marketlift_redis_data:/data
+      - bejesa_redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -31,5 +32,5 @@ services:
       retries: 10
 
 volumes:
-  marketlift_postgres_data:
-  marketlift_redis_data:
+  bejesa_postgres_data:
+  bejesa_redis_data:

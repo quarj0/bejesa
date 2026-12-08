@@ -39,7 +39,7 @@ test("preview cache metadata belongs to the preview, not the production script",
   assert.equal(Object.hasOwn(metadata[0], "script_name"), false);
   assert.equal(preview.exports.CacheMetadata.storage, "sqlite");
   assert.equal(preview.exports.ResponseStoreBinding.cache.enabled, true);
-  assert.equal(preview.r2_buckets[0].bucket_name, "marketlift-response-store-preview-cache-bodies");
+  assert.equal(preview.r2_buckets[0].bucket_name, "bejesa-response-store-preview-cache-bodies");
 });
 
 test("production retains its existing cache namespace and response bodies", async () => {
@@ -47,25 +47,25 @@ test("production retains its existing cache namespace and response bodies", asyn
   assert.deepEqual(production.durable_objects.bindings, [{
     name: "CACHE_METADATA",
     class_name: "CacheMetadata",
-    script_name: "marketlift",
+    script_name: "bejesa",
   }]);
-  assert.equal(production.r2_buckets[0].bucket_name, "marketlift-response-store-cache-bodies");
+  assert.equal(production.r2_buckets[0].bucket_name, "bejesa-response-store-cache-bodies");
   assert.equal(production.exports.CacheMetadata.storage, "sqlite");
 });
 
 test("persistent dev Worker uses a separate script, durable object and R2 cache", async () => {
   const original = process.env.MARKETLIFT_CF_WORKER_NAME;
   try {
-    process.env.MARKETLIFT_CF_WORKER_NAME = "marketlift-dev";
+    process.env.MARKETLIFT_CF_WORKER_NAME = "bejesa-dev";
     const development = await uploadConfig(false);
     assert.deepEqual(development.durable_objects.bindings, [{
       name: "CACHE_METADATA",
       class_name: "CacheMetadata",
-      script_name: "marketlift-dev",
+      script_name: "bejesa-dev",
     }]);
     assert.equal(
       development.r2_buckets[0].bucket_name,
-      "marketlift-dev-response-store-cache-bodies",
+      "bejesa-dev-response-store-cache-bodies",
     );
     assert.equal(development.exports.CacheMetadata.storage, "sqlite");
   } finally {
@@ -74,5 +74,17 @@ test("persistent dev Worker uses a separate script, durable object and R2 cache"
     } else {
       process.env.MARKETLIFT_CF_WORKER_NAME = original;
     }
+  }
+});
+
+
+test("an invalid Worker target cannot fall back to production", async () => {
+  const original = process.env.BEJESA_CF_WORKER_NAME;
+  try {
+    process.env.BEJESA_CF_WORKER_NAME = "invalid-staging-target";
+    await assert.rejects(() => config({ isPreview: false }), /Invalid Bejesa Worker target/);
+  } finally {
+    if (original === undefined) delete process.env.BEJESA_CF_WORKER_NAME;
+    else process.env.BEJESA_CF_WORKER_NAME = original;
   }
 });

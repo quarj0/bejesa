@@ -142,7 +142,7 @@ class GhanaDiditTest(TestCase):
                 )
 
 
-@override_settings(MARKETLIFT_FRONTEND_URL="https://dev.marketlift.com.br")
+@override_settings(MARKETLIFT_FRONTEND_URL="https://dev.bejesa.com")
 class DiditGhanaSessionRequestTest(SimpleTestCase):
     def test_ghana_uses_ghana_identity_document_country(self):
         attempt = SimpleNamespace(

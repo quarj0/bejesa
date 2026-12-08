@@ -1,6 +1,6 @@
-# Marketlift API Overview
+# Bejesa API Overview
 
-Marketlift exposes one shared backend to the marketplace and platform-admin frontends.
+Bejesa exposes one shared backend to the marketplace and platform-admin frontends.
 
 ## API split
 
@@ -38,7 +38,7 @@ Current domains include:
 - listings / search / recently viewed / saved listings
 - subscriptions / seller plans
 - promotions
-- Marketlift service payments
+- Bejesa service payments
 - seller verification
 - moderation and reports
 - notifications and audit events
@@ -90,4 +90,4 @@ See [UPLOADS.md](UPLOADS.md).
 POST /api/v1/webhooks/mercado-pago/
 ```
 
-The payment-provider abstraction is separate from marketplace domain code. Marketlift V1 only processes Marketlift service payments (plans and listing promotions), not buyer-to-seller product payments.
+The payment-provider abstraction is separate from marketplace domain code. Bejesa V1 only processes Bejesa service payments (plans and listing promotions), not buyer-to-seller product payments.

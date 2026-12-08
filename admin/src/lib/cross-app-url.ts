@@ -1,8 +1,8 @@
 export type MarketliftApp = "marketplace" | "admin";
 
 const productionOrigins: Record<MarketliftApp, string> = {
-  marketplace: "https://marketlift.com.br",
-  admin: "https://dash.marketlift.com.br",
+  marketplace: "https://bejesa.com",
+  admin: "https://dash.bejesa.com",
 };
 
 const localPorts: Record<MarketliftApp, string> = {

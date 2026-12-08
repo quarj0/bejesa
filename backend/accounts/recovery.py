@@ -127,8 +127,8 @@ def request_account_recovery(*, identifier: str) -> dict:
         )
     try:
         send_mail(
-            "Recover your Marketlift account",
-            "You requested to recover a closed Marketlift account.\n\n"
+            "Recover your Bejesa account",
+            "You requested to recover a closed Bejesa account.\n\n"
             f"Your one-time recovery code is: {code}\n"
             f"It expires in {CODE_TTL_MINUTES} minutes.\n\n"
             "If you did not request recovery, ignore this message. "

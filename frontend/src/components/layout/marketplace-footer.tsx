@@ -104,7 +104,7 @@ export function MarketplaceFooter() {
           <div>
             <p>{t("footer.rights")}</p>
             <p className="mt-1 text-[11px] text-slate-300">
-              Marketlift Company LTDA · CNPJ 69.204.820/0001-00 · São Paulo, SP
+              Bejesa · support@bejesa.com
             </p>
           </div>
           <p>{`${market.countryName} · ${market.currencySymbol} ${market.currency}`}</p>

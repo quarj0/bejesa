@@ -23,7 +23,7 @@ TEST_CACHES = {
     SESSION_ENGINE="django.contrib.sessions.backends.cached_db",
     SESSION_COOKIE_NAME="s1",
     MARKETLIFT_ADMIN_SESSION_COOKIE_NAME="s2",
-    MARKETLIFT_ADMIN_SESSION_ORIGINS=["https://dash.marketlift.com.br"],
+    MARKETLIFT_ADMIN_SESSION_ORIGINS=["https://dash.bejesa.com"],
     SESSION_COOKIE_SECURE=False,
     SESSION_COOKIE_SAMESITE="Lax",
 )
@@ -93,7 +93,7 @@ class SessionInvalidationRegressionTests(TestCase):
             "/api/v1/auth/admin-login/verify/",
             data=json.dumps({"challengeId": str(challenge.id), "code": code}),
             content_type="application/json",
-            HTTP_ORIGIN="https://dash.marketlift.com.br",
+            HTTP_ORIGIN="https://dash.bejesa.com",
         )
 
         self.assertEqual(response.status_code, 200)
@@ -105,7 +105,7 @@ class SessionInvalidationRegressionTests(TestCase):
             "/api/v1/auth/admin-login/verify/",
             data=json.dumps({"challengeId": str(challenge.id), "code": code}),
             content_type="application/json",
-            HTTP_ORIGIN="https://dash.marketlift.com.br",
+            HTTP_ORIGIN="https://dash.bejesa.com",
         )
         self.assertEqual(second.status_code, 400)
         self.assertIn("Invalid or expired", second.json()["detail"])

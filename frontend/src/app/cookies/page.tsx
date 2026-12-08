@@ -6,7 +6,7 @@ import { MarketplaceShell } from "@/components/layout/marketplace-shell";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "Read how Marketlift Company LTDA uses necessary cookies and browser storage.",
+    "Read how Bejesa uses necessary cookies and browser storage.",
   alternates: { canonical: "/cookies" },
 };
 

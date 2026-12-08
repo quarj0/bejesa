@@ -156,7 +156,7 @@ class RecurringBillingTests(TestCase):
         provider.create_order.assert_not_called()
 
 
-@override_settings(STRIPE_SECRET_KEY="sk_test_stub", STRIPE_WEBHOOK_SECRET="whsec_test", MARKETLIFT_FRONTEND_URL="https://dev.marketlift.com.br")
+@override_settings(STRIPE_SECRET_KEY="sk_test_stub", STRIPE_WEBHOOK_SECRET="whsec_test", MARKETLIFT_FRONTEND_URL="https://dev.bejesa.com")
 class StripeCheckoutContractTests(TestCase):
     def test_subscription_checkout_is_recurring_card_and_carries_owned_metadata(self):
         from unittest.mock import patch

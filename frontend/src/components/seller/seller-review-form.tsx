@@ -25,7 +25,7 @@ export function SellerReviewForm({ sellerId }: { sellerId: string }) {
     mutationFn: () =>
       socialService.addReview({
         sellerId,
-        reviewerName: user?.name || 'Marketlift user',
+        reviewerName: user?.name || 'Bejesa user',
         rating,
         comment,
       }),

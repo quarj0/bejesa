@@ -45,8 +45,8 @@ def create_email_verification(*, user, send=True):
     )
     if send:
         send_mail(
-            "Your Marketlift verification code",
-            f"Your Marketlift verification code is {code}. It expires in 15 minutes.",
+            "Your Bejesa verification code",
+            f"Your Bejesa verification code is {code}. It expires in 15 minutes.",
             settings.DEFAULT_FROM_EMAIL,
             [user.email],
             fail_silently=False,
@@ -103,9 +103,9 @@ def request_password_reset(*, identifier, request=None):
         user=user, requested_ip=(request.META.get("REMOTE_ADDR") if request else None)
     )
     send_mail(
-        "Reset your Marketlift password",
+        "Reset your Bejesa password",
         (
-            "Use the link below to reset your Marketlift password.\n\n"
+            "Use the link below to reset your Bejesa password.\n\n"
             f"{url}\n\n"
             "If you did not request this change, you can ignore this email."
         ),
@@ -114,7 +114,7 @@ def request_password_reset(*, identifier, request=None):
         fail_silently=False,
         html_message=(
             '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#0f172a">'
-            '<h1 style="font-size:24px">Reset your Marketlift password</h1>'
+            '<h1 style="font-size:24px">Reset your Bejesa password</h1>'
             "<p>Use the button below to choose a new password.</p>"
             f'<p><a href="{escape(url, quote=True)}" style="display:inline-block;'
             "padding:12px 18px;border-radius:10px;background:#0b63f6;color:#fff;"
@@ -173,9 +173,9 @@ def create_admin_login_challenge(*, user, request=None, send=True):
     if send:
         try:
             send_mail(
-                "Your Marketlift Admin sign-in code",
+                "Your Bejesa Admin sign-in code",
                 (
-                    f"Your Marketlift Admin sign-in code is {code}. "
+                    f"Your Bejesa Admin sign-in code is {code}. "
                     "It expires in 10 minutes. If you did not request this code, "
                     "you can ignore this email."
                 ),
@@ -187,7 +187,7 @@ def create_admin_login_challenge(*, user, request=None, send=True):
                     '<p style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#0b63f6">'
                     "MARKETLIFT ADMIN</p>"
                     '<h1 style="font-size:24px;margin:8px 0 12px">Your sign-in code</h1>'
-                    "<p>Enter this code to finish signing in to the Marketlift Admin console.</p>"
+                    "<p>Enter this code to finish signing in to the Bejesa Admin console.</p>"
                     f'<p style="font-size:32px;font-weight:800;letter-spacing:.18em;margin:22px 0">{code}</p>'
                     '<p style="font-size:13px;color:#475569">This code expires in 10 minutes and can only be used once.</p>'
                     '<p style="font-size:13px;color:#475569">If you did not request this code, you can ignore this email.</p>'
@@ -249,7 +249,7 @@ def create_admin_invitation(*, email, role, invited_by, request=None, send=True)
     if User.objects.filter(email__iexact=email).exists():
         raise ValidationError(
             {
-                "email": "This email already has a Marketlift account. Assign its administrator role directly."
+                "email": "This email already has a Bejesa account. Assign its administrator role directly."
             }
         )
     AdminInvitation.objects.filter(
@@ -266,8 +266,8 @@ def create_admin_invitation(*, email, role, invited_by, request=None, send=True)
     if send:
         base = settings.MARKETLIFT_ADMIN_FRONTEND_URL.rstrip("/")
         send_mail(
-            "You're invited to Marketlift administration",
-            f"Accept your Marketlift administrator invitation: {base}/accept-invite?token={raw_token}\n\nThis invitation expires in 48 hours.",
+            "You're invited to Bejesa administration",
+            f"Accept your Bejesa administrator invitation: {base}/accept-invite?token={raw_token}\n\nThis invitation expires in 48 hours.",
             settings.DEFAULT_FROM_EMAIL,
             [email],
             fail_silently=False,

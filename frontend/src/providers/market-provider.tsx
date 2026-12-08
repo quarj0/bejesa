@@ -42,19 +42,19 @@ function serverMarketCode() {
 const DEFAULT_LISTING_MEDIA: ListingMediaPolicy = { minListingImages: 3, maxListingImages: 6 };
 
 const FALLBACK_MARKET: MarketProfile = {
-  code: "BR",
-  countryCode: "BR",
-  countryName: "Brazil",
-  dialCode: "+55",
-  locale: "pt-BR",
-  languageCode: "pt-br",
-  currency: "BRL",
-  currencySymbol: "R$",
+  code: "GH",
+  countryCode: "GH",
+  countryName: "Ghana",
+  dialCode: "+233",
+  locale: "en-GH",
+  languageCode: "en-gb",
+  currency: "GHS",
+  currencySymbol: "GH₵",
   paymentProvider: "disabled",
   paymentMethods: [],
-  identityLabel: "CPF",
-  identityKey: "cpf",
-  locationMode: "catalog",
+  identityLabel: "Ghana Card",
+  identityKey: "national_id",
+  locationMode: "geocoder",
   paymentsEnabled: false,
   commerceEnabled: false,
   identityVerificationEnabled: false,
@@ -109,8 +109,8 @@ export function MarketProvider({ children }: { children: ReactNode }) {
     staleTime: 5 * 60_000,
     refetchOnWindowFocus: true,
   });
-  // Never read localStorage in a useState initializer: that yields BR on the
-  // server and GH on the first client render, causing hydration/reflow jitter.
+  // Never read localStorage in a useState initializer: that yields different markets on the
+  // server and on the first client render, causing hydration/reflow jitter.
   const selectedCode = useSyncExternalStore(subscribeMarket, readStoredMarketCode, serverMarketCode);
 
   const enabledMarkets = useMemo(

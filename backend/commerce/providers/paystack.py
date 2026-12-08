@@ -142,7 +142,7 @@ class GhanaPaystackClient:
             "recipient": recipient,
             "reference": reference,
             "currency": "GHS",
-            "reason": "Marketlift seller proceeds",
+            "reason": "Bejesa seller proceeds",
         })
 
     def verify_transfer(self, reference: str) -> dict:

@@ -9,8 +9,8 @@ class PlatformConfiguration(UUIDTimeStampedModel):
         max_length=20, unique=True, default="default", editable=False
     )
 
-    marketplace_name = models.CharField(max_length=100, default="Marketlift")
-    support_email = models.EmailField(default="support@marketlift.local")
+    marketplace_name = models.CharField(max_length=100, default="Bejesa")
+    support_email = models.EmailField(default="support@bejesa.com")
 
     allow_new_registrations = models.BooleanField(default=True)
     allow_seller_activation = models.BooleanField(default=True)

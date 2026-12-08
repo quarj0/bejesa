@@ -63,7 +63,7 @@ async function serviceWorkerRegistration() {
 async function publicKey() {
   const data = await graphqlRequest<{ webPushPublicKey: string }>(PUBLIC_KEY_QUERY);
   const key = data.webPushPublicKey.trim();
-  if (!key) throw new Error("Web Push is not configured on the Marketlift API.");
+  if (!key) throw new Error("Web Push is not configured on the Bejesa API.");
   return key;
 }
 
@@ -138,7 +138,7 @@ async function reconcileSubscription(version: number, publicKeyValue?: string) {
   try {
     await persistSubscription(subscription);
   } catch (error) {
-    // A local PushSubscription alone is not proof that Marketlift can deliver
+    // A local PushSubscription alone is not proof that Bejesa can deliver
     // to it. Leave realtime browser notifications enabled until registration
     // has been confirmed by the API.
     if (persistedEndpoint === subscription.endpoint) persistedEndpoint = null;

@@ -82,7 +82,7 @@ def _items(path: str) -> list[dict] | None:
     if not cache.add(lock_key, "1", timeout=30):
         return None
 
-    headers = {"User-Agent": "Marketlift dynamic catalog/1.0 (marketlift.com.br)"}
+    headers = {"User-Agent": "Bejesa dynamic catalog/1.0 (bejesa.com)"}
     token = _token()
     if token:
         headers["X-Subscription-Token"] = token

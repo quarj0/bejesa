@@ -25,18 +25,18 @@ function remotePattern(origin?: string): RemotePattern | null {
 
 const defaultApiOrigin =
   process.env.NODE_ENV === "production"
-    ? "https://api.marketlift.com.br"
+    ? "https://api.bejesa.com"
     : "http://localhost:8000";
 const defaultMediaOrigin =
   process.env.NODE_ENV === "production"
-    ? "https://assets.marketlift.com.br"
+    ? "https://assets.bejesa.com"
     : undefined;
 const imageOrigins = [
-  remotePattern("https://assets.marketlift.com.br"),
+  remotePattern("https://assets.bejesa.com"),
   remotePattern("https://api.pagar.me"),
-  remotePattern(process.env.NEXT_PUBLIC_MARKETLIFT_API_URL || defaultApiOrigin),
+  remotePattern(process.env.NEXT_PUBLIC_BEJESA_API_URL?.trim() || process.env.NEXT_PUBLIC_MARKETLIFT_API_URL || defaultApiOrigin),
   remotePattern(
-    process.env.NEXT_PUBLIC_MARKETLIFT_MEDIA_ORIGIN || defaultMediaOrigin,
+    process.env.NEXT_PUBLIC_BEJESA_MEDIA_ORIGIN?.trim() || process.env.NEXT_PUBLIC_MARKETLIFT_MEDIA_ORIGIN || defaultMediaOrigin,
   ),
 ].filter((pattern): pattern is RemotePattern => pattern !== null);
 

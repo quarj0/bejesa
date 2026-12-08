@@ -251,7 +251,7 @@ class Command(BaseCommand):
         if retry_backoff < 0:
             raise CommandError("--retry-backoff cannot be negative.")
 
-        headers = {"User-Agent": "Marketlift catalog sync/1.0 (marketlift.com.br)"}
+        headers = {"User-Agent": "Marketlift catalog sync/1.0 (bejesa.com)"}
         if token:
             headers["X-Subscription-Token"] = token
 

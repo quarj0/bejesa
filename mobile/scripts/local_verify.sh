@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-API_URL="${MARKETLIFT_API_URL:-https://api.marketlift.com.br}"
-ORIGIN="${MARKETLIFT_WEBSOCKET_ORIGIN:-https://marketlift.com.br}"
+API_URL="${BEJESA_API_URL:-${MARKETLIFT_API_URL:-https://api.bejesa.com}}"
+ORIGIN="${BEJESA_WEBSOCKET_ORIGIN:-${MARKETLIFT_WEBSOCKET_ORIGIN:-https://bejesa.com}}"
 API_URL="${API_URL%/}"
 
 if ! command -v flutter >/dev/null 2>&1; then
@@ -16,7 +16,7 @@ if ! command -v dart >/dev/null 2>&1; then
   exit 1
 fi
 
-printf '\n== Marketlift mobile local preflight ==\n'
+printf '\n== Bejesa mobile local preflight ==\n'
 printf 'API: %s\nAllowed WebSocket origin: %s\n' "$API_URL" "$ORIGIN"
 printf '\n== Device and toolchain status ==\n'
 flutter --version
@@ -50,8 +50,8 @@ flutter test
 
 printf '\n== Build Android debug APK (no store signing required) ==\n'
 flutter build apk --debug \
-  --dart-define="MARKETLIFT_API_URL=$API_URL" \
-  --dart-define="MARKETLIFT_WEBSOCKET_ORIGIN=$ORIGIN"
+  --dart-define="BEJESA_API_URL=$API_URL" \
+  --dart-define="BEJESA_WEBSOCKET_ORIGIN=$ORIGIN"
 
 APK="build/app/outputs/flutter-apk/app-debug.apk"
 if [[ ! -s "$APK" ]]; then
@@ -62,5 +62,5 @@ printf '\nAndroid debug APK ready: %s\n' "$PWD/$APK"
 if command -v adb >/dev/null 2>&1; then
   printf 'To install onto a connected Android device: adb install -r "%s"\n' "$APK"
 fi
-printf 'For hot reload, run: flutter run --dart-define=MARKETLIFT_API_URL=%s --dart-define=MARKETLIFT_WEBSOCKET_ORIGIN=%s\n' "$API_URL" "$ORIGIN"
+printf 'For hot reload, run: flutter run --dart-define=BEJESA_API_URL=%s --dart-define=BEJESA_WEBSOCKET_ORIGIN=%s\n' "$API_URL" "$ORIGIN"
 printf 'Complete the manual QA matrix in docs/LOCAL_TESTING.md.\n'

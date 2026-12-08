@@ -218,7 +218,7 @@ def _vapid_token(endpoint: str) -> tuple[str, str]:
     parsed = urlsplit(endpoint)
     audience = f"{parsed.scheme}://{parsed.netloc}"
     subject = os.getenv(
-        "MARKETLIFT_VAPID_SUBJECT", "mailto:support@marketlift.com.br"
+        "MARKETLIFT_VAPID_SUBJECT", "mailto:support@bejesa.com"
     ).strip()
     if not (subject.startswith("mailto:") or subject.startswith("https://")):
         raise WebPushError("MARKETLIFT_VAPID_SUBJECT must be mailto: or https://.")

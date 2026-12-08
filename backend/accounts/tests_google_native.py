@@ -248,7 +248,7 @@ class NativeGoogleApiTests(TestCase):
             ENDPOINT,
             {"terms": True, "idToken": "opaque"},
             content_type="application/json",
-            HTTP_ORIGIN="https://dash-dev.marketlift.com.br",
+            HTTP_ORIGIN="https://dash-dev.bejesa.com",
         )
         self.assertEqual(response.status_code, 403)
         verify.assert_not_called()

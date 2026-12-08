@@ -85,7 +85,7 @@ class CategoryImageSeedSafetyTests(SimpleTestCase):
 
 class ReviewedCategoryArtworkPublishTests(SimpleTestCase):
     @override_settings(
-        MARKETLIFT_PUBLIC_ASSET_BASE_URL="https://assets.marketlift.com.br"
+        MARKETLIFT_PUBLIC_ASSET_BASE_URL="https://assets.bejesa.com"
     )
     def test_audit_validates_the_complete_reviewed_set_without_uploading(self):
         command = __import__(

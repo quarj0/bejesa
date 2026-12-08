@@ -118,7 +118,7 @@ def permission_error(
 
 
 def normalize_expected_error(error: GraphQLError | Exception) -> DomainGraphQLError | None:
-    """Convert expected Django/domain exceptions into Marketlift's GraphQL contract."""
+    """Convert expected Django/domain exceptions into Bejesa's GraphQL contract."""
     if isinstance(error, DomainGraphQLError):
         return error
 

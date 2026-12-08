@@ -8,6 +8,10 @@ from marketlift.graphql.schema import schema
 from marketlift.graphql.views import MarketliftGraphQLView
 from verifications.webhooks import didit_webhook
 
+admin.site.site_header = "Bejesa administration"
+admin.site.site_title = "Bejesa Admin"
+admin.site.index_title = "Marketplace administration"
+
 urlpatterns = [
     path("api/v1/webhooks/didit/", didit_webhook, name="didit-webhook"),
     path("admin/", admin.site.urls),

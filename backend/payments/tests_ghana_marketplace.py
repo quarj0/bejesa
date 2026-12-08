@@ -5,6 +5,7 @@ All Paystack calls are mocked: no money is collected or sent by these tests.
 import hashlib
 import hmac
 import json
+from datetime import timedelta
 from decimal import Decimal
 from unittest.mock import patch
 
@@ -32,7 +33,7 @@ from sellers.models import SellerProfile
     MARKETLIFT_PAYMENTS_ENABLED=True,
     MARKETLIFT_COMMERCE_PROVIDER="stripe",
     PAYSTACK_SECRET_KEY="sk_test_ghana_marketplace",
-    MARKETLIFT_FRONTEND_URL="https://dev.marketlift.com.br",
+    MARKETLIFT_FRONTEND_URL="https://dev.bejesa.com",
     STRIPE_SECRET_KEY="sk_test_stripe",
     STRIPE_WEBHOOK_SECRET="whsec_stripe",
     STRIPE_CONNECT_WEBHOOK_SECRET="whsec_connect",
@@ -110,6 +111,98 @@ class GhanaCommerceTests(TestCase):
         self.assertEqual(order.pk, same_order.pk)
         self.assertEqual(payment.pk, same_payment.pk)
         api.initialize_checkout.assert_called_once()
+
+    @patch("commerce.ghana_checkout.GhanaPaystackClient")
+    def test_retryable_initialize_resumes_original_reference_without_reserving_stock_twice(self, api_cls):
+        api = api_cls.return_value
+        api.initialize_checkout.side_effect = [
+            CommerceProviderError("temporary timeout", retryable=True),
+            {"reference": "", "authorization_url": "https://checkout.paystack.com/retry"},
+        ]
+        with self.assertRaises(CommerceProviderError):
+            self.checkout(key="retryable-gh-init")
+        payment = CommercePayment.objects.get(order__buyer=self.buyer)
+        order = payment.order
+        self.assertEqual(payment.provider_status, "initialization_uncertain")
+        self.assertEqual(ListingCommerceSettings.objects.get(listing=self.listing).stock_quantity, 2)
+
+        # Paystack has no transaction for that reference after the uncertainty
+        # window; safely resume the *same* order and idempotency key.
+        CommercePayment.objects.filter(pk=payment.pk).update(
+            updated_at=timezone.now() - timedelta(minutes=2)
+        )
+        api.verify_checkout.side_effect = CommerceProviderError(
+            "reference not found", status_code=404, retryable=False
+        )
+        api.initialize_checkout.side_effect = lambda **kw: {
+            "reference": kw["reference"],
+            "authorization_url": "https://checkout.paystack.com/retry",
+        }
+        same_order, same_payment = self.checkout(key="retryable-gh-init")
+        self.assertEqual(same_order.pk, order.pk)
+        self.assertEqual(same_payment.pk, payment.pk)
+        self.assertEqual(same_payment.checkout_data["checkout_url"], "https://checkout.paystack.com/retry")
+        self.assertEqual(ListingCommerceSettings.objects.get(listing=self.listing).stock_quantity, 2)
+        self.assertEqual(api.initialize_checkout.call_count, 2)
+        self.assertEqual(
+            api.initialize_checkout.call_args.kwargs["reference"], order.reference
+        )
+
+    @patch("commerce.ghana_checkout.GhanaPaystackClient")
+    def test_ambiguous_paystack_session_is_verified_not_reinitialized(self, api_cls):
+        api = api_cls.return_value
+        api.initialize_checkout.side_effect = CommerceProviderError("timeout", retryable=True)
+        with self.assertRaises(CommerceProviderError):
+            self.checkout(key="ambiguous-gh-init")
+        payment = CommercePayment.objects.get(order__buyer=self.buyer)
+        CommercePayment.objects.filter(pk=payment.pk).update(
+            updated_at=timezone.now() - timedelta(minutes=2)
+        )
+        api.verify_checkout.return_value = {
+            "reference": payment.order.reference, "currency": "GHS",
+            "amount": payment.amount_cents, "status": "pending",
+            "customer": {"email": self.buyer.email},
+        }
+        with self.assertRaises(CommerceProviderError) as raised:
+            self.checkout(key="ambiguous-gh-init")
+        self.assertTrue(raised.exception.retryable)
+        self.assertEqual(api.initialize_checkout.call_count, 1)
+        self.assertEqual(ListingCommerceSettings.objects.get(listing=self.listing).stock_quantity, 2)
+        payment.refresh_from_db()
+        self.assertEqual(payment.provider_status, "initialization_uncertain")
+
+    @patch("commerce.ghana_checkout.GhanaPaystackClient")
+    def test_replay_reconciles_completed_paystack_payment_without_new_initialize(self, api_cls):
+        api = api_cls.return_value
+        api.initialize_checkout.side_effect = CommerceProviderError("timeout", retryable=True)
+        with self.assertRaises(CommerceProviderError):
+            self.checkout(key="completed-gh-init")
+        payment = CommercePayment.objects.get(order__buyer=self.buyer)
+        api.verify_checkout.return_value = {
+            "reference": payment.order.reference, "currency": "GHS",
+            "amount": payment.amount_cents, "status": "success",
+            "customer": {"email": self.buyer.email}, "id": 88221,
+        }
+        same_order, same_payment = self.checkout(key="completed-gh-init")
+        self.assertEqual(same_order.pk, payment.order_id)
+        self.assertEqual(same_payment.status, CommercePayment.Status.APPROVED)
+        self.assertEqual(api.initialize_checkout.call_count, 1)
+        self.assertEqual(ListingCommerceSettings.objects.get(listing=self.listing).stock_quantity, 2)
+
+    @patch("commerce.ghana_checkout.GhanaPaystackClient")
+    def test_replay_does_not_reinitialize_while_checkout_is_in_flight(self, api_cls):
+        api = api_cls.return_value
+        api.initialize_checkout.side_effect = CommerceProviderError("timeout", retryable=True)
+        with self.assertRaises(CommerceProviderError):
+            self.checkout(key="inflight-gh-init")
+        payment = CommercePayment.objects.get(order__buyer=self.buyer)
+        payment.provider_status = "initializing"
+        payment.save(update_fields=("provider_status", "updated_at"))
+        with self.assertRaises(CommerceProviderError) as raised:
+            self.checkout(key="inflight-gh-init")
+        self.assertTrue(raised.exception.retryable)
+        api.verify_checkout.assert_not_called()
+        self.assertEqual(api.initialize_checkout.call_count, 1)
 
     @patch("commerce.ghana_checkout.GhanaPaystackClient")
     def test_verified_amount_currency_buyer_are_required_before_approval(self, api_cls):
@@ -232,6 +325,97 @@ class GhanaCommerceTests(TestCase):
                 order=order, kind=LedgerEntry.Kind.SELLER_PAYOUT,
             ).count(), 2,
         )
+
+    @patch("commerce.ghana_payouts.GhanaPaystackClient")
+    def test_reversed_transfer_uses_new_reference_and_debit_on_next_attempt(self, api_cls):
+        api = api_cls.return_value
+        api.get_recipient.return_value = {
+            "recipient_code": self.account.provider_recipient_id,
+            "currency": "GHS", "active": True,
+        }
+        api.initiate_transfer.side_effect = lambda **kw: {
+            "reference": kw["reference"], "status": "pending",
+        }
+        order, settlement = self.make_available()
+        first_ref = withdraw_ghana_balance(seller=self.seller)["transfer_id"]
+        reconcile_transfer(reference=first_ref, row={"status": "success"})
+        reconcile_transfer(reference=first_ref, row={"status": "reversed"})
+        settlement.refresh_from_db()
+        self.assertEqual(settlement.status, Settlement.Status.AVAILABLE)
+        second_ref = withdraw_ghana_balance(seller=self.seller)["transfer_id"]
+        self.assertNotEqual(first_ref, second_ref)
+        reconcile_transfer(reference=second_ref, row={"status": "success"})
+        settlement.refresh_from_db()
+        self.assertEqual(settlement.status, Settlement.Status.PAID)
+        self.assertEqual(
+            list(LedgerEntry.objects.filter(
+                order=order, kind=LedgerEntry.Kind.SELLER_PAYOUT,
+            ).order_by("created_at").values_list("amount_cents", flat=True)),
+            [-11400, 11400, -11400],
+        )
+        self.assertEqual(api.initiate_transfer.call_count, 2)
+
+    @patch("commerce.ghana_events.GhanaPaystackClient")
+    @patch("commerce.ghana_payouts.GhanaPaystackClient")
+    def test_dispute_does_not_break_in_flight_transfer_reconciliation(self, payout_cls, event_cls):
+        from commerce.ghana_events import process_ghana_paystack_event
+        from commerce.models import ProviderWebhookEvent
+
+        api = payout_cls.return_value
+        api.get_recipient.return_value = {
+            "recipient_code": self.account.provider_recipient_id,
+            "currency": "GHS", "active": True,
+        }
+        api.initiate_transfer.side_effect = lambda **kw: {
+            "reference": kw["reference"], "status": "pending",
+        }
+        order, settlement = self.make_available()
+        payment = CommercePayment.objects.create(
+            order=order, provider="paystack", method="mobile_money",
+            status=CommercePayment.Status.APPROVED,
+            amount_cents=12000, idempotency_key="disputed-ghana-transfer",
+            provider_charge_id="tx-ghana-882",
+        )
+        reference = withdraw_ghana_balance(seller=self.seller)["transfer_id"]
+        self.assertEqual(
+            process_ghana_paystack_event(
+                event="charge.dispute.create",
+                data={"reference": order.reference, "transaction": {"id": "tx-ghana-882"}},
+            ),
+            "processed",
+        )
+        order.refresh_from_db()
+        payment.refresh_from_db()
+        settlement.refresh_from_db()
+        self.assertEqual(order.status, Order.Status.DISPUTED)
+        self.assertEqual(payment.status, CommercePayment.Status.CHARGEBACK)
+        self.assertEqual(payment.provider_status, "disputed_payout_pending")
+        self.assertEqual(settlement.status, Settlement.Status.PAYOUT_REQUESTED)
+        self.assertEqual(settlement.payout_idempotency_key, reference)
+        self.assertTrue(ProviderWebhookEvent.objects.filter(
+            provider="paystack", event_type="charge.dispute.create",
+            processed_at__isnull=False,
+        ).exists())
+
+        event_cls.return_value.verify_transfer.return_value = {
+            "reference": reference, "currency": "GHS",
+            "amount": settlement.amount_cents, "status": "success",
+        }
+        self.assertEqual(
+            process_ghana_paystack_event(
+                event="transfer.success",
+                data={"reference": reference},
+            ),
+            "processed",
+        )
+        settlement.refresh_from_db()
+        order.refresh_from_db()
+        self.assertEqual(settlement.status, Settlement.Status.PAID)
+        self.assertEqual(order.status, Order.Status.DISPUTED)
+        self.assertEqual(LedgerEntry.objects.filter(
+            order=order, kind=LedgerEntry.Kind.SELLER_PAYOUT,
+            provider_reference=reference,
+        ).count(), 1)
 
     @patch("commerce.ghana_payouts.GhanaPaystackClient")
     def test_retryable_transfer_failure_keeps_batch_reserved_and_no_duplicate(self, api_cls):
@@ -366,7 +550,7 @@ class GhanaCommerceTests(TestCase):
     @override_settings(
         MARKETLIFT_ENV="production",
         MARKETLIFT_GH_IDENTITY_LIVE_ENABLED=False,
-        PAYSTACK_SECRET_KEY="sk_live_test_placeholder",
+        PAYSTACK_SECRET_KEY="sk_live_fixture",
     )
     def test_production_requires_ghana_identity_approval(self):
         self.assertFalse(commerce_ready_for_country("GH"))

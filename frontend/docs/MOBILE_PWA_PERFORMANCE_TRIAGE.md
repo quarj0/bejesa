@@ -4,7 +4,7 @@ Chromium/Playwright passing is **not** proof of Safari or iOS push support. Test
 
 ## iOS / iPadOS acceptance
 
-1. In Safari open `https://marketlift.com.br/` over HTTPS. Open the Share menu and **Add to Home Screen**; open the Marketlift icon from the Home Screen. A normal Safari tab cannot register for iOS Home Screen Web Push.
+1. In Safari open `https://bejesa.com/` over HTTPS. Open the Share menu and **Add to Home Screen**; open the Marketlift icon from the Home Screen. A normal Safari tab cannot register for iOS Home Screen Web Push.
 2. Verify standalone/fullscreen UI, status bar, safe area inset, logo/icon, Portuguese copy, navigation, registration, logout, listing creation/edit, images and location selection.
 3. In Account → Settings enable push messages from a direct tap. Grant the iOS permission prompt. Confirm the device shows "registered"; reload the app and reopen it to verify reconciliation.
 4. Send a real test message from a second account while the recipient's PWA is backgrounded. The recipient must receive a visible push, and tapping it must open the corresponding conversation. Repeat after network disconnect/reconnect, and after an app update.
@@ -17,12 +17,12 @@ From the Contabo host (this measures **server-side/EU latency**, not Brazil user
 
 ```bash
 for endpoint in \
-  https://marketlift.com.br/ \
-  https://marketlift.com.br/search \
-  https://marketlift.com.br/manifest.webmanifest \
-  https://api.marketlift.com.br/api/v1/health/ \
-  https://api.marketlift.com.br/api/v1/ready/ \
-  https://api.marketlift.com.br/api/v1/market/; do
+  https://bejesa.com/ \
+  https://bejesa.com/search \
+  https://bejesa.com/manifest.webmanifest \
+  https://api.bejesa.com/api/v1/health/ \
+  https://api.bejesa.com/api/v1/ready/ \
+  https://api.bejesa.com/api/v1/market/; do
   echo "Endpoint: $endpoint"
   curl --max-time 15 --silent --show-error --location \
     --output /dev/null \

@@ -66,7 +66,7 @@ class Brand extends StatelessWidget {
   const Brand({super.key});
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Marketlift',
+    label: 'Bejesa',
     image: true,
     child: ExcludeSemantics(
       child: Row(

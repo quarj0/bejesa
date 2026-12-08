@@ -90,15 +90,15 @@ async function showBrowserNotification(notification: NotificationItem) {
   }
 
   // Suppress the realtime fallback only after this runtime has successfully
-  // persisted the browser endpoint with the Marketlift API. A local browser
+  // persisted the browser endpoint with the Bejesa API. A local browser
   // PushSubscription alone does not prove the backend can deliver to it.
   if (webPushService.hasPersistedSubscription()) return;
 
   const href = notification.href || '/notifications';
   const options: NotificationOptions = {
     body: notification.body,
-    icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    icon: '/icons/bejesa-192.png',
+    badge: '/icons/bejesa-192.png',
     data: { href },
   };
 
@@ -115,7 +115,7 @@ async function showBrowserNotification(notification: NotificationItem) {
   try {
     const item = new Notification(notification.title, {
       body: notification.body,
-      icon: '/icons/icon-192.png',
+      icon: '/icons/bejesa-192.png',
     });
     item.onclick = () => {
       window.focus();

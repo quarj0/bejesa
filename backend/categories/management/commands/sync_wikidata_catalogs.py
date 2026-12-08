@@ -223,7 +223,7 @@ class Command(BaseCommand):
             httpx.Client(
                 timeout=httpx.Timeout(60.0),
                 headers={
-                    "User-Agent": "Marketlift catalog sync/1.0 (marketlift.com.br)"
+                    "User-Agent": "Marketlift catalog sync/1.0 (bejesa.com)"
                 },
             ) as client,
             transaction.atomic(),

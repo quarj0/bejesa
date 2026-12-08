@@ -71,7 +71,7 @@ class NominatimGeocoder(GeocoderBackend):
             ),
         )
         self.user_agent = getattr(
-            settings, "MARKETLIFT_GEOCODER_USER_AGENT", "Marketlift/0.1 development"
+            settings, "MARKETLIFT_GEOCODER_USER_AGENT", "Bejesa/0.1 development"
         )
         self.language = getattr(settings, "MARKETLIFT_GEOCODER_LANGUAGE", "pt-BR,en")
         self.cache_seconds = int(

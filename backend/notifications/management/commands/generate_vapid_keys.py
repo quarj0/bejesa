@@ -22,7 +22,7 @@ class Command(BaseCommand):
 
         self.stdout.write("Add these values to the backend environment:")
         self.stdout.write(f"MARKETLIFT_VAPID_PRIVATE_KEY={_b64url(private_value)}")
-        self.stdout.write("MARKETLIFT_VAPID_SUBJECT=mailto:support@marketlift.com.br")
+        self.stdout.write("MARKETLIFT_VAPID_SUBJECT=mailto:support@bejesa.com")
         self.stdout.write("")
         self.stdout.write(
             "Derived public key (informational; Marketlift serves this from the API):"

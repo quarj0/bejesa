@@ -3,14 +3,14 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Account closed",
-  description: "Your Marketlift account is closed but may be recovered.",
+  description: "Your Bejesa account is closed but may be recovered.",
   robots: { index: false, follow: false },
 };
 
 export default function AccountClosedPage() {
   return (
     <main className="mx-auto flex min-h-[65dvh] max-w-xl flex-col justify-center px-5 py-16">
-      <h1 className="text-2xl font-bold">Your Marketlift account is closed</h1>
+      <h1 className="text-2xl font-bold">Your Bejesa account is closed</h1>
       <p className="mt-4 text-sm leading-7 text-slate-700">
         Your sign-in access has been disabled and your public listings are hidden.
         Your existing personal details, seller profile and account history have not

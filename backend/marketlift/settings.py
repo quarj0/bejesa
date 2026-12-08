@@ -15,6 +15,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / ".env")
 
+# Public Bejesa deployment namespace; preserve internal Django setting names.
+# Reject conflicting aliases rather than silently selecting another environment.
+for _key, _value in tuple(os.environ.items()):
+    if _key.startswith("BEJESA_"):
+        _legacy = "MARKETLIFT_" + _key.removeprefix("BEJESA_")
+        if _legacy in os.environ and os.environ[_legacy] != _value:
+            raise ImproperlyConfigured(f"Conflicting configuration: {_key} and {_legacy}")
+        os.environ[_legacy] = _value
+
+
 
 def env_bool(name: str, default: bool = False) -> bool:
     return os.getenv(name, str(default)).strip().lower() in {"1", "true", "yes", "on"}
@@ -49,13 +59,14 @@ def normalize_browser_origin(value: str) -> str:
 
 
 MARKETLIFT_ENV = os.getenv("MARKETLIFT_ENV", "development").strip().lower()
+MARKETLIFT_PUBLIC_API_URL = env_text("MARKETLIFT_PUBLIC_API_URL")
 # Staging runs with the same secure-cookie / HTTPS defaults as production.
 IS_PRODUCTION = MARKETLIFT_ENV in {"production", "prod", "staging"}
 
 # Market/country configuration. Domain code uses ISO country/currency values and
-# provider interfaces; Brazil is only the compatibility default. A deployment can
+# provider interfaces; Ghana is the initial deployment default. A deployment can
 # switch markets without rewriting listing/search/payment business logic.
-MARKETLIFT_MARKET_CODE = os.getenv("MARKETLIFT_MARKET_CODE", "BR").strip().upper()
+MARKETLIFT_MARKET_CODE = os.getenv("MARKETLIFT_MARKET_CODE", "GH").strip().upper()
 MARKETLIFT_MARKET = get_market_profile(MARKETLIFT_MARKET_CODE)
 MARKETLIFT_ENABLED_MARKET_CODES = env_list(
     "MARKETLIFT_ENABLED_MARKETS", MARKETLIFT_MARKET_CODE
@@ -77,18 +88,20 @@ MARKETLIFT_MARKET_CURRENCY_SYMBOL = MARKETLIFT_MARKET.currency_symbol
 MARKETLIFT_MARKET_PAYMENT_METHODS = MARKETLIFT_MARKET.payment_methods
 
 SECRET_KEY = os.getenv(
-    "DJANGO_SECRET_KEY", "django-insecure-marketlift-local-development-only"
+    "DJANGO_SECRET_KEY", "django-insecure-bejesa-local-development-only"
 )
 SECRET_KEY_FALLBACKS = env_list("DJANGO_SECRET_KEY_FALLBACKS")
 DEBUG = env_bool("DJANGO_DEBUG", not IS_PRODUCTION)
-ALLOWED_HOSTS = [
-    "api.marketlift.com.br",
-    "marketlift.com.br",
-    "dash.marketlift.com.br",
-    # Only the isolated staging backend accepts this fixed hostname.
-    # No wildcard branch-preview hosts are trusted.
-    *(["api-dev.marketlift.com.br"] if MARKETLIFT_ENV == "staging" else []),
-]
+def allowed_hosts_for_environment(environment: str) -> list[str]:
+    hosts = ["api.bejesa.com", "bejesa.com", "dash.bejesa.com"]
+    if environment == "staging":
+        hosts.append("api-dev.bejesa.com")
+    if environment == "development":
+        hosts.extend(["localhost", "127.0.0.1", "[::1]"])
+    return hosts
+
+
+ALLOWED_HOSTS = allowed_hosts_for_environment(MARKETLIFT_ENV)
 
 INSTALLED_APPS = [
     "daphne",
@@ -163,7 +176,7 @@ ASGI_APPLICATION = "marketlift.asgi.application"
 
 DATABASE_URL = env_text("DATABASE_URL")
 
-LOCAL_DATABASE_URL = "postgresql://127.0.0.1:5433/marketlift"
+LOCAL_DATABASE_URL = "postgresql://127.0.0.1:5544/bejesa"
 
 
 def database_config(database_url: str, *, is_production: bool) -> dict:
@@ -183,7 +196,7 @@ def database_config(database_url: str, *, is_production: bool) -> dict:
         conn_health_checks=True,
     )
     if using_local_fallback:
-        config.update(USER="marketlift", PASSWORD="marketlift")
+        config.update(USER="bejesa", PASSWORD="bejesa")
     config.setdefault("OPTIONS", {}).setdefault(
         "connect_timeout",
         int(os.getenv("MARKETLIFT_DEPENDENCY_TIMEOUT_SECONDS", "5")),
@@ -225,21 +238,21 @@ STORAGES = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 MARKETLIFT_FRONTEND_URL = env_text(
-    "MARKETLIFT_FRONTEND_URL", "https://marketlift.com.br"
+    "MARKETLIFT_FRONTEND_URL", "https://bejesa.com"
 )
 MARKETLIFT_ADMIN_FRONTEND_URL = env_text(
-    "MARKETLIFT_ADMIN_FRONTEND_URL", "https://dash.marketlift.com.br"
+    "MARKETLIFT_ADMIN_FRONTEND_URL", "https://dash.bejesa.com"
 )
 _BROWSER_ORIGINS = f"{MARKETLIFT_FRONTEND_URL},{MARKETLIFT_ADMIN_FRONTEND_URL}"
 
 MARKETLIFT_FRONTEND_URL = env_text(
     "MARKETLIFT_FRONTEND_URL",
-    "https://marketlift.com.br",
+    "https://bejesa.com",
 ).rstrip("/")
 
 MARKETLIFT_ADMIN_FRONTEND_URL = env_text(
     "MARKETLIFT_ADMIN_FRONTEND_URL",
-    "https://dash.marketlift.com.br",
+    "https://dash.bejesa.com",
 ).rstrip("/")
 
 CORS_ALLOWED_ORIGINS = [
@@ -254,7 +267,7 @@ CSRF_TRUSTED_ORIGINS = [
     MARKETLIFT_ADMIN_FRONTEND_URL,
 ]
 
-REDIS_URL = env_text("REDIS_URL", "redis://127.0.0.1:6379/0")
+REDIS_URL = env_text("REDIS_URL", "redis://127.0.0.1:6380/0")
 
 
 def redis_database_url(database: int) -> str:
@@ -277,7 +290,7 @@ CHANNEL_LAYERS = {
         ),
         "CONFIG": {
             "hosts": [CHANNEL_REDIS_URL],
-            "prefix": os.getenv("MARKETLIFT_CHANNEL_PREFIX", "marketlift:channels"),
+            "prefix": os.getenv("MARKETLIFT_CHANNEL_PREFIX", "bejesa:channels"),
             "capacity": int(os.getenv("MARKETLIFT_CHANNEL_CAPACITY", "1000")),
             "expiry": int(os.getenv("MARKETLIFT_CHANNEL_EXPIRY_SECONDS", "60")),
         },
@@ -365,7 +378,7 @@ MARKETLIFT_STORAGE_BACKENDS = {
     )
 }
 MARKETLIFT_LOCAL_UPLOAD_ROOT = Path(
-    os.getenv("MARKETLIFT_LOCAL_UPLOAD_ROOT", BASE_DIR / ".marketlift-uploads")
+    os.getenv("MARKETLIFT_LOCAL_UPLOAD_ROOT", BASE_DIR / ".bejesa-uploads")
 )
 
 R2_ACCESS_KEY_ID = os.getenv("R2_ACCESS_KEY_ID", "").strip()
@@ -374,12 +387,12 @@ R2_ACCOUNT_ID = os.getenv("R2_ACCOUNT_ID", "").strip()
 R2_ENDPOINT_URL = os.getenv("R2_ENDPOINT_URL", "").strip()
 if not R2_ENDPOINT_URL and R2_ACCOUNT_ID:
     R2_ENDPOINT_URL = f"https://{R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-R2_PUBLIC_BUCKET = os.getenv("R2_PUBLIC_BUCKET", "marketlift-public").strip()
+R2_PUBLIC_BUCKET = os.getenv("R2_PUBLIC_BUCKET", "bejesa-public").strip()
 # R2_MEDIA_BUCKET remains accepted as a compatibility alias for deployments that
 # adopted the earlier env name before `R2_PRIVATE_BUCKET` was standardized.
-R2_PRIVATE_BUCKET = os.getenv("R2_PRIVATE_BUCKET", "marketlift-private").strip()
-R2_EVIDENCE_BUCKET = os.getenv("R2_EVIDENCE_BUCKET", "marketlift-evidence").strip()
-R2_TEMP_BUCKET = os.getenv("R2_TEMP_BUCKET", "marketlift-temp").strip()
+R2_PRIVATE_BUCKET = os.getenv("R2_PRIVATE_BUCKET", "bejesa-private").strip()
+R2_EVIDENCE_BUCKET = os.getenv("R2_EVIDENCE_BUCKET", "bejesa-evidence").strip()
+R2_TEMP_BUCKET = os.getenv("R2_TEMP_BUCKET", "bejesa-temp").strip()
 R2_PUBLIC_BASE_URL = os.getenv("R2_PUBLIC_BASE_URL", "").strip()
 
 MARKETLIFT_S3_ENDPOINT_URL = R2_ENDPOINT_URL
@@ -467,7 +480,7 @@ ANYMAIL = {
 
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL",
-    "Marketlift <noreply@marketlift.com.br>",
+    "Bejesa <noreply@bejesa.com>",
 )
 
 # Provider-backed capabilities are disabled for the initial production release.
@@ -504,7 +517,7 @@ MARKETLIFT_COMMERCE_ENABLED = env_bool("MARKETLIFT_COMMERCE_ENABLED", False)
 # because the Paystack key already handles marketplace service billing.
 MARKETLIFT_GH_COMMERCE_ENABLED = env_bool("MARKETLIFT_GH_COMMERCE_ENABLED", False)
 # Marketplace buyer/seller commerce. Stripe Connect is the production provider.
-MARKETLIFT_COMMERCE_PROVIDER = os.getenv("MARKETLIFT_COMMERCE_PROVIDER", "stripe").strip().lower()
+MARKETLIFT_COMMERCE_PROVIDER = os.getenv("MARKETLIFT_COMMERCE_PROVIDER", "paystack").strip().lower()
 STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "").strip()
 STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "").strip()
 STRIPE_CONNECT_WEBHOOK_SECRET = os.getenv(
@@ -652,7 +665,7 @@ MARKETLIFT_GEOCODER_LANGUAGE = env_text(
     "MARKETLIFT_GEOCODER_LANGUAGE", MARKETLIFT_MARKET.geocoder_language
 )
 MARKETLIFT_GEOCODER_USER_AGENT = os.getenv(
-    "MARKETLIFT_GEOCODER_USER_AGENT", "Marketlift/0.1 development"
+    "MARKETLIFT_GEOCODER_USER_AGENT", "Bejesa/0.1 development"
 )
 MARKETLIFT_IBGE_LOCATIONS_BASE_URL = os.getenv(
     "MARKETLIFT_IBGE_LOCATIONS_BASE_URL",
@@ -740,7 +753,7 @@ CELERY_BEAT_SCHEDULE.update(
 
 _media_storage_options = {
     "location": os.getenv(
-        "MARKETLIFT_DJANGO_STORAGE_LOCATION", str(BASE_DIR / ".marketlift-remote")
+        "MARKETLIFT_DJANGO_STORAGE_LOCATION", str(BASE_DIR / ".bejesa-remote")
     ),
     "base_url": os.getenv("MARKETLIFT_DJANGO_STORAGE_BASE_URL", "/media/"),
 }

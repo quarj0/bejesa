@@ -25,12 +25,12 @@ Set these on **Django backend and Celery workers** for the environment:
 ```dotenv
 RESEND_API_KEY=<resend-api-key>
 MARKETLIFT_RECOMMENDATIONS_ENABLED=true
-DEFAULT_FROM_EMAIL=Marketlift <noreply@marketlift.com.br>
+DEFAULT_FROM_EMAIL=Marketlift <noreply@bejesa.com>
 REDIS_URL=redis://your-existing-redis-host:6379/0
-MARKETLIFT_PUBLIC_API_URL=https://api-dev.marketlift.com.br
+MARKETLIFT_PUBLIC_API_URL=https://api-dev.bejesa.com
 ```
 
-`MARKETLIFT_PUBLIC_API_URL` is strongly recommended so unsubscribe links point to the correct API. Without it, the backend derives URLs only for the recognized Marketlift dev and production frontend hostnames, and refuses campaigns on unknown domains. Production must use `https://api.marketlift.com.br`.
+`MARKETLIFT_PUBLIC_API_URL` is strongly recommended so unsubscribe links point to the correct API. Without it, the backend derives URLs only for the recognized Marketlift dev and production frontend hostnames, and refuses campaigns on unknown domains. Production must use `https://api.bejesa.com`.
 
 For browser push, both backend and delivery workers also need matching `MARKETLIFT_VAPID_PRIVATE_KEY` and `MARKETLIFT_VAPID_SUBJECT`. The Celery broker and result backend are derived from `REDIS_URL` by Django settings. Keep the worker and Beat running; **do not** start duplicate beat instances.
 

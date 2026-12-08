@@ -6,10 +6,10 @@ import { createWorkersResponseStoreSelfContainedConfig } from "@vinext/cloudflar
 // this fixed name; normal production deploys keep their existing name.
 // Branch previews continue to use their own isolated response cache.
 export default defineConfig(async ({ isPreview }) => {
-  const workerName =
-    process.env.MARKETLIFT_CF_WORKER_NAME === "marketlift-dev"
-      ? "marketlift-dev"
-      : "marketlift";
+  const workerName = process.env.BEJESA_CF_WORKER_NAME || process.env.MARKETLIFT_CF_WORKER_NAME || "bejesa";
+  if (workerName !== "bejesa" && workerName !== "bejesa-dev") {
+    throw new Error("Invalid Bejesa Worker target; refusing to deploy to a fallback");
+  }
 
   const cache = await createWorkersResponseStoreSelfContainedConfig({
     worker: workerName,
@@ -39,7 +39,7 @@ export default defineConfig(async ({ isPreview }) => {
       },
       env: {
         ...cache.env,
-        // The helper sets worker: "marketlift", which becomes script_name in
+        // The helper sets worker: "bejesa", which becomes script_name in
         // upload metadata and targets production even in a Worker Preview.
         // cf's typed durableObject binding requires a worker, so use its raw
         // binding escape hatch to omit script_name and own this namespace.

@@ -4,7 +4,7 @@ import { mockApi, respond } from "./fixtures";
 test("closed account page keeps records and links to recovery", async ({ page }) => {
   await mockApi(page);
   await page.goto("/account-closed");
-  await expect(page.getByRole("heading", { name: "Your Marketlift account is closed" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your Bejesa account is closed" })).toBeVisible();
   await expect(page.getByText(/not been permanently deleted/i)).toBeVisible();
   await page.getByRole("link", { name: /Recover my account|Recuperar minha conta/ }).click();
   await expect(page).toHaveURL(/\/recover-account$/);

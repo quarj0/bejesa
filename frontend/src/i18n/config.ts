@@ -2,7 +2,7 @@ export const SUPPORTED_LOCALES = ["en", "pt-BR"] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
-export const DEFAULT_LOCALE: Locale = "pt-BR";
+export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_STORAGE_KEY = "marketlift-locale";
 export const LOCALE_CHANGE_EVENT = "marketlift:locale-change";
 

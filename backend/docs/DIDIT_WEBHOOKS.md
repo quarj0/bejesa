@@ -3,7 +3,7 @@
 The HTTPS destination is `POST /api/v1/webhooks/didit/` on the **backend**, with
 its trailing slash. For dev, configure:
 
-`https://api-dev.marketlift.com.br/api/v1/webhooks/didit/`
+`https://api-dev.bejesa.com/api/v1/webhooks/didit/`
 
 In Didit Business Console → API & Webhooks, create the destination and place its
 secret in the backend's secure `DIDIT_WEBHOOK_SECRET` setting. Use separate dev

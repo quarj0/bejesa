@@ -223,7 +223,7 @@ function SettingsForm({
 
     try {
       if (value) {
-        if (!pushConfigured) throw new Error("Web Push is not configured on the Marketlift API.");
+        if (!pushConfigured) throw new Error("Web Push is not configured on the Bejesa API.");
         await webPushService.enable();
       }
 
@@ -361,15 +361,15 @@ function SettingsForm({
               {!pushDeviceStatus.supported
                 ? needsIosHomeScreenInstall()
                   ? locale === "pt-BR"
-                    ? "No iPhone, abra o Marketlift no Safari, toque em Compartilhar → Adicionar à Tela de Início e abra pelo ícone. As notificações push exigem iOS 16.4 ou superior."
-                    : "On iPhone, open Marketlift in Safari, tap Share → Add to Home Screen and launch it from the icon. Push notifications require iOS 16.4 or later."
+                    ? "No iPhone, abra o Bejesa no Safari, toque em Compartilhar → Adicionar à Tela de Início e abra pelo ícone. As notificações push exigem iOS 16.4 ou superior."
+                    : "On iPhone, open Bejesa in Safari, tap Share → Add to Home Screen and launch it from the icon. Push notifications require iOS 16.4 or later."
                   : locale === "pt-BR"
                   ? "Este navegador não oferece suporte a notificações push."
                   : "This browser does not support push notifications."
                 : pushDeviceStatus.subscribed
                   ? locale === "pt-BR"
-                    ? "Este dispositivo está registrado para notificações do Marketlift."
-                    : "This device is registered for Marketlift notifications."
+                    ? "Este dispositivo está registrado para notificações do Bejesa."
+                    : "This device is registered for Bejesa notifications."
                   : pushDeviceStatus.permission === "denied"
                     ? locale === "pt-BR"
                       ? "As notificações estão bloqueadas neste navegador."

@@ -101,7 +101,7 @@ organization. After configuring real DSNs, trigger one controlled error from a t
 application button on a local or controlled test page, then remove the trigger:
 
 ```tsx
-<button onClick={() => { throw new Error("Marketlift Sentry setup verification"); }}>
+<button onClick={() => { throw new Error("Bejesa Sentry setup verification"); }}>
   Verify error reporting
 </button>
 ```

@@ -246,7 +246,7 @@ test("a readiness outage leaves platform settings usable and can be retried inde
   await mockAdmin(page, (_path, request) => {
     if (request?.query.includes("query PlatformConfiguration")) {
       return { body: { data: { platformConfiguration: {
-        marketplaceName: "Marketlift Test", supportEmail: "support@example.invalid",
+        marketplaceName: "Bejesa Test", supportEmail: "support@example.invalid",
         defaultListingDurationDays: 90, minListingImages: 3, maxListingImages: 6, highRiskThreshold: 70,
       } } } };
     }
@@ -262,7 +262,7 @@ test("a readiness outage leaves platform settings usable and can be retried inde
   });
   await page.goto("/settings");
   await expect(page.getByRole("heading", { name: "Platform information" })).toBeVisible();
-  await expect(page.getByText("Marketlift Test", { exact: true })).toBeVisible();
+  await expect(page.getByText("Bejesa Test", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Production readiness", exact: true }).click();
   await expect(page.getByText(/Readiness has not loaded|Readiness status unavailable|could not be loaded|not loaded/i).first()).toBeVisible();
   readinessFailed = false;

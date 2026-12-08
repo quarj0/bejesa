@@ -28,9 +28,9 @@ from .services import (
 
 
 def _stripe_account_status(result: dict) -> tuple[str, bool]:
-    """Translate the live Accounts v2 state into Marketlift's commerce status.
+    """Translate the live Accounts v2 state into Bejesa's commerce status.
 
-    The recipient configuration is the capability Marketlift actually depends on:
+    The recipient configuration is the capability Bejesa actually depends on:
     the seller must be able to receive a Stripe transfer after delivery. We also
     require that Stripe has no currently-due or past-due onboarding requirement.
     """
@@ -87,7 +87,7 @@ def _apply_stripe_account_snapshot(
     status, payouts_enabled = _stripe_account_status(result)
     account.provider = "stripe"
     account.status = status
-    # This existing field means "Marketlift can release seller proceeds to the
+    # This existing field means "Bejesa can release seller proceeds to the
     # connected account". The source of truth is the live V2 transfer capability.
     account.payouts_enabled = payouts_enabled
     if payouts_enabled:
@@ -109,7 +109,7 @@ def _apply_stripe_account_snapshot(
 def sync_seller_payment_account_from_stripe(*, seller) -> SellerPaymentAccount | None:
     """Refresh seller onboarding status directly from Stripe Accounts v2.
 
-    We keep the Stripe account ID and the last observed state in Marketlift for
+    We keep the Stripe account ID and the last observed state in Bejesa for
     mapping/audit purposes, but callers never treat the cached status as the
     authoritative answer. This function is used by the seller payments query so
     every status view is backed by Stripe's current requirements/capabilities.
@@ -147,11 +147,11 @@ def activate_seller_payments(
 ) -> SellerPaymentAccount:
     """Create or resume the seller's Stripe-hosted Connect onboarding."""
     require_stripe_commerce_ready()
-    # The seller has already completed Marketlift/Didit Tier 2. Stripe may
+    # The seller has already completed Bejesa/Didit Tier 2. Stripe may
     # independently require its own financial-compliance checks, but we must
-    # never initiate payment onboarding without valid Marketlift verification.
+    # never initiate payment onboarding without valid Bejesa verification.
     if not seller.payment_verified:
-        raise ValidationError("Complete Marketlift Tier 2 identity verification before enabling payouts.")
+        raise ValidationError("Complete Bejesa Tier 2 identity verification before enabling payouts.")
     if seller.country_code != "BR":
         raise ValidationError(
             "Stripe Connect seller payouts are currently enabled for Brazil only."
@@ -166,7 +166,7 @@ def activate_seller_payments(
         defaults={"provider": "stripe"},
     )
 
-    # A seller may have a dormant recipient mapping from the provider Marketlift
+    # A seller may have a dormant recipient mapping from the provider Bejesa
     # used before Stripe. Provider account IDs are not portable, so reset that
     # onboarding state instead of ever sending the stale ID to Stripe.
     if account.provider != "stripe":
@@ -258,7 +258,7 @@ def _stripe_checkout_payload(*, order: Order, buyer) -> dict:
     items = [
         {
             "amount": order.unit_price_cents,
-            "description": str(order.listing_snapshot.get("title") or "Marketlift item")[:255],
+            "description": str(order.listing_snapshot.get("title") or "Bejesa item")[:255],
             "quantity": order.quantity,
             "code": str(order.listing_id),
         }
@@ -267,7 +267,7 @@ def _stripe_checkout_payload(*, order: Order, buyer) -> dict:
         items.append(
             {
                 "amount": order.shipping_amount_cents,
-                "description": "Marketlift local delivery",
+                "description": "Bejesa local delivery",
                 "quantity": 1,
                 "code": f"delivery:{order.id}",
             }
@@ -456,7 +456,7 @@ def withdraw_available_balance(*, seller) -> dict:
     # Never rely on a previously active Connect snapshot when releasing funds.
     # Stripe may have restricted transfers since the last seller dashboard
     # refresh or webhook. Confirm live recipient capability before reserving a
-    # payout batch, while keeping Marketlift Tier 2 as the local identity gate.
+    # payout batch, while keeping Bejesa Tier 2 as the local identity gate.
     existing = SellerPaymentAccount.objects.filter(seller=seller).first()
     if existing and existing.provider == "stripe" and existing.provider_recipient_id:
         current = provider.get_recipient(existing.provider_recipient_id)

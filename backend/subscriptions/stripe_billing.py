@@ -165,7 +165,7 @@ def billing_portal(*, seller, plan_id=None, billing_cycle=None):
     features = {"customer_update": {"enabled": True, "allowed_updates": ["email", "address"]}, "invoice_history": {"enabled": True}, "payment_method_update": {"enabled": True}, "subscription_cancel": {"enabled": True, "mode": "at_period_end"}}
     if products:
         features["subscription_update"] = {"enabled": True, "default_allowed_updates": ["price"], "proration_behavior": "always_invoice", "products": products}
-    config = provider.call(provider.client.v1.billing_portal.configurations.create, {"business_profile": {"headline": "Manage your Marketlift seller plan"}, "features": features}, operation="billing_portal.configurations.create")
+    config = provider.call(provider.client.v1.billing_portal.configurations.create, {"business_profile": {"headline": "Manage your Bejesa seller plan"}, "features": features}, operation="billing_portal.configurations.create")
     params["configuration"] = config["id"]
     if plan_id:
         target = prices_by_plan.get((plan_id, billing_cycle))

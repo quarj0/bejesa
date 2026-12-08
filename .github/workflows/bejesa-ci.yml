@@ -1,0 +1,189 @@
+name: Bejesa verification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main, migration/bejesa-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bejesa-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: bejesa_ci
+          POSTGRES_USER: bejesa_ci
+          POSTGRES_PASSWORD: bejesa_ci
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U bejesa_ci" --health-interval 5s --health-timeout 5s --health-retries 15
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://bejesa_ci:bejesa_ci@127.0.0.1:5432/bejesa_ci
+      REDIS_URL: redis://127.0.0.1:6379/0
+      MARKETLIFT_MARKET_CODE: BR
+      MARKETLIFT_ENABLED_MARKETS: BR
+      MARKETLIFT_COMMERCE_PROVIDER: stripe
+      MARKETLIFT_PAYMENTS_ENABLED: 'false'
+      MARKETLIFT_COMMERCE_ENABLED: 'false'
+      MARKETLIFT_GH_COMMERCE_ENABLED: 'false'
+      MARKETLIFT_GH_IDENTITY_LIVE_ENABLED: 'false'
+      MARKETLIFT_IDENTITY_VERIFICATION_ENABLED: 'false'
+      EMAIL_BACKEND: django.core.mail.backends.locmem.EmailBackend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gdal-bin libgdal-dev libgeos-dev
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --python 3.14.6
+      - run: uv run --no-sync python -c 'import celery.backends; from marketlift.celery import app; app.finalize()'
+      - run: uv run --no-sync python manage.py check
+      - run: uv run --no-sync python manage.py makemigrations --check --dry-run
+      - run: uv run --no-sync python manage.py test --noinput
+      - name: Ghana-specific regression suite
+        env:
+          MARKETLIFT_MARKET_CODE: GH
+          MARKETLIFT_ENABLED_MARKETS: GH
+          MARKETLIFT_COMMERCE_PROVIDER: paystack
+        run: uv run --no-sync python manage.py test payments.tests_ghana_marketplace verifications.tests_ghana_didit --noinput
+      - run: uv export --frozen --no-dev --no-hashes --no-emit-project -o /tmp/bejesa-requirements.txt
+      - run: uvx pip-audit -r /tmp/bejesa-requirements.txt
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [frontend, admin]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3001
+      NEXT_PUBLIC_MARKETPLACE_URL: http://localhost:3001
+      NEXT_PUBLIC_ADMIN_URL: http://localhost:3000
+      NEXT_PUBLIC_BEJESA_API_URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - if: matrix.app == 'frontend'
+        run: pnpm test:dependency-security && pnpm test:cloudflare-config
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - if: matrix.app == 'frontend'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: matrix.app == 'frontend'
+        run: pnpm exec playwright test tests/ghana-location.spec.ts tests/market-entry-links.spec.ts
+      - name: Upload failed browser diagnostics
+        if: failure() && matrix.app == 'frontend'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bejesa-browser-failure
+          path: |
+            frontend/test-results/
+            frontend/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Capture complete dependency audit
+        if: always()
+        run: |
+          pnpm audit --json > "$RUNNER_TEMP/bejesa-dependency-audit.json" || true
+      - name: Upload dependency audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bejesa-dependency-audit-${{ matrix.app }}
+          path: ${{ runner.temp }}/bejesa-dependency-audit.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Enforce high-severity dependency gate
+        run: pnpm audit --audit-level high
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: bash scripts/configure_native.sh
+      - run: flutter build apk --debug --dart-define=BEJESA_API_URL=https://api-dev.bejesa.com
+
+  staging-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      BEJESA_STAGE_ENV_FILE: .env.staging.example
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker compose -f deploy/compose.staging.yml config --quiet
+      - run: docker compose -f deploy/compose.staging.yml build api admin
+
+  migration-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/audit_migration.py
+      - run: python3 scripts/report_branding.py
+
+  lockfile-refresh:
+    # Generate reviewable lockfiles with the real package manager and registry.
+    # No write token, no deployment and no bypass of frozen-lockfile checks.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name == 'push' && github.ref == 'refs/heads/migration/bejesa-foundation'
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [frontend, admin]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bejesa-lockfile-${{ matrix.app }}
+          path: ${{ matrix.app }}/pnpm-lock.yaml
+          if-no-files-found: error
+          retention-days: 3

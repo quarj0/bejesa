@@ -23,9 +23,9 @@ from sellers.models import SellerProfile
 GOOGLE_SETTINGS = {
     "GOOGLE_OAUTH_CLIENT_ID": "test-client.apps.googleusercontent.com",
     "GOOGLE_OAUTH_CLIENT_SECRET": "test-secret",
-    "GOOGLE_OAUTH_REDIRECT_URI": "https://api-dev.marketlift.com.br/api/v1/auth/google/callback/",
-    "MARKETLIFT_FRONTEND_URL": "https://dev.marketlift.com.br",
-    "MARKETLIFT_ADMIN_SESSION_ORIGINS": ["https://dash-dev.marketlift.com.br"],
+    "GOOGLE_OAUTH_REDIRECT_URI": "https://api-dev.bejesa.com/api/v1/auth/google/callback/",
+    "MARKETLIFT_FRONTEND_URL": "https://dev.bejesa.com",
+    "MARKETLIFT_ADMIN_SESSION_ORIGINS": ["https://dash-dev.bejesa.com"],
     "CACHES": {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}},
 }
 START = "/api/v1/auth/google/start/"
@@ -57,7 +57,7 @@ class GoogleFlowTests(TestCase):
                 **overrides,
             },
             content_type="application/json",
-            HTTP_ORIGIN="https://dev.marketlift.com.br",
+            HTTP_ORIGIN="https://dev.bejesa.com",
         )
         self.assertEqual(response.status_code, 200, response.content)
         return self.client.session[google_auth.FLOW_KEY]
@@ -137,13 +137,13 @@ class GoogleFlowTests(TestCase):
         ):
             self.assertFalse(google_auth.configured())
         with override_settings(
-            GOOGLE_OAUTH_REDIRECT_URI="https://api-dev.marketlift.com.br/another/"
+            GOOGLE_OAUTH_REDIRECT_URI="https://api-dev.bejesa.com/another/"
         ):
             self.assertFalse(google_auth.configured())
 
     def test_admin_surface_and_unknown_country_rejected(self):
         response = self.client.post(
-            START, {"terms": True}, HTTP_ORIGIN="https://dash-dev.marketlift.com.br"
+            START, {"terms": True}, HTTP_ORIGIN="https://dash-dev.bejesa.com"
         )
         self.assertEqual(response.status_code, 403)
         response = self.client.post(START, {"terms": True, "countryCode": "XX"})
@@ -195,7 +195,7 @@ class GoogleFlowTests(TestCase):
         old_session = self.client.session.session_key
         response = self.callback(flow)
         self.assertEqual(
-            response["Location"], "https://dev.marketlift.com.br/selling?tab=items"
+            response["Location"], "https://dev.bejesa.com/selling?tab=items"
         )
         self.assertEqual(response["Referrer-Policy"], "no-referrer")
         self.assertIn("no-store", response["Cache-Control"])
@@ -305,7 +305,7 @@ class GoogleFlowTests(TestCase):
         user = self.customer(is_staff=True, admin_role="admin")
         response = self.callback(self.start())
         self.assertEqual(
-            response["Location"], "https://dev.marketlift.com.br/selling?tab=items"
+            response["Location"], "https://dev.bejesa.com/selling?tab=items"
         )
         current = self.client.get("/api/v1/auth/session/").json()["user"]
         self.assertEqual(current["id"], str(user.pk))
@@ -317,7 +317,7 @@ class GoogleFlowTests(TestCase):
             "/graphql/",
             json.dumps({"query": "query { adminUsers { id } }"}),
             content_type="application/json",
-            HTTP_ORIGIN="https://dev.marketlift.com.br",
+            HTTP_ORIGIN="https://dev.bejesa.com",
         )
         self.assertIn("errors", response.json())
         self.assertIn("ADMIN_SESSION_REQUIRED", str(response.json()["errors"]))
@@ -342,7 +342,7 @@ class GoogleFlowTests(TestCase):
         GoogleIdentity.objects.create(user=user, subject="google-subject-1")
         self.assertEqual(
             self.callback(self.start())["Location"],
-            "https://dev.marketlift.com.br/selling?tab=items",
+            "https://dev.bejesa.com/selling?tab=items",
         )
 
     @patch(
@@ -509,7 +509,7 @@ class GoogleThirdPartyEmailTests(TestCase):
         flow = self.client.session[google_auth.FLOW_KEY]
         response = self.client.get(CALLBACK, {"state": flow["state"], "code": "code"})
         self.assertTrue(
-            response["Location"].startswith("https://dev.marketlift.com.br/verify?")
+            response["Location"].startswith("https://dev.bejesa.com/verify?")
         )
         self.assertIn("google=1", response["Location"])
         self.assertFalse(

@@ -1,7 +1,7 @@
 {
-  "name": "Marketlift Brasil — Compre e venda",
-  "short_name": "Marketlift",
-  "description": "Compre e venda com vendedores locais no Brasil.",
+  "name": "Bejesa — Buy and sell locally",
+  "short_name": "Bejesa",
+  "description": "Buy and sell with local sellers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -14,18 +14,18 @@
   ],
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "/icons/bejesa-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/icons/bejesa-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     }
   ],
   "id": "/",
-  "lang": "pt-BR"
+  "lang": "en-GH"
 }

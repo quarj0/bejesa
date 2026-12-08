@@ -47,7 +47,7 @@ test("admin marketing campaigns require explicit confirmation and show delivery 
         data = { data: { queueMarketingCampaign: { id: variables?.id, status: "queued" } } };
       } else if (query.includes("PlatformConfiguration")) {
         data = { data: { platformConfiguration: {
-          marketplaceName: "Marketlift", supportEmail: "support@marketlift.com.br",
+          marketplaceName: "Bejesa", supportEmail: "support@bejesa.com",
           allowNewRegistrations: true, allowSellerActivation: true,
           maintenanceMode: false, automatedListingFlagging: true,
           sellerVerificationRequired: true, defaultListingDurationDays: 90,
@@ -79,10 +79,10 @@ test("admin marketing campaigns require explicit confirmation and show delivery 
   await notificationsTab.click();
   await expect(page.getByRole("heading", { name: "Marketing email campaigns" })).toBeVisible();
   await expect(page.getByText("2 eligible opted-in customers")).toBeVisible();
-  await page.getByRole("textbox", { name: "Email subject" }).fill("New Marketlift features");
+  await page.getByRole("textbox", { name: "Email subject" }).fill("New Bejesa features");
   await page.getByRole("textbox", { name: "Message (plain text)" }).fill("We've added new marketplace improvements.");
   await page.getByRole("button", { name: "Save campaign draft" }).click();
-  await expect(page.getByText("New Marketlift features")).toBeVisible();
+  await expect(page.getByText("New Bejesa features")).toBeVisible();
   expect(queued).toBe(0);
   await page.getByRole("button", { name: "Review & send" }).click();
   expect(queued).toBe(0);

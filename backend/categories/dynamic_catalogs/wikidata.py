@@ -55,7 +55,7 @@ def _bindings(query: str) -> list[dict] | None:
                 endpoint,
                 params={"query": query, "format": "json"},
                 headers={
-                    "User-Agent": "Marketlift dynamic catalog/1.0 (marketlift.com.br)"
+                    "User-Agent": "Bejesa dynamic catalog/1.0 (bejesa.com)"
                 },
                 timeout=httpx.Timeout(8.0),
                 follow_redirects=True,

@@ -972,7 +972,7 @@ export default function CategoryDetailPage() {
             ? "Edit listing question"
             : "Add listing question"
         }
-        description="Choose what sellers should be asked when they post in this category. Marketlift creates the technical field name automatically."
+        description="Choose what sellers should be asked when they post in this category. Bejesa creates the technical field name automatically."
         size="lg"
         footer={
           <>
@@ -1184,7 +1184,7 @@ export default function CategoryDetailPage() {
                   placeholder={"8 GB\n12 GB\n16 GB"}
                 />
                 <span className="mt-1 block text-[11px] text-slate-500">
-                  Enter one choice per line. Marketlift creates the internal
+                  Enter one choice per line. Bejesa creates the internal
                   values automatically. Multi-select fields display these as checkboxes.
                 </span>
               </label>

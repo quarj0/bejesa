@@ -36,9 +36,9 @@ function SellerOrderCard({ order }: { order: CommerceOrder }) {
   const queryClient = useQueryClient();
   const { formatMoney } = useMarket();
   const { locale } = useLocale();
-  const [carrier, setCarrier] = useState(order.fulfillmentMethod === "local_delivery" ? "Marketlift Rider" : "");
+  const [carrier, setCarrier] = useState(order.fulfillmentMethod === "local_delivery" ? "Bejesa Rider" : "");
   const [trackingCode, setTrackingCode] = useState("");
-  const title = String(order.listingSnapshot.title || (locale === "pt-BR" ? "Pedido Marketlift" : "Marketlift order"));
+  const title = String(order.listingSnapshot.title || (locale === "pt-BR" ? "Pedido Bejesa" : "Bejesa order"));
   const image = String((order.listingSnapshot.images as string[] | undefined)?.[0] || "/images/listing-placeholder.svg");
   const destination = addressLine(order.shippingAddress || {});
 

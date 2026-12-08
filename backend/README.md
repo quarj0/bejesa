@@ -1,6 +1,6 @@
-# Marketlift Backend
+# Bejesa Backend
 
-Shared Django backend for the Marketlift marketplace and platform-admin applications.
+Shared Django backend for the Bejesa marketplace and platform-admin applications.
 
 ## Stack
 
@@ -16,14 +16,24 @@ The application is deliberately provider-neutral for production database and obj
 ## Start locally
 
 ```bash
-cp .env.example .env
-docker compose up -d postgres redis
-uv sync
+cp --update=none .env.example .env
+docker compose up -d --wait postgres redis
+uv sync --frozen --python 3.14.6
+uv run --no-sync python -c 'import celery.backends; print("Celery backend imports OK")'
 uv run python manage.py migrate
 uv run python manage.py seed_marketplace_domain
+uv run python manage.py seed_market_prices --market GH --apply
 uv run python manage.py createsuperuser
 uv run python manage.py runserver
 ```
+
+After syncing the environment, start the Celery worker in a separate terminal from `backend/`:
+
+```bash
+uv run --no-sync celery -A marketlift worker --loglevel=info
+```
+
+Use the same virtual environment as the web process; do not run simultaneous environment rebuilds.
 
 Default local endpoints:
 
@@ -31,8 +41,8 @@ Default local endpoints:
 - GraphQL: `http://127.0.0.1:8000/graphql/`
 - Health: `http://127.0.0.1:8000/api/v1/health/`
 - Readiness: `http://127.0.0.1:8000/api/v1/ready/`
-- PostgreSQL host port: `5433` (`5432` inside Docker)
-- Redis: `6379`
+- PostgreSQL host port: `5544` (`5432` inside Docker)
+- Redis: `6380`
 
 ## Account model
 

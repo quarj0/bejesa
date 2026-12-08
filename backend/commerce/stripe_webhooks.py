@@ -168,7 +168,7 @@ def _fail_pending_payment(
 
 
 def _sync_connect_account(data: dict) -> None:
-    """Apply a live Accounts v2 snapshot to the Marketlift seller mapping."""
+    """Apply a live Accounts v2 snapshot to the Bejesa seller mapping."""
     account_id = str(data.get("id") or "").strip()
     if not account_id:
         return
@@ -191,7 +191,7 @@ def process_stripe_connect_event(
     account_data: dict,
     raw: bytes,
 ) -> bool:
-    """Process the two thin Accounts v2 events Marketlift subscribes to."""
+    """Process the two thin Accounts v2 events Bejesa subscribes to."""
     normalized_id = str(event_id or "").strip()
     if not normalized_id:
         normalized_id = f"{event_type}:{hashlib.sha256(raw).hexdigest()}"
@@ -398,7 +398,7 @@ def stripe_connect_webhook(request: HttpRequest):
 
     Stripe requires thin payloads for Accounts v2. We verify and parse the thin
     notification with StripeClient, retrieve the full event, then retrieve the
-    current Account v2 object with the exact include fields Marketlift needs.
+    current Account v2 object with the exact include fields Bejesa needs.
     """
     if request.method != "POST":
         return JsonResponse({"detail": "Method not allowed."}, status=405)

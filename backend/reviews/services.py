@@ -66,7 +66,7 @@ def create_review(*, reviewer, seller, rating, comment, listing=None, request=No
         interaction = interaction.filter(listing=listing)
     if not interaction.exists():
         raise ValidationError(
-            "You can only review sellers you have interacted with through Marketlift."
+            "You can only review sellers you have interacted with through Bejesa."
         )
     if listing is not None:
         if listing.seller_id != seller.pk:

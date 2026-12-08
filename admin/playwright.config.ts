@@ -5,6 +5,6 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: { baseURL: "http://127.0.0.1:3102", trace: "retain-on-failure" },
   webServer: { command: `node_modules/.bin/next ${process.env.E2E_PRODUCTION === "1" ? "start" : "dev --webpack"} --hostname 127.0.0.1 --port 3102`, url: "http://127.0.0.1:3102/login", reuseExistingServer: false, timeout: 120_000,
-    env: { NEXT_PUBLIC_MARKETLIFT_API_URL: "http://127.0.0.1:8123", NEXT_PUBLIC_SITE_URL: "http://127.0.0.1:3102" },
+    env: { NEXT_PUBLIC_BEJESA_API_URL: "http://127.0.0.1:8123", NEXT_PUBLIC_SITE_URL: "http://127.0.0.1:3102" },
   },
 });

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { webPushErrorMessage } from '../src/lib/web-push-errors';
 
 test('missing server configuration is distinguished from denied permission', () => {
-  expect(webPushErrorMessage(new Error('Web Push is not configured on the Marketlift API.'), 'en')).toContain('not configured on the server');
+  expect(webPushErrorMessage(new Error('Web Push is not configured on the Bejesa API.'), 'en')).toContain('not configured on the server');
   expect(webPushErrorMessage(new DOMException('blocked', 'NotAllowedError'), 'en')).toContain('blocked in this browser');
 });
 

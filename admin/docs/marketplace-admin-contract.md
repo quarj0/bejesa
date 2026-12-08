@@ -1,10 +1,10 @@
-# Marketlift admin ↔ marketplace contract
+# Bejesa admin ↔ marketplace contract
 
 This admin frontend uses the backend GraphQL API as the source of truth for users, sellers, categories, listings, moderation, payments, promotions, and commerce. No client-side demo records or fake marketplace transactions may be substituted for API results.
 
 ## Account model
 
-- Marketlift has one user account type.
+- Bejesa has one user account type.
 - Buying and selling use the same account.
 - Selling is an optional capability/profile attached to a user account.
 - Suspending a selling profile does not automatically delete or suspend the underlying user account.

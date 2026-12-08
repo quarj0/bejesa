@@ -1,5 +1,6 @@
 """End-to-end preference and delivery regression coverage (no external mail sent)."""
 from datetime import timedelta
+from uuid import UUID
 from unittest.mock import patch
 
 from django.conf import settings
@@ -18,7 +19,7 @@ from notifications.models import (
     MarketingCampaign, MarketingCampaignRecipient, Notification,
     RecommendationHistory,
 )
-from notifications.recommendations import recommend_for_user
+from notifications.recommendations import recommend_for_user, generate_due_recommendations
 from notifications.tasks import _deliver_notification_email_once, _email_enabled
 from saved_searches.models import SavedSearch
 from saved_searches.services import process_saved_search
@@ -27,7 +28,7 @@ from sellers.models import SellerProfile
 
 @override_settings(
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
-    MARKETLIFT_FRONTEND_URL="https://dev.marketlift.com.br",
+    MARKETLIFT_FRONTEND_URL="https://dev.bejesa.com",
     ANYMAIL={"RESEND_API_KEY": "test-key-do-not-send"},
     MARKETLIFT_RECOMMENDATIONS_ENABLED=True,
 )
@@ -81,6 +82,51 @@ class SettingsDeliveryIntegrationTests(TestCase):
         SavedListing.objects.create(user=buyer, listing=self.listing(owner, category))
         self.assertIsNone(recommend_for_user(user=buyer))
         self.assertEqual(Notification.objects.filter(user=buyer).count(), 0)
+
+    def test_recommendation_batch_skips_opted_out_users_before_limit(self):
+        # Make the opted-out UUID sort first to reliably reproduce starvation
+        # with a one-user batch. Missing preferences retain default opt-in.
+        category = Category.objects.create(slug="rec-fairness", name="Home goods")
+        owner = self.user("batch-owner")
+        old = self.listing(owner, category, "Older item")
+        fresh = Listing.objects.create(
+            seller=old.seller, category=category, title="New item",
+            description="New item details", city="Sao Paulo", state="SP",
+            state_code="SP", status="published", country_code="BR",
+            published_at=timezone.now(),
+        )
+        opted_out = User.objects.create_user(
+            id=UUID(int=1), email="opted-out-batch@example.com",
+            password="test-pass", full_name="Opted out", country_code="BR",
+            email_verified_at=timezone.now(),
+        )
+        AccountSettings.objects.create(user=opted_out, email_recommendations=False)
+        eligible = User.objects.create_user(
+            id=UUID(int=2), email="eligible-batch@example.com",
+            password="test-pass", full_name="Eligible", country_code="BR",
+            email_verified_at=timezone.now(),
+        )
+        AccountSettings.objects.create(user=eligible, email_recommendations=True)
+        default_user = User.objects.create_user(
+            id=UUID(int=3), email="default-batch@example.com",
+            password="test-pass", full_name="Defaults", country_code="BR",
+            email_verified_at=timezone.now(),
+        )
+        for buyer in [opted_out, eligible, default_user]:
+            SavedListing.objects.create(user=buyer, listing=old)
+
+        self.assertEqual(generate_due_recommendations(batch_size=1), 1)
+        self.assertEqual(RecommendationHistory.objects.filter(user=opted_out).count(), 0)
+        self.assertEqual(RecommendationHistory.objects.filter(user=eligible).count(), 1)
+        self.assertEqual(RecommendationHistory.objects.filter(user=default_user).count(), 0)
+
+        # An account without settings must remain eligible with default
+        # recommendations enabled, and not be starved by the opted-out record.
+        self.assertEqual(generate_due_recommendations(batch_size=1), 1)
+        self.assertTrue(AccountSettings.objects.filter(user=default_user).exists())
+        self.assertEqual(RecommendationHistory.objects.filter(user=default_user).count(), 1)
+        self.assertEqual(RecommendationHistory.objects.filter(user=opted_out).count(), 0)
+        self.assertEqual(fresh.country_code, "BR")
 
     def test_saved_search_alert_uses_recommendations_email_preference(self):
         user = self.user("search", recommended=False)
@@ -151,7 +197,7 @@ class SettingsDeliveryIntegrationTests(TestCase):
         self.assertIn("List-Unsubscribe-Post", msg.extra_headers)
         self.assertIn("Unsubscribe:", msg.body)
         url = unsubscribe_url(opted)
-        path = url.removeprefix("https://api-dev.marketlift.com.br")
+        path = url.removeprefix("https://api-dev.bejesa.com")
         self.assertTrue(path.startswith("/api/v1/notifications/unsubscribe/"))
         self.assertEqual(self.client.get(path).status_code, 200)
         opted.settings.refresh_from_db()
@@ -196,7 +242,7 @@ class SettingsDeliveryIntegrationTests(TestCase):
                 "/graphql/",
                 {"query": operation},
                 content_type="application/json",
-                HTTP_ORIGIN="https://dev.marketlift.com.br",
+                HTTP_ORIGIN="https://dev.bejesa.com",
             ).json()
             self.assertIn("errors", result)
             self.assertEqual(MarketingCampaign.objects.count(), 0)
