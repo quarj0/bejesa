@@ -43,7 +43,7 @@ jobs:
       MARKETLIFT_IDENTITY_VERIFICATION_ENABLED: 'false'
       EMAIL_BACKEND: django.core.mail.backends.locmem.EmailBackend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y gdal-bin libgdal-dev libgeos-dev
@@ -77,7 +77,7 @@ jobs:
       NEXT_PUBLIC_ADMIN_URL: http://localhost:3000
       NEXT_PUBLIC_BEJESA_API_URL: http://localhost:8000
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -125,7 +125,7 @@ jobs:
       run:
         working-directory: mobile
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: subosito/flutter-action@v2
@@ -143,7 +143,7 @@ jobs:
     env:
       BEJESA_STAGE_ENV_FILE: .env.staging.example
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - run: docker compose -f deploy/compose.staging.yml config --quiet
@@ -153,7 +153,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - run: python3 scripts/audit_migration.py
@@ -173,7 +173,7 @@ jobs:
       run:
         working-directory: ${{ matrix.app }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
