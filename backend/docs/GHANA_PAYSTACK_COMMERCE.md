@@ -1,6 +1,6 @@
 # Ghana Paystack commerce — deployment and test checklist
 
-Marketlift routes marketplace commerce by **seller country**. Brazil remains on Stripe and Ghana uses Paystack, sharing the existing Marketlift order, shipment, ledger, buyer protection, dispute and notification workflows.
+Bejesa routes marketplace commerce by **seller country**. Brazil remains on Stripe and Ghana uses Paystack, sharing the existing Bejesa order, shipment, ledger, buyer protection, dispute and notification workflows.
 
 ## Required Coolify development environment
 
@@ -24,7 +24,7 @@ Share the **same** Redis and Paystack secret with the Celery worker. Celery Beat
 https://api-dev.bejesa.com/api/v1/webhooks/paystack/
 ```
 
-The same endpoint processes service payments and marketplace charges/transfers/refunds. Paystack signs the raw payload using HMAC-SHA512; Marketlift verifies it before queueing any event. Production callback: `https://api.bejesa.com/api/v1/webhooks/paystack/`.
+The same endpoint processes service payments and marketplace charges/transfers/refunds. Paystack signs the raw payload using HMAC-SHA512; Bejesa verifies it before queueing any event. Production callback: `https://api.bejesa.com/api/v1/webhooks/paystack/`.
 
 Apply the new migration and check the backend after deploying:
 
@@ -37,7 +37,7 @@ uv run python manage.py test payments.tests_ghana_marketplace payments.tests_pay
 
 ## Verification safety
 
-The **reusable Didit link** (`/u/...`) is not the API workflow ID. Use `DIDIT_GH_WORKFLOW_ID` from Didit's console, so each Marketlift seller gets a distinct verified server-owned session with the expected Ghana document country `GHA` and secure callback.
+The **reusable Didit link** (`/u/...`) is not the API workflow ID. Use `DIDIT_GH_WORKFLOW_ID` from Didit's console, so each Bejesa seller gets a distinct verified server-owned session with the expected Ghana document country `GHA` and secure callback.
 
 **Do not use the Ghana seller-money launch flag in production until the NIA identity-compliance requirement is resolved.** Didit currently documents OCR, card document and selfie/liveness checks for Ghana; its standard Ghana workflow does not establish an authoritative NIA registry biometric match. The present backend correctly keeps such a result **under review**, not automatically approved, and does not grant Tier 2/withdrawal rights from that evidence alone. `MARKETLIFT_GH_IDENTITY_LIVE_ENABLED=false` remains the default production safety gate. A flag alone must never replace authoritative evidence.
 

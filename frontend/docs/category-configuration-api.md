@@ -1,4 +1,4 @@
-# Marketlift Category Configuration Contract
+# Bejesa Category Configuration Contract
 
 The marketplace frontend now treats category-specific listing fields as API configuration, not hardcoded form branches.
 

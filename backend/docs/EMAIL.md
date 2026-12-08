@@ -1,6 +1,6 @@
 # Transactional and notification email
 
-Marketlift uses **Resend through django-anymail** for account email and notification
+Bejesa uses **Resend through django-anymail** for account email and notification
 delivery. This includes password resets, email verification, administrator
 invitations, sign-in challenges, marketplace message alerts, listing updates,
 recommendations and other notification types enabled by the user's preferences.
@@ -11,7 +11,7 @@ Set these values in the backend deployment environment. Never commit the real AP
 
 ```dotenv
 RESEND_API_KEY=re_...
-DEFAULT_FROM_EMAIL=Marketlift <noreply@bejesa.com>
+DEFAULT_FROM_EMAIL=Bejesa <noreply@bejesa.com>
 MARKETLIFT_FRONTEND_URL=https://bejesa.com
 ```
 

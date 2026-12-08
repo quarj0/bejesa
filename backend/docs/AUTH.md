@@ -2,7 +2,7 @@
 
 ## Account model
 
-Marketlift has one customer `User`. Selling is optional and is activated by creating a `SellerProfile`; buyer and seller are not separate login roles.
+Bejesa has one customer `User`. Selling is optional and is activated by creating a `SellerProfile`; buyer and seller are not separate login roles.
 
 ## Registration
 
