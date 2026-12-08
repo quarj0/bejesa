@@ -7,10 +7,11 @@ from pathlib import Path
 paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
 patterns = {
     "legacy display name": re.compile(r"\bMarketlift\b"),
-    "legacy brand asset reference": re.compile(r"(?:marketlift-(?:logo|mark)|/icons/icon-(?:192|512)\.png)"),
+    "legacy brand asset reference": re.compile(r"(?:marketlift-(?:logo|mark|social)[\w-]*\.(?:png|svg|ico)|/icons/icon-(?:192|512)\.png)"),
     "legacy public configuration": re.compile(r"\bNEXT_PUBLIC_MARKETLIFT_[A-Z_]+\b"),
 }
 counts = {key: 0 for key in patterns}
+asset_violations = []
 for raw in filter(None, paths):
     path = Path(raw)
     if not raw.startswith(("backend/", "frontend/", "admin/", "mobile/")):
@@ -29,6 +30,11 @@ for raw in filter(None, paths):
         matches = [str(number) for number, line in enumerate(lines, 1) if pattern.search(line)]
         if matches:
             counts[label] += len(matches)
+            if label == "legacy brand asset reference" and raw.startswith(("frontend/src/", "frontend/public/", "admin/src/", "admin/public/", "mobile/lib/")):
+                asset_violations.append(raw)
             print(f"{label}: {raw}:{','.join(matches[:20])}")
 for label, count in counts.items():
     print(f"{label}: {count} matching lines (review inventory, not a release gate)")
+
+if asset_violations:
+    raise SystemExit("Runtime legacy brand assets must be replaced before merging.")
