@@ -51,7 +51,7 @@ importers:
         version: 5.101.4(react@19.3.1)
       '@vinext/cloudflare':
         specifier: ^1.2.0
-        version: 1.2.0(beae2aa8cf7d6ba6f8f0bcdcf1200fdd)
+        version: 1.2.0(07935eb5a00c92fad2a171209d0d69ed)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -7059,7 +7059,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@vinext/cloudflare@1.2.0(beae2aa8cf7d6ba6f8f0bcdcf1200fdd)':
+  '@vinext/cloudflare@1.2.0(07935eb5a00c92fad2a171209d0d69ed)':
     dependencies:
       '@cloudflare/workers-response-store': 1.1.2
       vinext: 1.3.0(@types/node@22.20.1)(@vitejs/plugin-react@6.1.2(vite@8.3.3(@types/node@22.20.1)(jiti@2.7.0)(terser@5.51.4)))(@vitejs/plugin-rsc@0.5.38(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.112.0(lightningcss@1.33.0)(postcss@8.5.26)(sharp@0.35.5(@types/node@22.20.1))))(react@19.3.1)(vite@8.3.3(@types/node@22.20.1)(jiti@2.7.0)(terser@5.51.4)))(next@16.4.5(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.10.0)(@playwright/test@1.62.0)(@types/node@22.20.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-server-dom-webpack@19.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(webpack@5.112.0(lightningcss@1.33.0)(postcss@8.5.26)(sharp@0.35.5(@types/node@22.20.1))))(react@19.3.1)(vite@8.3.3(@types/node@22.20.1)(jiti@2.7.0)(terser@5.51.4))
