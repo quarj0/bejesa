@@ -3,6 +3,7 @@ allowBuilds:
   unrs-resolver: false
 
 overrides:
+  'js-yaml@4': 4.3.3
   source-map-js: 1.2.2
   'cross-spawn@7': 7.1.2
   'zod@4': 4.6.7
